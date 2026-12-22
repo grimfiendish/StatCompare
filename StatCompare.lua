@@ -52,6 +52,8 @@ STATCOMPARE_EFFECTS = {
 
 	{ effect = "VAMPIRISM"        , name = STATCOMPARE_VAMPIRISM                  , format = "+%d%%"      , lformat = "%.2f%%"    , short = ""    , cat = "MISC"  , opt="ShowVampirism"  , show = 1 },
 	{ effect = "HASTE"            , name = STATCOMPARE_SPEED                      , format = "+%d%%"      , lformat = "%.2f%%"    , short = ""    , cat = "MISC"  , opt="ShowHaste"      , show = 1 },
+	{ effect = "MELEEHASTE"       , name = STATCOMPARE_MELEEHASTE                 , format = "+%d%%"      , lformat = "%.2f%%"    , short = ""    , cat = "MISC"  , opt="ShowMeleeHaste" , show = 1 },
+	{ effect = "ENERGYTICK"       , name = STATCOMPARE_ENERGYTICK                 , format = "-%d"        , lformat = "%d"        , short = ""    , cat = "MISC"  , opt="ShowEnergyTick" , show = 1 },
 	{ effect = "ARMORPEN"         , name = STATCOMPARE_ARMORPEN                   , format = "+%d"        , lformat = "%d"        , short = ""    , cat = "MISC"  , opt="ShowArmorPen"   , show = 1 },
 	
 	{ effect = "ARCANERES"        , name = STATCOMPARE_ARCANERES                  , format = "+%d"        , lformat = "%d"        , short = "AR"  , cat = "RES"   , opt="ShowArcaneRes"  , show = 1  , newline = 1  , showbonus = 0 },
@@ -860,6 +862,9 @@ function StatCompare_UpdateAndGetTooltipText(bonuses, bSelfStat)
 	end
 	if(StatCompare_CharStats_Scan) then
 		StatCompare_CharStats_Scan(StatScanner_bonuses, (bSelfStat == 1 and "player" or "target"));
+	end
+	if(StatCompare_TalentBonuses_Scan) then
+		StatCompare_TalentBonuses_Scan(StatScanner_bonuses, (bSelfStat == 1 and "player" or "target"));
 	end
 
 	local tiptext = StatCompare_GetTooltipText(StatScanner_bonuses, bSelfStat);

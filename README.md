@@ -50,7 +50,30 @@ For comparison, here's the previous version (1.7)'s UI:
 * [The Linae-Kronos version](https://github.com/Linae-Kronos/StatCompare) is a slightly updated one from 2007.
 * [The shines77 version](https://gitee.com/shines77/TurtleWoW_AddOns) from 2020 is bundled with "child" addons, such as StatCompareBuffs. This addon is based on that codebase.
 * Folder name was "StatCompare" and in-game name was "Character Status Compare", which was awkward and made it hard to find online, so I got rid of the "Character Status Compare" name in the English name of the addon.
+* ... From there, a pretty update was made to the codebase in [Grimfiendish's repo]https://github.com/grimfiendish/StatCompare/). See below.
 
+
+## What's different from the 1.x addon?
+
+The original addon (1.7-) showed stats and not much else. 
+
+The grimfiendish/2.0+ version adds:
+
+* **Gear and enchants** - Lists equipped item names and enchants for you and your inspection target, in the comparison window too
+* **Active buffs** - Shows your buffs under an "Active Buffs" label so people know your stats might be inflated
+* **Talent spec summary** - Shows your spec (e.g. 33/0/18) on your own pane
+* **Toggle icons** - Three icons at the top-right of the pane hide or show **stats**, **spell info** and **armor/enchants**, so you only see what you care about
+* **Cleaner layout** - Reformatted spell power lines, resistances on one line, armor labels and sorting, and "Chance" metrics shown as percents
+* **Works on both screens** - The character screen and the inspect screen
+* **Turtle-clone support** (Nothing requires TWoW, but if you're on a TWoW clone, this addon should support its custom spells/enchants/gear/talents)
+  * Fixes the inspection pane, which the old addon broke by hiding your target's talent tree
+  * Adds custom enchants 
+  * Adds Haste and Vampirism 
+  * Adds talent tree customizations, specifically Paladins (Holy Shock, Holy Strike, Crusader Strike, and the Libram of Light and Libram of Divinity) and Rogues (Blade Rush).
+* **BetterCharacterStats integration** - Shows BetterCharacterStats numbers when that addon is loaded
+* **Debug flag** - `/statc debug on` shows enchant IDs, which helps when a private server reuses a known ID for something new
+* **Bug fixes** - Target frame hiding behind the HUD, buff icons not clearing, buff offsets, inspection padding, and a Chinese character that was being read as `)`
+* **Cleanup** - Hardcoded Chinese was moved to i18n, dead code and orphaned references to "best gear" code (missing for ~20 years) were removed, and the stat scanner's functions are now local. 
 
 ## Installation
 1. Close any instance of WoW

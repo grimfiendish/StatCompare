@@ -1,3 +1,4 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
   <Include file="..\StatCompareChar\CharStats.lua"/>
+  <Include file="..\StatCompareChar\TalentBonuses.lua"/>
 </Ui>
