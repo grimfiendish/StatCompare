@@ -1,4 +1,4 @@
-# StatCompare v2.0 for Vanilla World of Warcraft v 1.12.1
+# StatCompare v2.0.3 for Vanilla World of Warcraft v 1.12.1
 StatCompare adds a stats panel for gear checks or comparing your gear to another player.
 
 ## What does it show?
