@@ -50,7 +50,7 @@ For comparison, here's the previous version (1.7)'s UI:
 * [The Linae-Kronos version](https://github.com/Linae-Kronos/StatCompare) is a slightly updated one from 2007.
 * [The shines77 version](https://gitee.com/shines77/TurtleWoW_AddOns) from 2020 is bundled with "child" addons, such as StatCompareBuffs. This addon is based on that codebase.
 * Folder name was "StatCompare" and in-game name was "Character Status Compare", which was awkward and made it hard to find online, so I got rid of the "Character Status Compare" name in the English name of the addon.
-* ... From there, a pretty update was made to the codebase in [Grimfiendish's repo]https://github.com/grimfiendish/StatCompare/). See below.
+* ... From there, a pretty update was made to the codebase in [Grimfiendish's repo](https://github.com/grimfiendish/StatCompare/). See below.
 
 
 ## What's different from the 1.x addon?
