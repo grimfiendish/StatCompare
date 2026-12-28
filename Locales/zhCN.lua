@@ -1,12 +1,17 @@
-﻿--[[
+StatCompareLocaleLoaders.zhCN = function()
+	STATCOMPARE_HOLY_NOVA_HEAL_PER_ALLY = "神圣新星（每名队友）";
+	STATCOMPARE_SPELL_CRIT_CHANCE = "暴击率";
+	STATCOMPARE_PWS_NAME = "真言术：盾";
+	STATCOMPARE_PWS_ESTIMATE = "真言术：盾（等级 %d）：约吸收 %d 点伤害";
 
-	File containing localized strings
-	for Simplified Chinese and English versions, defaults to English
+	-- Key bindings
+	BINDING_NAME_STATCOMPARE_COMPARE_EQUIPMENT = "装备属性比较"
+	BINDING_NAME_STATCOMPARE_ITEM_COLLECTION = "显示或隐藏物品收藏"
 
-]]
-function SC_Localization_zhCN()
+	-- Core strings and item tooltip patterns
 
 	STATCOMPARE_ADDON_NAME = "StatCompare";
+	STATCOMPARE_WHILE_CASTING = "施法时";
 	STATCOMPARE_ADDON_VERSION = GetAddOnMetadata(STATCOMPARE_ADDON_NAME, "Version");
 
 	ERROR_CANNOT_HIDE_ALL_FIELDS="无法隐藏所有字段"
@@ -312,18 +317,18 @@ function SC_Localization_zhCN()
 	STATCOMPARE_STARFIRE		= "星火术　";
 	STATCOMPARE_MOONFIRE		= "月火术　";
 	STATCOMPARE_INSECTSWARM		= "虫群　　";
-	STATCOMPARE_LESSER_HEAL		= "次级治疗";
-	STATCOMPARE_HEAL		= "治疗术　";
+	STATCOMPARE_LESSER_HEAL		= "次级治疗术";
+	STATCOMPARE_HEAL		= "治疗术";
 	STATCOMPARE_SPELL_HOLYFIRE	= "神圣之火";
 	STATCOMPARE_SPELL_HOLYNOVA	= "神圣新星";
 	STATCOMPARE_SPELL_MANABURN	= "法力燃烧";
-	STATCOMPARE_SPELL_SMITE		= "惩戒　　";
-	STATCOMPARE_SPELL_PAIN		= "暗言痛　";
+	STATCOMPARE_SPELL_SMITE		= "惩击";
+	STATCOMPARE_SPELL_PAIN		= "暗言术：痛";
 	STATCOMPARE_SPELL_MINDBLAST	= "心灵震爆";
-	STATCOMPARE_SPELL_MINDFLAY	= "精神鞭达";
+	STATCOMPARE_SPELL_MINDFLAY	= "精神鞭笞";
 	STATCOMPARE_FLASH_HEAL		= "快速治疗";
 	STATCOMPARE_GREATER_HEAL	= "强效治疗";
-	STATCOMPARE_RENEW		= "恢复　　";
+	STATCOMPARE_RENEW		= "恢复";
 	STATCOMPARE_PRAYER_OF_HEALING	= "治疗祷言";
 	STATCOMPARE_HEALING_WAVE	= "治疗波　";
 	STATCOMPARE_LESSER_HEALING_WAVE	= "次级治疗波";
@@ -371,4 +376,101 @@ function SC_Localization_zhCN()
 	STATCOMPARE_SHADOW_BOLT		= "暗影箭　";
 	STATCOMPARE_SHADOWBURN		= "暗影灼烧";
 	STATCOMPARE_SOUL_FIRE		= "灵魂之火";
+
+	-- Buff tooltip patterns
+
+	STATCOMPARE_BUFF_PATTERNS = {
+		-- 德鲁伊的野性印记
+		{ pattern = "护甲提高285点，所有属性提高12点，所有抗性提高20点。",
+			effect = {"ARMOR", "STR", "AGI", "STA", "INT", "SPI", "ARCANERES", "FIRERES", "FROSTRES", "NATURERES", "SHADOWRES"},
+			value = {285, 12, 12, 12, 12, 12, 20, 20, 20, 20, 20}},
+		-- 猎人
+		{ pattern = "远程攻击强度提高(%d+)点。", effect = "RANGEDATTACKPOWER"},
+		{ pattern = "攻击强度提高(%d+)点。", effect = {"ATTACKPOWER", "RANGEDATTACKPOWER"}},
+		{ pattern = "躲闪几率提高(%d+)%%。", effect = "DODGE"},
+		{ pattern = "自然抗性提高(%d+)点。", effect = "NATURERES"},
+		-- 法师
+		{ pattern = "智力提高(%d+)点。", effect = "INT"},
+		{ pattern = "使护甲提高(%d+)点，冰霜抗性提高(%d+)点，并可令攻击者减速。", effect = {"ARMOR", "FROSTRES"}},
+		{ pattern = "对所有魔法的抗性提高(%d+)点，在任意情况下都保持%d+%%的法力值回复速度。",
+			effect = {"ARCANERES", "FIRERES", "FROSTRES", "NATURERES", "SHADOWRES"}},
+		-- 术士
+		{ pattern = "护甲值提高(%d+)点，暗影抗性提高(%d+)点，每5秒回复(%d+)点生命值。", effect = {"ARMOR", "SHADOWRES", "HEALTHREG"}},
+		-- 牧师
+		{ pattern = "精神提高(%d+)点。", effect = "SPI"},
+		{ pattern = "耐力提高(%d+)点。", effect = "STA"},
+		{ pattern = "力量提高(%d+)点。", effect = "STR"},
+		{ pattern = "每5秒恢复(%d+)点法力值。", effect = "MANAREG"},
+		{ pattern = "每5秒回复(%d+)点法力值。", effect = "MANAREG"},
+		{ pattern = "防御值提高(%d+)点。", effect = "ARMOR"},
+		-- 圣骑士
+		{ pattern = "护甲值提高(%d+)点。", effect = "ARMOR"},
+		{ pattern = "所有属性提高10%%。", king = 1},
+		{ pattern = "近战攻击强度提高(%d+)点。", effect = "ATTACKPOWER"},
+		-- 猫釉
+		{pattern = "使敏捷提高(%d+)点，致命一击几率提高(%d+)%%。", effect = {"AGI", "CRIT"}},
+		-- 赞达拉之魂
+		--{ pattern = "移动速度提高10%%，所有属性提高(%d+)%%，持续2小时。"},
+		-- 东泉火酒
+		{ pattern = "近战攻击强度提高(%d+)点，体型增大。", effect = "ATTACKPOWER"},
+		{ pattern = "火焰抗性提高(%d+)点。", effect = "FIRERES"},
+		{ pattern = "生命值上限提高(%d+)点。", effect = "HEALTH"},
+		{ pattern = "暗影抗性提高(%d+)点，可能令攻击者感染疾病。", effect = "SHADOWRES"},
+		{ pattern = "敏捷提高(%d+)点。", effect = "AGI"},
+	};
+
+	-- Interface
+
+	-- 界面相关
+	STATCOMPARE_OPTIONS = "属性比较配置窗口";
+	STATCOMPARE_BASIC_CONFIG = "常规选项";
+	STATCOMPARE_ADVANCE_CONFIG = "高级选项";
+	STATCOMPARE_OK = "确定";
+	STATCOMPARE_DISPLAY_IN_LIST = "选择需要显示的属性";
+	STATCOMPARE_DISPLAY_STR = "力量";
+	STATCOMPARE_DISPLAY_AGI = "敏捷";
+	STATCOMPARE_DISPLAY_STA = "耐力";
+	STATCOMPARE_DISPLAY_INT = "智力";
+	STATCOMPARE_DISPLAY_SPI = "精神";
+	STATCOMPARE_DISPLAY_ARMOR = "护甲";
+	STATCOMPARE_DISPLAY_ENARMOR = "强化护甲";
+	STATCOMPARE_DISPLAY_DR = "物理免伤";
+	STATCOMPARE_DISPLAY_ARCANERES = "奥术抗性";
+	STATCOMPARE_DISPLAY_FIRERES	= "火焰抗性";
+	STATCOMPARE_DISPLAY_NATURERES = "自然抗性";
+	STATCOMPARE_DISPLAY_FROSTRES	= "冰霜抗性";
+	STATCOMPARE_DISPLAY_SHADOWRES	= "阴影抗性";
+	STATCOMPARE_DISPLAY_DETARRES	= "降低目标抗性";
+
+	STATCOMPARE_DISPLAY_FISHING	= "钓鱼";
+	STATCOMPARE_DISPLAY_MINING	= "挖矿";
+	STATCOMPARE_DISPLAY_HERBALISM	= "草药";
+	STATCOMPARE_DISPLAY_SKINNING	= "剥皮";
+	STATCOMPARE_DISPLAY_DEFENSE	= "防御技能";
+
+	STATCOMPARE_DISPLAY_BLOCK = "格挡";
+	STATCOMPARE_DISPLAY_TOBLOCK = "格挡率";
+	STATCOMPARE_DISPLAY_DODGE = "躲闪";
+	STATCOMPARE_DISPLAY_PARRY = "招架";
+	STATCOMPARE_DISPLAY_AP = "攻击强度";
+	STATCOMPARE_DISPLAY_CRIT = "致命";
+	STATCOMPARE_DISPLAY_RAP = "远程攻击强度";
+	STATCOMPARE_DISPLAY_RCRIT = "远程攻击致命";
+	STATCOMPARE_DISPLAY_TOHIT = "命中率";
+	STATCOMPARE_DISPLAY_HEALTHREGEN = "生命再生";
+	STATCOMPARE_DISPLAY_MANAREGEN = "法力再生";
+	STATCOMPARE_DISPLAY_MANAREGENSPI = "精神回魔";
+	STATCOMPARE_DISPLAY_HEALTH = "生命值";
+	STATCOMPARE_DISPLAY_MANA = "法力值";
+
+	STATCOMPARE_TOOLTIP_MINIMAP = "装备属性统计&比较\n左键点击打开菜单\n";
+	STATCOMPARE_MINIMAP_ENABLE = "启用";
+	STATCOMPARE_MINIMAP_DISABLE = "停用";
+	STATCOMPARE_MINIMAP_CONFIG = "配置";
+	STATCOMPARE_TOOLTIP_MINIMAP1 = "装备属性统计&比较\n左键点击打开菜单\n";
+	STATCOMPARE_MINIMAPBUTTONPOS = "小地图按钮位置";
+	STATCOMPARE_MINIMAPBUTTON_POS_TOOLTIP = "允许你移动装备属性统计&比较窗口图标在迷离地图上的位置";
+	STATCOMPARE_SHOW_MINIMAP_BUTTON = "显示/隐藏小地图按钮";
+	STATCOMPARE_SHOW_SELFFRAME = "察看对方玩家信息时显示自己的属性比较窗口";
+	STATCOMPARE_SHOW_BUFFBONUS = "统计装备属性时加入Buf加成统计信息";
 end

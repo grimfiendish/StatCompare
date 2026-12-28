@@ -1,4 +1,0 @@
-<Ui xmlns="http://www.blizzard.com/wow/ui/">
-  <Include file="..\StatCompareUI\Localization.lua"/>
-  <Include file="..\StatCompareUI\SCOptions.xml"/>
-</Ui>

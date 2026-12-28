@@ -1,0 +1,27 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <Include file="Locales\enUS.lua"/>
+    <Include file="Locales\zhCN.lua"/>
+    <Include file="Locales\zhTW.lua"/>
+    <Include file="Locales\Load.lua"/>
+
+    <Include file="Modules\TutorialUI.lua"/>
+
+    <Include file="UI\SCOptions.lua"/>
+    <Include file="StatScanner.lua"/>
+    <Include file="StatCompare.lua"/>
+    <Include file="UI\StatCompare.xml"/>
+
+    <Include file="Integrations\BCSLib.lua"/>
+
+    <Include file="Modules\TalentSpec.lua"/>
+    <Include file="Modules\ActiveBuffs.lua"/>
+    <Include file="Modules\EquipmentEnchants.lua"/>
+
+    <Include file="Modules\BuffScanner.lua"/>
+
+    <Include file="Modules\CharStats.lua"/>
+
+    <Include file="Modules\SpellsStats.lua"/>
+
+    <Include file="UI\SCOptions.xml"/>
+</Ui>

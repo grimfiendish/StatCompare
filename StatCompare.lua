@@ -713,16 +713,30 @@ function StatScanner_GetStatsDisplayText(bonuses,bSelfStat)
 			continue = false
 		end
 
+		local displayBonus = bonuses[e.effect];
+		if continue and bSelfStat == 1 then
+			local getter;
+			if e.effect == "HEAL" then
+				getter = StatCompare_GetPlayerHealingTalentBonus;
+			elseif e.effect == "DMG" then
+				getter = StatCompare_GetPlayerSpellDamageTalentBonus;
+			end
+			local talentBonus = getter and getter() or 0;
+			if talentBonus > 0 then
+				displayBonus = (displayBonus or 0) + talentBonus;
+			end
+		end
+
 		if continue and BCSLib and BCSLib.StatHasCallback and BCSLib:StatHasCallback(e.effect) then
 			local bcs_stat = BCSLib:GetStat(e.effect, (bSelfStat == 1 and "player" or "target"))
 			if bcs_stat ~= nil and bcs_stat ~= "" and bcs_stat ~= 0 then 
 				val =  bcs_stat.." *"
 			end
-		elseif(continue and bonuses[e.effect]) then
+		elseif(continue and displayBonus) then
 			if(e.format) then
-		   		val = format(e.format,bonuses[e.effect]);
+				val = format(e.format,displayBonus);
 			else
-				val = bonuses[e.effect];
+				val = displayBonus;
 			end;
 
 			if (bSelfStat==1) then

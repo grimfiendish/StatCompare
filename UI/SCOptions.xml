@@ -961,8 +961,8 @@
 						</Anchors>
 					</Texture>
 				</Layer>
-				<HighlightTexture alphaMode="ADD" file="Interface\Minimap\UI-Minimap-ZoomButton-Highlight"/>
 			</Layers>
+			<HighlightTexture alphaMode="ADD" file="Interface\Minimap\UI-Minimap-ZoomButton-Highlight"/>
 		</Button>
 	</Frames>
 </Frame>
