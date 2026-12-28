@@ -75,6 +75,8 @@ function SC_Localization_enUS()
 	STATCOMPARE_SPEED	= "Attack and Casting Speed";
 	STATCOMPARE_VAMPIRISM	= "Vampirism";
 	STATCOMPARE_ARMORPEN	= "Armor Penetration";
+	STATCOMPARE_MELEEHASTE	= "Melee Attack Speed";
+	STATCOMPARE_ENERGYTICK	= "Energy Tick Reduction";
 	STATCOMPARE_ARCANERES	= "Arcane";	
 	STATCOMPARE_FIRERES	= "Fire";
 	STATCOMPARE_NATURERES	= "Nature";
