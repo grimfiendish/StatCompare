@@ -8,6 +8,7 @@ Activation and inspection
 - Keep minimap settings and slash commands available while disabled, and defer building the item cache until StatCompare is enabled.
 
 Spell and stat calculations
+- Read supported talents by icon first, with an exact English name fallback when the icon is missing.
 - Use the highest learned spell rank with available data for the player's own spells. Use the highest listed rank when inspecting another player, without assuming that player's talents.
 - Use learned talent ranks for supported classes and update verified spell base values from the OctoWoW spell database.
 - Estimate critical chance separately from critical damage or healing. Apply spell-specific talents to the spells they affect.

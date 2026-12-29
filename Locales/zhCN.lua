@@ -1,4 +1,5 @@
 StatCompareLocaleLoaders.zhCN = function()
+	STATCOMPARE_MELEEHASTE = "近战攻击速度";
 	STATCOMPARE_HOLY_NOVA_HEAL_PER_ALLY = "神圣新星（每名队友）";
 	STATCOMPARE_SPELL_CRIT_CHANCE = "暴击率";
 	STATCOMPARE_PWS_NAME = "真言术：盾";

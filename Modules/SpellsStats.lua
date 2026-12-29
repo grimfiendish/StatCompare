@@ -91,37 +91,37 @@ local SC_TALENT_ICE_SHARDS = 53;
 local SC_TALENT_ARCANE_POTENCY = 54;
 
 SC_Talents = {
-  [SC_TALENT_ARCANE_POTENCY] = {type="c", rankratio = {[1]=1.5, [2]=2}; texture="Interface\\Icons\\INV_Enchant_EssenceMagicLarge" };
-  [SC_TALENT_ICE_SHARDS] = {type="c", rankratio = {[1]=1.2, [2]=1.4, [3]=1.6, [4]=1.8, [5]=2}; texture="Interface\\Icons\\Spell_Frost_IceShard" };
-  [SC_TALENT_PIERCING_ICE] = {type="n", rankratio = {[1]=1.02, [2]=1.04, [3]=1.06}; texture="Interface\\Icons\\Spell_Frost_FrostBolt" };
-  [SC_TALENT_FIRE_POWER] = {type="n", rankratio = {[1]=1.02, [2]=1.04, [3]=1.06, [4]=1.08, [5]=1.1}; texture="Interface\\Icons\\Spell_Fire_Immolation" };
-  [SC_TALENT_ELEMENTAL_FURY_CRIT] = {type="c", rankratio = {[1]=1.5, [2]=2}; texture="Interface\\Icons\\Spell_Fire_Volcano" };
-  [SC_TALENT_CALL_OF_FLAME] = {type="n", rankratio = {[1]=1.05, [2]=1.1, [3]=1.15}; texture="Interface\\Icons\\Spell_Fire_Immolation" };
-  [SC_TALENT_CONCUSSION] = {type="n", rankratio = {[1]=1.01, [2]=1.02, [3]=1.03, [4]=1.04, [5]=1.05}; texture="Interface\\Icons\\Spell_Fire_Fireball" };
-  [SC_TALENT_MOONFURY] = {type="n", rankratio = {[1]=1.04, [2]=1.08, [3]=1.12}; texture="Interface\\Icons\\Spell_Nature_MoonGlow" };
+  [SC_TALENT_ARCANE_POTENCY] = {englishName="Arcane Potency", type="c", rankratio = {[1]=1.5, [2]=2}; texture="Interface\\Icons\\INV_Enchant_EssenceMagicLarge" };
+  [SC_TALENT_ICE_SHARDS] = {englishName="Ice Shards", type="c", rankratio = {[1]=1.2, [2]=1.4, [3]=1.6, [4]=1.8, [5]=2}; texture="Interface\\Icons\\Spell_Frost_IceShard" };
+  [SC_TALENT_PIERCING_ICE] = {englishName="Piercing Ice", type="n", rankratio = {[1]=1.02, [2]=1.04, [3]=1.06}; texture="Interface\\Icons\\Spell_Frost_FrostBolt" };
+  [SC_TALENT_FIRE_POWER] = {englishName="Fire Power", type="n", rankratio = {[1]=1.02, [2]=1.04, [3]=1.06, [4]=1.08, [5]=1.1}; texture="Interface\\Icons\\Spell_Fire_Immolation" };
+  [SC_TALENT_ELEMENTAL_FURY_CRIT] = {englishName="Elemental Fury", type="c", rankratio = {[1]=1.5, [2]=2}; texture="Interface\\Icons\\Spell_Fire_Volcano" };
+  [SC_TALENT_CALL_OF_FLAME] = {englishName="Call of Flame", type="n", rankratio = {[1]=1.05, [2]=1.1, [3]=1.15}; texture="Interface\\Icons\\Spell_Fire_Immolation" };
+  [SC_TALENT_CONCUSSION] = {englishName="Concussion", type="n", rankratio = {[1]=1.01, [2]=1.02, [3]=1.03, [4]=1.04, [5]=1.05}; texture="Interface\\Icons\\Spell_Fire_Fireball" };
+  [SC_TALENT_MOONFURY] = {englishName="Moonfury", type="n", rankratio = {[1]=1.04, [2]=1.08, [3]=1.12}; texture="Interface\\Icons\\Spell_Nature_MoonGlow" };
 -- Druid
-  [SC_TALENT_GIF_OF_NATURE] = {type="n", rankratio = {[0]=1.00; [1]=1.02; [2]=1.04; [3]=1.06; [4]=1.08; [5]=1.10}; texture="Interface\\Icons\\Spell_Nature_ProtectionformNature" };
-  [SC_TALENT_IMPROVED_MOONFIRE] = {type="n", rankratio = {[1]=1.05, [2]=1.1}; texture="Interface\\Icons\\Spell_Nature_Starfall" };
-  [SC_TALENT_VENGEANCE] = {type="c", rankratio = {[1]=1.2, [2]=1.4, [3]=1.6, [4]=1.8, [5]=2}; texture="Interface\\Icons\\Spell_Nature_Purge" };
-  [SC_TALENT_INTENSITY] = {type="n", rankratio={[0]=0.0;[1]=0.05;[2]=0.10;[3]=0.15;}; texture="Interface\\Icons\\Spell_Frost_WindWalkOn"};
+  [SC_TALENT_GIF_OF_NATURE] = {englishName="Gift of Nature", type="n", rankratio = {[0]=1.00; [1]=1.02; [2]=1.04; [3]=1.06; [4]=1.08; [5]=1.10}; texture="Interface\\Icons\\Spell_Nature_ProtectionformNature" };
+  [SC_TALENT_IMPROVED_MOONFIRE] = {englishName="Improved Moonfire", type="n", rankratio = {[1]=1.05, [2]=1.1}; texture="Interface\\Icons\\Spell_Nature_Starfall" };
+  [SC_TALENT_VENGEANCE] = {englishName="Vengeance", type="c", rankratio = {[1]=1.2, [2]=1.4, [3]=1.6, [4]=1.8, [5]=2}; texture="Interface\\Icons\\Spell_Nature_Purge" };
+  [SC_TALENT_INTENSITY] = {englishName="Intensity", type="n", rankratio={[0]=0.0;[1]=0.05;[2]=0.10;[3]=0.15;}; texture="Interface\\Icons\\Spell_Frost_WindWalkOn"};
 -- Priest
-  [SC_TALENT_SPIRITUAL_HEALING] = {type="n", rankratio = {[1]=1.06; [2]=1.12; [3]=1.18; [4]=1.24; [5]=1.30}; texture="Interface\\Icons\\Spell_Nature_MoonGlow" };
-  [SC_TALENT_IMPROVED_RENEW] = {type="n", rankratio = {[1]=1.05; [2]=1.10; [3]=1.15}; texture="Interface\\Icons\\Spell_Holy_Renew" };
-  [SC_TALENT_SPIRITUAL_GUIDANCE] = {type="n", spiritratio = {[0]=0.00; [1]=0.05; [2]=0.10; [3]=0.15; [4]=0.20; [5]=0.25}; texture="Interface\\Icons\\Spell_Holy_SpiritualGuidence" };
-  [SC_TALENT_FORCE_OF_WILL] = {type="n", rankratio = {[1]=1.01; [2]=1.02; [3]=1.03; [4]=1.04; [5]=1.05}; texture="Interface\\Icons\\Spell_Nature_SlowingTotem" };
-  [SC_TALENT_DARKNESS] = {type="n", rankratio = {[1]=1.02; [2]=1.04; [3]=1.06; [4]=1.08; [5]=1.10}; texture="Interface\\Icons\\Spell_Shadow_Twilight" };
-  [SC_TALENT_MEDITATION] = {type="n", rankratio={[0]=0.0;[1]=0.05;[2]=0.10;[3]=0.15;}; texture = "Interface\\Icons\\Spell_Nature_Sleep"};
+  [SC_TALENT_SPIRITUAL_HEALING] = {englishName="Spiritual Healing", type="n", rankratio = {[1]=1.06; [2]=1.12; [3]=1.18; [4]=1.24; [5]=1.30}; texture="Interface\\Icons\\Spell_Nature_MoonGlow" };
+  [SC_TALENT_IMPROVED_RENEW] = {englishName="Improved Renew", type="n", rankratio = {[1]=1.05; [2]=1.10; [3]=1.15}; texture="Interface\\Icons\\Spell_Holy_Renew" };
+  [SC_TALENT_SPIRITUAL_GUIDANCE] = {englishName="Spiritual Guidance", type="n", spiritratio = {[0]=0.00; [1]=0.05; [2]=0.10; [3]=0.15; [4]=0.20; [5]=0.25}; texture="Interface\\Icons\\Spell_Holy_SpiritualGuidence" };
+  [SC_TALENT_FORCE_OF_WILL] = {englishName="Force of Will", type="n", rankratio = {[1]=1.01; [2]=1.02; [3]=1.03; [4]=1.04; [5]=1.05}; texture="Interface\\Icons\\Spell_Nature_SlowingTotem" };
+  [SC_TALENT_DARKNESS] = {englishName="Darkness", type="n", rankratio = {[1]=1.02; [2]=1.04; [3]=1.06; [4]=1.08; [5]=1.10}; texture="Interface\\Icons\\Spell_Shadow_Twilight" };
+  [SC_TALENT_MEDITATION] = {englishName="Meditation", type="n", rankratio={[0]=0.0;[1]=0.05;[2]=0.10;[3]=0.15;}; texture = "Interface\\Icons\\Spell_Nature_Sleep"};
 -- Shaman
-  [SC_TALENT_ELEMENTAL_FURY] = {type="n", rankratio = {[1]=1.05, [2]=1.1}; texture="Interface\\Icons\\Spell_Fire_Volcano" };
+  [SC_TALENT_ELEMENTAL_FURY] = {englishName="Elemental Fury", type="n", rankratio = {[1]=1.05, [2]=1.1}; texture="Interface\\Icons\\Spell_Fire_Volcano" };
 -- Paladin
-  [SC_TALENT_HEALING_LIGHT] = {type="n", rankratio = {[0]=1.00; [1]=1.04; [2]=1.08; [3]=1.12}; texture="Interface\\Icons\\Spell_Holy_HolyBolt" };
+  [SC_TALENT_HEALING_LIGHT] = {englishName="Healing Light", type="n", rankratio = {[0]=1.00; [1]=1.04; [2]=1.08; [3]=1.12}; texture="Interface\\Icons\\Spell_Holy_HolyBolt" };
 -- Warlock
-  [SC_TALENT_IMPROVED_DRAINS] = {type="n", rankratio = {[1]=1.05, [2]=1.1}; texture="Interface\\Icons\\Spell_Shadow_LifeDrain02" };
-  [SC_TALENT_IMPROVED_CURSE_OF_AGONY] = {type="n", rankratio = {[1]=1.03, [2]=1.06, [3]=1.1}; texture="Interface\\Icons\\Spell_Shadow_CurseOfSargeras" };
-  [SC_TALENT_SHADOW_MASTERY] = {type="n", rankratio = {[1]=1.02, [2]=1.04, [3]=1.06, [4]=1.08, [5]=1.1}; texture="Interface\\Icons\\Spell_Shadow_ShadeTrueSight" };
-  [SC_TALENT_IMPROVED_IMMOLATE] = {type="n", rankratio = {[1]=1.04, [2]=1.08, [3]=1.12, [4]=1.16, [5]=1.2}; texture="Interface\\Icons\\Spell_Fire_Immolation" };
-  [SC_TALENT_RUIN] = {type="c", rankratio = {[1]=2}; texture="Interface\\Icons\\Spell_Shadow_ShadowWordPain" };
-  [SC_TALENT_EMBERSTOM] = {type="n", rankratio = {[1]=1.02, [2]=1.04, [3]=1.06, [4]=1.08, [5]=1.1}; texture="Interface\\Icons\\Spell_Fire_SelfDestruct" };
+  [SC_TALENT_IMPROVED_DRAINS] = {englishName="Improved Drains", type="n", rankratio = {[1]=1.05, [2]=1.1}; texture="Interface\\Icons\\Spell_Shadow_LifeDrain02" };
+  [SC_TALENT_IMPROVED_CURSE_OF_AGONY] = {englishName="Improved Curse of Agony", type="n", rankratio = {[1]=1.03, [2]=1.06, [3]=1.1}; texture="Interface\\Icons\\Spell_Shadow_CurseOfSargeras" };
+  [SC_TALENT_SHADOW_MASTERY] = {englishName="Shadow Mastery", type="n", rankratio = {[1]=1.02, [2]=1.04, [3]=1.06, [4]=1.08, [5]=1.1}; texture="Interface\\Icons\\Spell_Shadow_ShadeTrueSight" };
+  [SC_TALENT_IMPROVED_IMMOLATE] = {englishName="Improved Immolate", type="n", rankratio = {[1]=1.04, [2]=1.08, [3]=1.12, [4]=1.16, [5]=1.2}; texture="Interface\\Icons\\Spell_Fire_Immolation" };
+  [SC_TALENT_RUIN] = {englishName="Ruin", type="c", rankratio = {[1]=2}; texture="Interface\\Icons\\Spell_Shadow_ShadowWordPain" };
+  [SC_TALENT_EMBERSTOM] = {englishName="Emberstorm", type="n", rankratio = {[1]=1.02, [2]=1.04, [3]=1.06, [4]=1.08, [5]=1.1}; texture="Interface\\Icons\\Spell_Fire_SelfDestruct" };
 };
 --[[
   ************* SPELLS *************
@@ -1311,10 +1311,6 @@ SC_HEALING_OF_THE_AGES_TEXTURE = "spell_nature_healingwavegreater";
 SC_UNSTABLE_POWER_TEXTURE = "spell_lightning_lightningbolt01";
 
 
-local function StatCompare_GetTalentRank(talent, talentRanks)
-	return talent.texture and talentRanks[string.lower(talent.texture)];
-end
-
 local SC_UNTAMED_TRAPPER_ICON = "interface\\icons\\spell_nature_slow";
 
 local function _SC_GetEstimated(bself, SpellName,SpellRank,talentRanks,priestRanks,healingTalentBonus,trapAttackPower)
@@ -1340,8 +1336,8 @@ local function _SC_GetEstimated(bself, SpellName,SpellRank,talentRanks,priestRan
 			if(tinfos.ratios) then -- Ratio
 				for _,tid in pairs(tinfos.ratios) do
 					local talent = SC_Talents[tid];
-					local rank = StatCompare_GetTalentRank(talent, talentRanks);
-					if rank and rank > 0 then
+					local rank = StatCompare_GetTalentRank(talentRanks, talent.texture, talent.englishName);
+					if rank > 0 then
 						local ratio = talent.rankratio and talent.rankratio[rank];
 						if ratio and talent.type ~= "c" then
 							estimated = estimated * ratio;
@@ -1399,7 +1395,7 @@ local function _SC_GetEstimated(bself, SpellName,SpellRank,talentRanks,priestRan
 			tickval = estimated / infos.totle;
 			tick = infos.tick;
 			ticktotal = infos.totle;
-			if SpellName == SC_SPELL_RENEW and priestRanks and priestRanks[SC_EMPOWERED_RECOVERY_ICON] then
+			if SpellName == SC_SPELL_RENEW and priestRanks and StatCompare_GetTalentRank(priestRanks, SC_EMPOWERED_RECOVERY_ICON, "Empowered Recovery") > 0 then
 				ticktotal = ticktotal + 1;
 				estimated = estimated + tickval;
 			end
@@ -1414,8 +1410,8 @@ local function _SC_GetEstimated(bself, SpellName,SpellRank,talentRanks,priestRan
 					if(tmpinfos.ratios) then -- Ratio
 						for _,tmpid in pairs(tmpinfos.ratios) do
 							local talent = SC_Talents[tmpid];
-							local rank = StatCompare_GetTalentRank(talent, talentRanks);
-							local ratio = rank and talent.rankratio and talent.rankratio[rank];
+							local rank = StatCompare_GetTalentRank(talentRanks, talent.texture, talent.englishName);
+							local ratio = rank > 0 and talent.rankratio and talent.rankratio[rank];
 							if ratio and talent.type ~= "c" then
 								hotestimated = hotestimated * ratio;
 							end
@@ -1508,16 +1504,16 @@ local spellCritBase = {
 	WARLOCK = { 60.6, 1.7 },
 };
 
-local improvedMoonfire = { "interface\\icons\\spell_nature_starfall", { 5, 10 } };
-local improvedRegrowth = { "interface\\icons\\spell_nature_resistnature", { 10, 20, 30, 40, 50 } };
-local holyPower = { "interface\\icons\\spell_holy_power", { 2, 4, 6 } };
-local divineFavor = { "interface\\icons\\spell_holy_heal", { 10, 20, 30, 40, 50 } };
-local callOfThunder = { "interface\\icons\\spell_nature_callstorm", { 1, 2, 3, 4, 6 } };
-local tidalMastery = { "interface\\icons\\spell_nature_tranquility", { 1, 2, 3, 4, 5 } };
-local arcaneImpact = { "interface\\icons\\spell_nature_wispsplode", { 2, 4, 6 } };
-local criticalMass = { "interface\\icons\\spell_nature_wispheal", { 2, 4, 6 } };
-local devastation = { "interface\\icons\\spell_fire_flameshock", { 1, 2, 3, 4, 5 } };
-local improvedSearingPain = { "interface\\icons\\spell_fire_soulburn", { 2, 4, 6, 8, 10 } };
+local improvedMoonfire = { texture = "interface\\icons\\spell_nature_starfall", englishName = "Improved Moonfire", bonuses = { 5, 10 } };
+local improvedRegrowth = { texture = "interface\\icons\\spell_nature_resistnature", englishName = "Improved Regrowth", bonuses = { 10, 20, 30, 40, 50 } };
+local holyPower = { texture = "interface\\icons\\spell_holy_power", englishName = "Holy Power", bonuses = { 2, 4, 6 } };
+local divineFavor = { texture = "interface\\icons\\spell_holy_heal", englishName = "Divine Favor", bonuses = { 10, 20, 30, 40, 50 } };
+local callOfThunder = { texture = "interface\\icons\\spell_nature_callstorm", englishName = "Call of Thunder", bonuses = { 1, 2, 3, 4, 6 } };
+local tidalMastery = { texture = "interface\\icons\\spell_nature_tranquility", englishName = "Tidal Mastery", bonuses = { 1, 2, 3, 4, 5 } };
+local arcaneImpact = { texture = "interface\\icons\\spell_nature_wispsplode", englishName = "Arcane Impact", bonuses = { 2, 4, 6 } };
+local criticalMass = { texture = "interface\\icons\\spell_nature_wispheal", englishName = "Critical Mass", bonuses = { 2, 4, 6 } };
+local devastation = { texture = "interface\\icons\\spell_fire_flameshock", englishName = "Devastation", bonuses = { 1, 2, 3, 4, 5 } };
+local improvedSearingPain = { texture = "interface\\icons\\spell_fire_soulburn", englishName = "Improved Searing Pain", bonuses = { 2, 4, 6, 8, 10 } };
 
 local spellCritTalents = {
 	[SC_SPELL_MOONFIRE] = { improvedMoonfire },
@@ -1561,8 +1557,8 @@ local function StatCompare_GetEstimatedCritChance(class, spellId, base, talentRa
 	local modifiers = spellCritTalents[spellId];
 	if modifiers then
 		for _, modifier in ipairs(modifiers) do
-			local rank = talentRanks[modifier[1]];
-			chance = chance + (modifier[2][rank] or 0);
+			local rank = StatCompare_GetTalentRank(talentRanks, modifier.texture, modifier.englishName);
+			chance = chance + (modifier.bonuses[rank] or 0);
 		end
 	end
 	return math.min(100, math.max(0, chance));
@@ -1597,23 +1593,16 @@ function StatCompare_SpellStats_Scan(fullstats, unit)
 	local _, race = UnitRace(sunit);
 	local _, class = UnitClass(sunit);
 
-	local talentRanks = {};
+	local talentRanks;
 	local spellbookRanks;
 	if bself then
 		spellbookRanks = StatCompare_GetSpellbookRanks();
-		for tab = 1, GetNumTalentTabs() do
-			for index = 1, GetNumTalents(tab) do
-				local _, icon, _, _, rank = GetTalentInfo(tab, index);
-				if icon and rank and rank > 0 then
-					talentRanks[string.lower(icon)] = rank;
-				end
-			end
-		end
+		talentRanks = StatCompare_ReadPlayerTalentRanks();
 	end
 	local priestRanks = class == "PRIEST" and talentRanks or nil;
 	local healingTalentBonus = bself and not priestRanks and StatCompare_GetPlayerHealingTalentBonus(talentRanks) or 0;
 	local trapAttackPower;
-	if bself and class == "HUNTER" and talentRanks[SC_UNTAMED_TRAPPER_ICON] then
+	if bself and class == "HUNTER" and StatCompare_GetTalentRank(talentRanks, SC_UNTAMED_TRAPPER_ICON, "Untamed Trapper") > 0 then
 		local base, bonus, penalty = UnitAttackPower("player");
 		trapAttackPower = math.max(0,base + bonus + penalty);
 	end
@@ -1658,15 +1647,15 @@ function StatCompare_SpellStats_Scan(fullstats, unit)
 	local forceOfWill = 0;
 	local divinity = 0;
 	if priestRanks and bself then
-		forceOfWill = priestRanks[string.lower(SC_Talents[SC_TALENT_FORCE_OF_WILL].texture)] or 0;
-		divinity = priestRanks[SC_DIVINITY_ICON] or 0;
+		forceOfWill = StatCompare_GetTalentRank(priestRanks, SC_Talents[SC_TALENT_FORCE_OF_WILL].texture, SC_Talents[SC_TALENT_FORCE_OF_WILL].englishName);
+		divinity = StatCompare_GetTalentRank(priestRanks, SC_DIVINITY_ICON, "Divinity");
 
 		local shieldRank = StatCompare_GetSupportedSpellRank(spellbookRanks, STATCOMPARE_PWS_NAME, SC_SPELL_PWS);
 		local shield = SC_SpellRanks[SC_SPELL_PWS][shieldRank];
 		if shield then
-			local guidance = priestRanks[string.lower(SC_Talents[SC_TALENT_SPIRITUAL_GUIDANCE].texture)] or 0;
+			local guidance = StatCompare_GetTalentRank(priestRanks, SC_Talents[SC_TALENT_SPIRITUAL_GUIDANCE].texture, SC_Talents[SC_TALENT_SPIRITUAL_GUIDANCE].englishName);
 			local shieldPower = StatCompare_SpellStats_GetTotalValue("HEAL") + StatCompare_GetSpiritualGuidanceBonus(guidance);
-			local improvedShield = priestRanks[SC_IMPROVED_PWS_ICON] or 0;
+			local improvedShield = StatCompare_GetTalentRank(priestRanks, SC_IMPROVED_PWS_ICON, "Improved Power Word: Shield");
 			-- Treat both absorb talents as additive percentage modifiers.
 			local absorption = (shield.base + shieldPower * shield.castratio * shield.levelratio)
 				* (1 + improvedShield * 0.05 + forceOfWill * 0.04);

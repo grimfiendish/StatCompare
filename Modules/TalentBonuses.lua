@@ -3,20 +3,37 @@
 
 -- Turtle WoW clones' rogue talent (Combat tree). Rank 1 = 2%, rank 2 = 5% melee attack speed.
 -- It also shortens the time between Energy ticks by an amount equal to Agility.
-local BLADE_RUSH_NAME = "Blade Rush";
+local BLADE_RUSH_ICON = "Interface\\Icons\\Ability_Warrior_WeaponMastery";
 local BLADE_RUSH_HASTE = { 2, 5 };
 
-local function _GetTalentRank(talentName)
-	local t, i;
-	for t = 1, GetNumTalentTabs() do
-		for i = 1, GetNumTalents(t) do
-			local name, _, _, _, rank = GetTalentInfo(t, i);
-			if name == talentName then
-				return rank or 0;
+function StatCompare_ReadPlayerTalentRanks()
+	local ranks = { icons = {}, names = {} };
+	for tab = 1, GetNumTalentTabs() do
+		for index = 1, GetNumTalents(tab) do
+			local name, icon, _, _, rank = GetTalentInfo(tab, index);
+			rank = rank or 0;
+			if icon then
+				local key = string.lower(icon);
+				-- Keep the last learned rank if multiple talents share an icon.
+				if rank > 0 or ranks.icons[key] == nil then
+					ranks.icons[key] = rank;
+				end
+			end
+			if name then
+				ranks.names[name] = rank;
 			end
 		end
 	end
-	return 0;
+	return ranks;
+end
+
+function StatCompare_GetTalentRank(talentRanks, texture, englishName)
+	if not talentRanks then return 0; end
+	local rank = talentRanks.icons[string.lower(texture)];
+	if rank == nil then
+		rank = talentRanks.names[englishName];
+	end
+	return rank or 0;
 end
 
 function StatCompare_TalentBonuses_Scan(bonuses, unit)
@@ -28,7 +45,7 @@ function StatCompare_TalentBonuses_Scan(bonuses, unit)
 		return;
 	end
 
-	local rank = _GetTalentRank(BLADE_RUSH_NAME);
+	local rank = StatCompare_GetTalentRank(StatCompare_ReadPlayerTalentRanks(), BLADE_RUSH_ICON, "Blade Rush");
 	if rank > 0 and BLADE_RUSH_HASTE[rank] then
 		bonuses["MELEEHASTE"] = (bonuses["MELEEHASTE"] or 0) + BLADE_RUSH_HASTE[rank];
 		local _, agility = UnitStat("player", 2);
@@ -45,47 +62,26 @@ function StatCompare_GetSpiritualGuidanceBonus(rank)
 	return math.floor(ratio * spirit);
 end
 
-local function StatCompare_FindPlayerTalentRank(texture)
-	local expected = string.lower(texture);
-	for tab = 1, GetNumTalentTabs() do
-		for index = 1, GetNumTalents(tab) do
-			local _, icon, _, _, rank = GetTalentInfo(tab, index);
-			if icon and string.lower(icon) == expected then
-				return rank or 0;
-			end
-		end
-	end
-	return 0;
-end
-
 function StatCompare_SpellStats_CheckTalents(talentId)
 	local talent = SC_Talents[talentId];
 	if not talent or not talent.rankratio or not talent.texture then return 0; end
-	return talent.rankratio[StatCompare_FindPlayerTalentRank(talent.texture)] or 0;
+	return talent.rankratio[StatCompare_GetTalentRank(StatCompare_ReadPlayerTalentRanks(), talent.texture, talent.englishName)] or 0;
 end
 
 function StatCompare_GetPlayerSpellDamageTalentBonus()
 	local _, class = UnitClass("player");
 	if class ~= "PRIEST" then return 0; end
 	local talent = SC_Talents[SC_TALENT_SPIRITUAL_GUIDANCE];
-	return StatCompare_GetSpiritualGuidanceBonus(StatCompare_FindPlayerTalentRank(talent.texture));
+	return StatCompare_GetSpiritualGuidanceBonus(StatCompare_GetTalentRank(StatCompare_ReadPlayerTalentRanks(), talent.texture, talent.englishName));
 end
 
 function StatCompare_GetIroncladHealingBonus(talentRanks)
 	local ironcladIcon = "interface\\icons\\inv_shoulder_30";
 	local toughnessIcon = "interface\\icons\\spell_holy_devotion";
-	local ironclad = 0;
-	local toughness = 0;
-	if talentRanks then
-		ironclad = talentRanks[ironcladIcon] or 0;
-		toughness = talentRanks[toughnessIcon] or 0;
-	else
-		ironclad = StatCompare_FindPlayerTalentRank(ironcladIcon);
-		if ironclad > 0 then
-			toughness = StatCompare_FindPlayerTalentRank(toughnessIcon);
-		end
-	end
+	talentRanks = talentRanks or StatCompare_ReadPlayerTalentRanks();
+	local ironclad = StatCompare_GetTalentRank(talentRanks, ironcladIcon, "Ironclad");
 	if ironclad > 0 then
+		local toughness = StatCompare_GetTalentRank(talentRanks, toughnessIcon, "Toughness");
 		local armor = UnitArmor("player");
 		local _, agility = UnitStat("player", 2);
 		-- Match the BCS estimate of item armor before Toughness.
