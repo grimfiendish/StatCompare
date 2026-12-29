@@ -2,6 +2,7 @@ Changelogs
 
 2.0.3
 Activation and inspection
+- Guard inspection and dressing-room callbacks when the original handlers are unavailable, and skip updates when comparison frame elements are missing.
 - Close the player, target and item comparison panels and the dressing-room tooltip immediately when using /statc off.
 - Keep normal inspection available and prevent hooks retained by pfUI from reopening comparison panels while StatCompare is disabled.
 - Keep minimap settings and slash commands available while disabled, and defer building the item cache until StatCompare is enabled.
@@ -45,6 +46,9 @@ Warlock
 Hunter
 - Use learned ranks for the modeled shots, stings and traps.
 - With Untamed Trapper learned, estimate Explosive Trap impact and periodic damage and Immolation Trap periodic damage from melee attack power. Explosive Trap is no longer shown as a critical hit.
+
+Rogue
+- Show the player's Blade Rush melee attack speed and Agility-based Energy tick reduction.
 
 Addon maintenance
 - Removed stale and duplicate script references from the frame XML.
