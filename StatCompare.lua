@@ -52,8 +52,9 @@ STATCOMPARE_EFFECTS = {
 
 	{ effect = "VAMPIRISM"        , name = STATCOMPARE_VAMPIRISM                  , format = "+%d%%"      , lformat = "%.2f%%"    , short = ""    , cat = "MISC"  , opt="ShowVampirism"  , show = 1 },
 	{ effect = "HASTE"            , name = STATCOMPARE_SPEED                      , format = "+%d%%"      , lformat = "%.2f%%"    , short = ""    , cat = "MISC"  , opt="ShowHaste"      , show = 1 },
+	{ effect = "SPELLHASTE", name = STATCOMPARE_SPELLHASTE, format = "+%d%%", short = "", cat = "MISC", opt = "ShowHaste", show = 1 },
 	{ effect = "MELEEHASTE"       , name = STATCOMPARE_MELEEHASTE                 , format = "+%d%%"      , lformat = "%.2f%%"    , short = ""    , cat = "MISC"  , opt="ShowMeleeHaste" , show = 1 },
-	{ effect = "ENERGYTICK"       , name = STATCOMPARE_ENERGYTICK                 , format = "-%d"        , lformat = "%d"        , short = ""    , cat = "MISC"  , opt="ShowEnergyTick" , show = 1 },
+	{ effect = "ENERGYTICK"       , name = STATCOMPARE_ENERGYTICK                 , format = "-%d ms"     , lformat = "%d ms"        , short = ""    , cat = "MISC"  , opt="ShowEnergyTick" , show = 1 },
 	{ effect = "ARMORPEN"         , name = STATCOMPARE_ARMORPEN                   , format = "+%d"        , lformat = "%d"        , short = ""    , cat = "MISC"  , opt="ShowArmorPen"   , show = 1 },
 	
 	{ effect = "ARCANERES"        , name = STATCOMPARE_ARCANERES                  , format = "+%d"        , lformat = "%d"        , short = "AR"  , cat = "RES"   , opt="ShowArcaneRes"  , show = 1  , newline = 1  , showbonus = 0 },
@@ -84,7 +85,8 @@ STATCOMPARE_EFFECTS = {
 	{ effect = "TOHIT"            , name = STATCOMPARE_TOHIT                      , format = "+%d%%"      , lformat = "%.2f%%"    , short = "MH"  , cat = "BON"   , opt="ShowToHit"                 },
 	{ effect = "RANGEDATTACKPOWER", name = STATCOMPARE_RANGEDATTACKPOWER          , format = "+%d"        , lformat = "%d"        , short = "RA"  , cat = "BON"   , opt="ShowRAP"        , show = 1 },
 	{ effect = "RANGEDCRIT"       , name = STATCOMPARE_RANGEDCRIT                 , format = "+%d%%"      , lformat = "%.2f%%"    , short = "RC"  , cat = "BON"   , opt="ShowRCrit"      , show = 1 },
---TODO	{ effect = "RANGEDHIT"        , name = STATCOMPARE_RANGEDHIT                  , format = "+%d%%"      , lformat = "%.2f%%"    , short = "RH"  , cat = "BON"   , opt="ShowRHit"       , show = 1 },
+	{ effect = "OFFHANDHIT", name = STATCOMPARE_OFFHANDHIT, format = "+%d%%", short = "", cat = "BON", opt = "ShowToHit", show = 1 },
+	{ effect = "RANGEDHIT"        , name = STATCOMPARE_RANGEDHIT                  , format = "+%d%%"      , lformat = "%.2f%%"    , short = "RH"  , cat = "BON"   , opt="ShowToHit"       , show = 1 },
 
 	{ effect = "DMG"              , name = STATCOMPARE_DMG                        , format = "+%d"                                , short = "CD"  , cat = "SBON"                                    },
 	{ effect = "ARCANEDMG"        , name = STATCOMPARE_ARCANEDMG                  , format = "+%d"                                , short = "AD"  , cat = "SBON"                                    },
@@ -326,9 +328,13 @@ function StatCompare_Register(enable)
 	if (enable == 1) then
 		frame:RegisterEvent("UNIT_INVENTORY_CHANGED");
 		frame:RegisterEvent("UNIT_NAME_UPDATE");
+		frame:RegisterEvent("PLAYER_AURAS_CHANGED");
+		frame:RegisterEvent("CHARACTER_POINTS_CHANGED");
 	else
 		frame:UnregisterEvent("UNIT_INVENTORY_CHANGED");
 		frame:UnregisterEvent("UNIT_NAME_UPDATE");
+		frame:UnregisterEvent("PLAYER_AURAS_CHANGED");
+		frame:UnregisterEvent("CHARACTER_POINTS_CHANGED");
 	end
 end
 
@@ -364,6 +370,27 @@ function STATCOMPARE_SlashCmdHandler(msg)
 		DEFAULT_CHAT_FRAME:AddMessage(GREEN.." /statc dresson | dressoff"..CLOSE.." - "..STATCOMPARE_CFG_TOGGLE_FITTING_ROOM);
 		DEFAULT_CHAT_FRAME:AddMessage(GREEN.." /statc config  "..CLOSE.." - "..STATCOMPARE_CFG_SHOW_OPTIONS_WINDOW..(StatCompareOptFrame and "" or format(STATCOMPARE_CFG_REQUIRES_MODULE, "StatCompareUI")));
 		DEFAULT_CHAT_FRAME:AddMessage(GREEN.." /statc sets  "..CLOSE.." - "..STATCOMPARE_CFG_SHOW_SETS_WINDOW..(StatCompareSetsFrame and "" or format(STATCOMPARE_CFG_REQUIRES_MODULE, "StatCompareSets")));
+		DEFAULT_CHAT_FRAME:AddMessage(GREEN.." /statc bcs auto | off"..CLOSE.." - BetterCharacterStats integration");
+		DEFAULT_CHAT_FRAME:AddMessage(GREEN.." /statc sources on | off"..CLOSE.." - Attribute breakdown");
+		DEFAULT_CHAT_FRAME:AddMessage(GREEN.." /statc rangedcrit"..CLOSE.." - Ranged weapon tooltip diagnostics");
+	elseif (command == "bcs auto" or command == "bcs off" or command == "sources on" or command == "sources off") then
+		if command == "bcs auto" or command == "bcs off" then
+			StatCompare_SaveVar.UseBCS = command == "bcs auto" and 1 or 0;
+			StatScanner_GearCache.player = nil;
+		else
+			StatCompare_SaveVar.ShowSources = command == "sources on" and 1 or 0;
+		end
+		DEFAULT_CHAT_FRAME:AddMessage("StatCompare: "..command);
+		if StatCompare_enable == 1 and StatCompareSelfFrame:IsVisible() then
+			StatCompare_QueueInventoryRefresh("player", true);
+		end
+	elseif (command == "rangedcrit") then
+		local function output(text) DEFAULT_CHAT_FRAME:AddMessage(text); end
+		if BCSLib:GetPlayerSnapshot("player") and BCS.PrintRangedCritScan then
+			BCS:PrintRangedCritScan(output);
+		else
+			StatScanner_DebugRangedCrit(output);
+		end
 	elseif (command == "sets") then
 		if(StatCompareSetsFrame) then
 			StatCompareSetsFrame:Show();
@@ -455,6 +482,9 @@ function StatCompare_OnEvent()
 		if (arg1 == "player" or arg1 == "target") then
 			StatCompare_QueueInventoryRefresh(arg1);
 		end
+	elseif (event == "PLAYER_AURAS_CHANGED" or event == "CHARACTER_POINTS_CHANGED")
+		and StatCompare_enable == 1 and StatCompare_isLoaded == 1 and StatCompareSelfFrame:IsVisible() then
+		StatCompare_QueueInventoryRefresh("player", true);
 	elseif (event == "PLAYER_LOGOUT" and StatCompare_isLoaded == 1) then
 		-- save the player settings
 		StatCompare_SaveConfigInfo();
@@ -469,9 +499,9 @@ SC_RefreshFrame:SetScript("OnUpdate", function()
 	SC_RefreshTimer = SC_RefreshTimer - arg1;
 	if (SC_RefreshTimer > 0) then return; end
 	this:Hide();
-	for unit in pairs(SC_PendingRefresh) do
+	for unit, force in pairs(SC_PendingRefresh) do
 		SC_PendingRefresh[unit] = nil;
-		StatCompare_DoInventoryRefresh(unit);
+		StatCompare_DoInventoryRefresh(unit, force == 2);
 	end
 end);
 
@@ -481,17 +511,17 @@ StatCompare_CancelInventoryRefresh = function()
 	SC_RefreshTimer = 0;
 end;
 
-function StatCompare_QueueInventoryRefresh(unit)
-	SC_PendingRefresh[unit] = true;
+function StatCompare_QueueInventoryRefresh(unit, force)
+	SC_PendingRefresh[unit] = force and 2 or (SC_PendingRefresh[unit] or 1);
 	SC_RefreshTimer = 0.25;
 	SC_RefreshFrame:Show();
 end
 
-function StatCompare_DoInventoryRefresh(unit)
+function StatCompare_DoInventoryRefresh(unit, force)
 	if (StatCompare_enable ~= 1 or StatCompare_isLoaded ~= 1) then return; end
 	-- Gear unchanged (durability tick, ammo...) -> nothing to redraw.
 	local cached = StatScanner_GearCache and StatScanner_GearCache[unit];
-	if (cached) then
+	if (cached and not force) then
 		local sig = StatScanner_GetGearSignature(unit);
 		if (unit == "target") then
 			sig = (UnitName("target") or "?") .. "|" .. sig;
@@ -558,15 +588,7 @@ function SCInspectorFrameShow()
 	local tiptext = StatCompare_UpdateAndGetTooltipText(StatScanner_bonuses,0);
 	SCShowFrame(StatCompareTargetFrame,InspectorFrame,UnitName("target"),tiptext,-5,-12);
 
-	StatScanner_ScanUnit("player");
-	if(SC_BuffScanner_ScanAllInspect) then
-		-- Scan the buffers
-		SC_BuffScanner_ScanAllInspect(StatScanner_bonuses, "player");
-	end
-	if(StatCompare_CharStats_Scan) then
-		StatCompare_CharStats_Scan(StatScanner_bonuses, "player");
-	end
-	tiptext = StatCompare_GetTooltipText(StatScanner_bonuses,1);
+	tiptext = StatCompare_UpdateAndGetTooltipText(StatScanner_bonuses, 1);
 	SCShowFrame(StatCompareSelfFrame,StatCompareTargetFrame,UnitName("player"),tiptext,0,0);
 
 	if (oldInspectorFrameShow) then
@@ -718,7 +740,7 @@ function SCHideUIPanel(frame)
 	end
 end
 
-function StatScanner_GetStatsDisplayText(bonuses,bSelfStat)
+function StatScanner_GetStatsDisplayText(bonuses,bSelfStat, context)
 	local retstr,cat,val,lval = "","","","","";
 	local i;
 	local baseval = {};
@@ -763,6 +785,7 @@ function StatScanner_GetStatsDisplayText(bonuses,bSelfStat)
 		end
 
 		local displayBonus = bonuses[e.effect];
+		local talentBonus = 0;
 		if continue and bSelfStat == 1 then
 			local getter;
 			if e.effect == "HEAL" then
@@ -770,13 +793,24 @@ function StatScanner_GetStatsDisplayText(bonuses,bSelfStat)
 			elseif e.effect == "DMG" then
 				getter = StatCompare_GetPlayerSpellDamageTalentBonus;
 			end
-			local talentBonus = getter and getter() or 0;
+			talentBonus = getter and getter(context and context.talentRanks) or 0;
 			if talentBonus > 0 then
 				displayBonus = (displayBonus or 0) + talentBonus;
 			end
 		end
 
-		if continue and BCSLib and BCSLib.StatHasCallback and BCSLib:StatHasCallback(e.effect) then
+		local breakdown;
+		if continue and context and context.shared then
+			breakdown = BCSLib:GetPlayerBreakdown(e.effect);
+		end
+		if breakdown then
+			if breakdown.total ~= 0 or displayBonus then
+				val = format(e.lformat or e.format or "%s", breakdown.total).." *";
+			end
+		elseif continue and e.effect == "SPELLCRIT" and bSelfStat == 1 and StatCompare_GetPlayerSpellCrit
+			and not (BCSLib and BCSLib.StatHasCallback and BCSLib:StatHasCallback(e.effect)) then
+			val = format(e.lformat, StatCompare_GetPlayerSpellCrit(bonuses));
+		elseif continue and BCSLib and BCSLib.StatHasCallback and BCSLib:StatHasCallback(e.effect) then
 			local bcs_stat = BCSLib:GetStat(e.effect, (bSelfStat == 1 and "player" or "target"))
 			if bcs_stat ~= nil and bcs_stat ~= "" and bcs_stat ~= 0 then 
 				val =  bcs_stat.." *"
@@ -876,6 +910,27 @@ function StatScanner_GetStatsDisplayText(bonuses,bSelfStat)
 			else
 				retstr = retstr.. NORMAL_FONT_COLOR_CODE..val..FONT_COLOR_CODE_CLOSE;
 			end
+			if context and StatCompare_SaveVar and StatCompare_SaveVar.ShowSources == 1 then
+				if not breakdown and context.gear and displayBonus then
+					local equipment = context.gear[e.effect] or 0;
+					local auras = SC_BuffScanner_bonuses[e.effect] or 0;
+					local talent = talentBonus + (context.talentChanges and context.talentChanges[e.effect] or 0);
+					breakdown = { equipment = equipment, auras = auras, talents = talent, other = displayBonus - equipment - auras - talent };
+				end
+				if breakdown then
+					local parts = {};
+					local labels = { { "equipment", context.shared and "Equipment" or "Equipment and sets" },
+						{ "sets", "Set bonuses" }, { "enchants", "Identified enchants" }, { "talents", "Talents" },
+						{ "auras", "Auras" }, { "other", "Base stats and adjustments" } };
+					for _, entry in ipairs(labels) do
+						local amount = breakdown[entry[1]];
+						if amount and amount ~= 0 then table.insert(parts, format("%s %+.2f", entry[2], amount)); end
+					end
+					if table.getn(parts) > 0 then
+						retstr = retstr.."\n"..STATCOMPARE_TEXT_INDENT1..table.concat(parts, ", ");
+					end
+				end
+			end
 		end
 	end
 	return retstr;
@@ -893,38 +948,56 @@ function StatCompare_GetGearsetTooltipText(bonuses,bSelfStat)
 end
 
 function StatCompare_UpdateAndGetTooltipText(bonuses, bSelfStat)
-	StatScanner_ScanUnit((bSelfStat == 1 and "player" or "target"))
-
-	if(SC_BuffScanner_ScanAllInspect) then
-		-- Scan the buffers
-		SC_BuffScanner_ScanAllInspect(StatScanner_bonuses, (bSelfStat == 1 and "player" or "target"));
+	local unit = bSelfStat == 1 and "player" or "target";
+	local shared = BCSLib and BCSLib:GetPlayerSnapshot(unit);
+	local context = { shared = shared };
+	if unit == "player" and StatCompare_ReadPlayerTalentRanks then
+		context.talentRanks = StatCompare_ReadPlayerTalentRanks(shared and shared.talents);
 	end
-	if(StatCompare_CharStats_Scan) then
-		StatCompare_CharStats_Scan(StatScanner_bonuses, (bSelfStat == 1 and "player" or "target"));
+	StatScanner_ScanUnit(unit, shared and shared.equipment);
+	if StatCompare_SaveVar and StatCompare_SaveVar.ShowSources == 1 then
+		context.gear = {};
+		for effect, value in pairs(StatScanner_bonuses) do context.gear[effect] = value; end
 	end
-	if(StatCompare_TalentBonuses_Scan) then
-		StatCompare_TalentBonuses_Scan(StatScanner_bonuses, (bSelfStat == 1 and "player" or "target"));
+	if SC_BuffScanner_ScanAllInspect then
+		SC_BuffScanner_ScanAllInspect(StatScanner_bonuses, unit, shared and shared.buffs);
 	end
-
-	local tiptext = StatCompare_GetTooltipText(StatScanner_bonuses, bSelfStat);
-	return tiptext
+	if StatCompare_CharStats_Scan then
+		StatCompare_CharStats_Scan(StatScanner_bonuses, unit, context.talentRanks);
+	end
+	if StatCompare_TalentBonuses_Scan then
+		local beforeTalents;
+		if context.gear then
+			beforeTalents = {};
+			for effect, value in pairs(StatScanner_bonuses) do beforeTalents[effect] = value; end
+		end
+		StatCompare_TalentBonuses_Scan(StatScanner_bonuses, unit, context.talentRanks);
+		context.talentChanges = {};
+		if beforeTalents then
+			for effect, value in pairs(StatScanner_bonuses) do
+				context.talentChanges[effect] = value - (beforeTalents[effect] or 0);
+			end
+		end
+	end
+	return StatCompare_GetTooltipText(StatScanner_bonuses, bSelfStat, context);
 end
 
-
-function StatCompare_GetTooltipText(bonuses,bSelfStat)
+function StatCompare_GetTooltipText(bonuses,bSelfStat, context)
 	local retstr=""
 
 	if StatCompare_GetDisplayGroupSetting(bSelfStat, "BasicStats") then
-		retstr= retstr..StatScanner_GetStatsDisplayText(bonuses,bSelfStat)
+		retstr= retstr..StatScanner_GetStatsDisplayText(bonuses,bSelfStat, context)
 		retstr= retstr..StatCompare_GetGearsetTooltipText(bonuses,bSelfStat)
 	end
 
 	if StatCompare_GetDisplayGroupSetting(bSelfStat, "TalentSpec") and bSelfStat == 1 and StatCompare_GetTalentSpecToolTipText then
-		retstr= retstr..StatCompare_GetTalentSpecToolTipText()
+		retstr= retstr..StatCompare_GetTalentSpecToolTipText(context and context.shared and context.shared.talents)
 	end
 
 	if StatCompare_GetDisplayGroupSetting(bSelfStat, "SpellPowerStats") and StatCompare_GetSpellsTooltipText then
-		retstr= retstr..StatCompare_GetSpellsTooltipText(StatScanner_bonuses, bSelfStat == 1 and "player" or "target");
+		local crit = context and context.shared and BCSLib:GetPlayerBreakdown("SPELLCRIT");
+		retstr= retstr..StatCompare_GetSpellsTooltipText(StatScanner_bonuses, bSelfStat == 1 and "player" or "target",
+			context and context.talentRanks, crit and crit.total);
 	end
 
 	if StatCompare_GetDisplayGroupSetting(bSelfStat, "EquippedItems") or StatCompare_GetDisplayGroupSetting(bSelfStat, "EquippedEnchants") == true and StatCompare_GetEquippedItemNamesAndEnchantsDisplayText then

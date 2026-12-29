@@ -82,6 +82,9 @@ StatCompareLocaleLoaders.enUS = function()
 	STATCOMPARE_SPEED	= "Attack and Casting Speed";
 	STATCOMPARE_VAMPIRISM	= "Vampirism";
 	STATCOMPARE_ARMORPEN	= "Armor Penetration";
+	STATCOMPARE_RANGEDHIT = "Ranged Hit";
+	STATCOMPARE_OFFHANDHIT = "Off-hand Hit";
+	STATCOMPARE_SPELLHASTE = "Spell Casting Speed";
 	STATCOMPARE_MELEEHASTE	= "Melee Attack Speed";
 	STATCOMPARE_ENERGYTICK	= "Energy Tick Reduction";
 	STATCOMPARE_ARCANERES	= "Arcane";	
@@ -252,6 +255,8 @@ StatCompareLocaleLoaders.enUS = function()
 		["Block"]			= "BLOCK",
 		["Blocking"]			= "BLOCK",
 		["Hit"] 			= "TOHIT",
+		["Ranged Hit"] = "RANGEDHIT",
+		["Ranged Crit"] = "RANGEDCRIT",
 		["Spell Hit"]			= "SPELLTOHIT",
 		["Ranged Attack Power"]		= "RANGEDATTACKPOWER",
 		["health every 5 sec"]		= "HEALTHREG",
@@ -277,6 +282,7 @@ StatCompareLocaleLoaders.enUS = function()
 	};
 
 	STATCOMPARE_OTHER_PATTERNS = {
+		{ pattern = "(%d+)%% Haste%s*$", effect = "HASTE" },
 		{ pattern = "(%d+) Block", effect = "BLOCK"},
 		{ pattern = "(%d+) Armor", effect = "ARMOR"},
 		{ pattern = "Health Regen (%d+) per 5 sec%.", effect = "HEALTHREG" },

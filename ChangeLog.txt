@@ -8,6 +8,13 @@ Activation and inspection
 - Keep minimap settings and slash commands available while disabled, and defer building the item cache until StatCompare is enabled.
 
 Spell and stat calculations
+- Use the Tortoise spell crit formula for the standalone panel and spell estimates. Use BCS generic spell crit for estimates when the integration supplies it.
+- Align verified spell bases and Power Word: Shield absorption with Tortoise. Apply Spiritual Healing and Force of Will after spell power scaling and distinguish weapon spell critical damage from magic spell critical damage.
+- Use the Tortoise rank-dependent Blade Rush energy tick formula and Untamed Trapper attack power bonuses.
+- Align inspection estimates for physical crit, dodge, attack power, health, mana, armor mitigation and Paladin spirit regeneration.
+- Reuse player equipment, buff and talent scans from compatible BCS builds. Keep local scanning for inspections and when BCS is unavailable.
+- Add /statc bcs auto|off, /statc sources on|off and /statc rangedcrit.
+- Recognize ranged scope critical strike bonuses and unprefixed Haste tooltip lines.
 - Read supported talents by icon first, with an exact English name fallback when the icon is missing.
 - Use the highest learned spell rank with available data for the player's own spells. Use the highest listed rank when inspecting another player, without assuming that player's talents.
 - Use learned talent ranks for supported classes and update verified spell base values from the OctoWoW spell database.

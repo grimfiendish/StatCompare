@@ -215,7 +215,38 @@ CHARSTAT_EFFECTS = {
 
 };
 
-function StatCompare_CharStats_Scan(bonuses, unit)
+-- Tortoise WoW Player::GetSpellCritFromIntellect, core 48cb227.
+local spellCritCoefficients = {
+	PALADIN = { 3.70, 14.77, 0.65 },
+	PRIEST = { 2.97, 10.03, 0.82 },
+	SHAMAN = { 3.54, 11.51, 0.80 },
+	MAGE = { 3.70, 14.77, 0.65 },
+	WARLOCK = { 3.18, 11.30, 0.82 },
+	DRUID = { 3.33, 12.41, 0.79 },
+};
+
+function StatCompare_GetBaseSpellCrit(class, level, intellect)
+	if not level or level <= 0 or not intellect then return 0; end
+	local coefficients = spellCritCoefficients[class];
+	if not coefficients then return math.max(0, intellect / (level * 10)); end
+	return math.max(0, coefficients[1] + intellect / (coefficients[2] + coefficients[3] * level));
+end
+
+function StatCompare_GetPlayerSpellCrit(bonuses)
+	local _, class = UnitClass("player");
+	local _, intellect = UnitStat("player", 4);
+	return StatCompare_GetBaseSpellCrit(class, UnitLevel("player"), intellect) + (bonuses.SPELLCRIT or 0);
+end
+
+-- Character sheet baselines from Tortoise UpdateCritPercentage/UpdateDodgePercentage.
+local physicalBaseChance = { DRUID=0.9, MAGE=3.2, PALADIN=0.7, PRIEST=3, SHAMAN=1.7, WARLOCK=2 };
+
+local function StatCompare_StatResource(stat, pointsPerStat)
+	local first = math.min(stat, 20);
+	return first + (stat - first) * pointsPerStat;
+end
+
+function StatCompare_CharStats_Scan(bonuses, unit, talentRanks)
 	local sunit;
 	local found = false;
 	local CharStats_basevals = {};
@@ -286,18 +317,14 @@ function StatCompare_CharStats_Scan(bonuses, unit)
 		CharStats_fullvals["SPI"] = math.ceil(CharStats_fullvals["SPI"] * 1.10);
 	end
 	
-	-- Health = 10 * Sta
-	if(CharStats_fullvals["HEALTH"]) then
-		CharStats_fullvals["HEALTH"] = CharStats_fullvals["HEALTH"] + 10 * (CharStats_fullvals["STA"] - CharStats_basevals["STA"]);
-	else
-		CharStats_fullvals["HEALTH"] = CharStats_basevals["HEALTH"] + 10 * (CharStats_fullvals["STA"] - CharStats_basevals["STA"]);
-	end
+	local healthBonus = StatCompare_StatResource(CharStats_fullvals.STA, 10)
+		- StatCompare_StatResource(CharStats_basevals.STA, 10);
+	CharStats_fullvals.HEALTH = (CharStats_fullvals.HEALTH or 0) + healthBonus;
 
-	-- Mana = 15 * Int
-	if(CharStats_basevals["MANA"] and CharStats_fullvals["MANA"]) then
-		CharStats_fullvals["MANA"] = CharStats_fullvals["MANA"] + 15 * (CharStats_fullvals["INT"] - CharStats_basevals["INT"]);
-	elseif(CharStats_basevals["MANA"]) then
-		CharStats_fullvals["MANA"] = CharStats_basevals["MANA"] + 15 * (CharStats_fullvals["INT"] - CharStats_basevals["INT"]);
+	if CharStats_basevals.MANA and CharStats_basevals.MANA > 0 then
+		local manaBonus = StatCompare_StatResource(CharStats_fullvals.INT, 15)
+			- StatCompare_StatResource(CharStats_basevals.INT, 15);
+		CharStats_fullvals.MANA = (CharStats_fullvals.MANA or 0) + manaBonus;
 	end
 
 	if (class == "ROGUE" or class == "WARRIOR" ) then
@@ -319,7 +346,8 @@ function StatCompare_CharStats_Scan(bonuses, unit)
 	local value = 0;
 
 	-- DR = 100 * Armour / ( Armour + 85*level + 400 )
-	value = 100 * CharStats_fullvals["ARMOR"] / (CharStats_fullvals["ARMOR"] + 85 * 60 + 400);
+	local effectiveArmor = math.max(0, CharStats_fullvals.ARMOR);
+	value = math.min(75, 100 * effectiveArmor / (effectiveArmor + 85 * UnitLevel("player") + 400));
 	CharStats_fullvals["DAMAGEREDUCE"] = format("%.2f",value);
 
 	-- AP(Attack Power)
@@ -344,14 +372,14 @@ function StatCompare_CharStats_Scan(bonuses, unit)
 
 	if(class == "DRUID") then
 		if(not CharStats_fullvals["BEARAP"]) then
-			CharStats_fullvals["BEARAP"] = CharStats_fullvals["ATTACKPOWER"] + (60 * 3);
+			CharStats_fullvals["BEARAP"] = CharStats_fullvals["ATTACKPOWER"];
 		else
-			CharStats_fullvals["BEARAP"] = CharStats_fullvals["BEARAP"] + CharStats_fullvals["ATTACKPOWER"] + (60 * 3);
+			CharStats_fullvals["BEARAP"] = CharStats_fullvals["BEARAP"] + CharStats_fullvals["ATTACKPOWER"];
 		end
 		if(not CharStats_fullvals["CATAP"]) then
-			CharStats_fullvals["CATAP"] = CharStats_fullvals["ATTACKPOWER"] + (60 * 2) + CharStats_fullvals["AGI"];
+			CharStats_fullvals["CATAP"] = CharStats_fullvals["ATTACKPOWER"] + CharStats_fullvals["AGI"];
 		else
-			CharStats_fullvals["CATAP"] = CharStats_fullvals["CATAP"] + CharStats_fullvals["ATTACKPOWER"] + (60 * 2) + CharStats_fullvals["AGI"];
+			CharStats_fullvals["CATAP"] = CharStats_fullvals["CATAP"] + CharStats_fullvals["ATTACKPOWER"] + CharStats_fullvals["AGI"];
 		end
 	else
 		CharStats_fullvals["CATAP"] = 0;
@@ -365,9 +393,9 @@ function StatCompare_CharStats_Scan(bonuses, unit)
 	-- RAP(Ranged Attack Power)
 	value = 0;
 	if (class == "HUNTER") then
-		value = 60 * 2 + 2 * CharStats_fullvals["AGI"] - 20;
+		value = 60 * 2 + 2 * CharStats_fullvals["AGI"] - 10;
 	elseif (class == "WARRIOR" or class == "ROGUE") then
-		value = 60 + CharStats_fullvals["AGI"] * 2 - 20;
+		value = 60 + CharStats_fullvals["AGI"] - 10;
 	else 
 		value = 0;
 	end
@@ -411,44 +439,12 @@ function StatCompare_CharStats_Scan(bonuses, unit)
 	end
 	CharStats_fullvals["TOBLOCK"] = value;
 	
-	-- Dodge
-	value = 0;
-	if(class == "DRUID") then
-    		value = 0.9 + CharStats_fullvals["AGI"]/20 + (CharStats_fullvals["DEFENSE"] - CharStats_basevals["DEFENSE"]) * 0.04;
-	elseif(class == "HUNTER") then
-		value = CharStats_fullvals["AGI"]/26.68 + (CharStats_fullvals["DEFENSE"] - CharStats_basevals["DEFENSE"]) * 0.04;
-	elseif(class == "PALADIN") then
-		-- because the Talent, this value is not accu. :(
-		value = 0.74 + CharStats_fullvals["AGI"]/20 + (CharStats_fullvals["DEFENSE"] - CharStats_basevals["DEFENSE"]) * 0.04;
-	elseif(class == "WARLOCK") then
-		value = 5 + (CharStats_fullvals["AGI"] - CharStats_basevals["AGI"])/40 + (CharStats_fullvals["DEFENSE"] - CharStats_basevals["DEFENSE"]) * 0.04;
-	elseif(class == "PRIEST") then
-		value = 3 + CharStats_fullvals["AGI"]/20 + (CharStats_fullvals["DEFENSE"] - CharStats_basevals["DEFENSE"]) * 0.04;
-	elseif(class == "MAGE") then
-		value = 5 + 9 * (CharStats_fullvals["AGI"] - CharStats_basevals["AGI"])/200 + (CharStats_fullvals["DEFENSE"] - CharStats_basevals["DEFENSE"]) * 0.04;
-	elseif(class == "ROGUE") then
-		-- because the Talent, this value is not accu. :(
-		value = CharStats_fullvals["AGI"] / 14.5 + (CharStats_fullvals["DEFENSE"] - CharStats_basevals["DEFENSE"]) * 0.04;
-	elseif(class == "SHAMAN") then
-		-- because the Talent, this value is not accu. :(
-		value = 1.7 +  CharStats_fullvals["AGI"] /20 + (CharStats_fullvals["DEFENSE"] - CharStats_basevals["DEFENSE"]) * 0.04;
-	elseif(class == "WARRIOR") then
-		-- because the Talent, this value is not accu. :(
-    		value = CharStats_fullvals["AGI"] / 20 + (CharStats_fullvals["DEFENSE"] - CharStats_basevals["DEFENSE"]) * 0.04;
-	end
-
-	if(bonuses["DODGE"]) then
-		value = value + bonuses["DODGE"];
-	end
-
-	if (race == "NightElf") then
-		value = value + 1;
-	end
-	if(val ~= 0) then
-		CharStats_fullvals["DODGE"] = value;
-	else
-		CharStats_fullvals["DODGE"] = 0;
-	end
+	-- Inspection estimates lack the target's learned auras and exact skills.
+	local dodgeDivisor = class == "HUNTER" and 26.5 or (class == "ROGUE" and 14.5 or 20);
+	local defenseBonus = (CharStats_fullvals.DEFENSE - CharStats_basevals.DEFENSE) * 0.04;
+	CharStats_fullvals.DODGE = math.max(0, (physicalBaseChance[class] or 0)
+		+ CharStats_fullvals.AGI / dodgeDivisor + defenseBonus + (bonuses.DODGE or 0)
+		+ (race == "NightElf" and 1 or 0));
 
 	-- Stealth Skill
 	value = 0;
@@ -465,80 +461,19 @@ function StatCompare_CharStats_Scan(bonuses, unit)
 		CharStats_fullvals["STEALTH"] = value;
 	end
 
-	-- Melee Critical Chance
-	value = 0;
-	if(class == "DRUID") then
-		value = 0.9 + CharStats_fullvals["AGI"]/20 + (CharStats_fullvals["DEFENSE"] - CharStats_basevals["DEFENSE"]) * 0.04;
-	elseif(class == "HUNTER") then
-		-- because the Talent, this value is not accu. :(
-		value = CharStats_fullvals["AGI"] / 52.91 ;
-	elseif(class == "PALADIN") then
-		-- because the Talent, this value is not accu. :(
-		value = 0.7 + CharStats_fullvals["AGI"]/20 + (CharStats_fullvals["DEFENSE"] - CharStats_basevals["DEFENSE"]) * 0.04;
-	elseif(class == "WARLOCK") then
-		value = 2 + CharStats_fullvals["AGI"]/20 + (CharStats_fullvals["DEFENSE"] - CharStats_basevals["DEFENSE"]) * 0.04;
-	elseif(class == "PRIEST") then
-		value = 3 + CharStats_fullvals["AGI"]/20 + (CharStats_fullvals["DEFENSE"] - CharStats_basevals["DEFENSE"]) * 0.04;
-	elseif(class == "MAGE") then
-		value = 3 + CharStats_fullvals["AGI"]/20 + (CharStats_fullvals["DEFENSE"] - CharStats_basevals["DEFENSE"]) * 0.04;
-	elseif(class == "ROGUE") then
-		-- because the Talent, this value is not accu. :(
-		-- value = 0.3 + CharStats_fullvals["AGI"] / 30;
-		value = CharStats_fullvals["AGI"] / 29;
-	elseif(class == "SHAMAN") then
-		-- because the Talent, this value is not accu. :(
-		value = 1.7 +  CharStats_fullvals["AGI"] /20 + (CharStats_fullvals["DEFENSE"] - CharStats_basevals["DEFENSE"]) * 0.04;
-	elseif(class == "WARRIOR") then
-		-- because the Talent, this value is not accu. :(
-		-- Also w/o weapon skills, it is not accu.
-    		value = CharStats_fullvals["AGI"] / 20 + (CharStats_fullvals["DEFENSE"] - CharStats_basevals["DEFENSE"]) * 0.04;
-	end
+	-- At the level-60 inspection boundary, assume maximum weapon skill.
+	local critDivisor = class == "HUNTER" and 53 or (class == "ROGUE" and 29 or 20);
+	CharStats_fullvals.CRIT = math.max(0, (physicalBaseChance[class] or 0)
+		+ CharStats_fullvals.AGI / critDivisor + (bonuses.CRIT or 0));
 
-	if(bonuses["CRIT"]) then
-		value = value + bonuses["CRIT"];
-	end
-
-	if(val ~= 0) then
-		CharStats_fullvals["CRIT"] = value;
+	-- Spell crit uses effective Intellect for the player and estimated Intellect for inspections.
+	if sunit == "player" then
+		CharStats_fullvals.SPELLCRIT = StatCompare_GetPlayerSpellCrit(bonuses);
 	else
-		CharStats_fullvals["CRIT"] = 0;
+		CharStats_fullvals.SPELLCRIT = StatCompare_GetBaseSpellCrit(class, UnitLevel(sunit), CharStats_fullvals.INT)
+			+ (bonuses.SPELLCRIT or 0);
 	end
 
-	-- Spell Critical Chance
-	value = 0;
-	if(class == "DRUID") then
-		-- because the Talent, this value is not accu. :(
-		value = CharStats_fullvals["INT"]/60 + 1.8;
-	elseif(class == "HUNTER") then
-		-- because the Talent, this value is not accu. :(
-		value = CharStats_fullvals["INT"] / 29.5;
-	elseif(class == "PALADIN") then
-		-- because the Talent, this value is not accu. :(
-		value = CharStats_fullvals["INT"] / 29.5;
-	elseif(class == "WARLOCK") then
-		value = CharStats_fullvals["INT"] / 60.6 + 1.7;
-	elseif(class == "PRIEST") then
-		value = CharStats_fullvals["INT"] / 59.5 + 0.8;
-	elseif(class == "MAGE") then
-		value = CharStats_fullvals["INT"] / 59.5 + 0.2;
-	elseif(class == "ROGUE") then
-		value = 0;
-	elseif(class == "SHAMAN") then
-		-- because the Talent, this value is not accu. :(
-		value = CharStats_fullvals["INT"] / 59.2 + 2.3;
-	elseif(class == "WARRIOR") then
-		value = 0;
-	end
-
-	if(bonuses["SPELLCRIT"]) then
-		value = value + bonuses["SPELLCRIT"];
-	end
-	if(value ~= 0) then
-		CharStats_fullvals["SPELLCRIT"] = value;
-	else
-		CharStats_fullvals["SPELLCRIT"] = 0;
-	end
-	
 	-- Mana regen from spirit
 	if(class == "DRUID") then
 		CharStats_fullvals["MANAREGSPI"] = CharStats_fullvals["SPI"] / 5 + 15;
@@ -549,7 +484,7 @@ function StatCompare_CharStats_Scan(bonuses, unit)
 	elseif(class == "MAGE") then
 		CharStats_fullvals["MANAREGSPI"] = CharStats_fullvals["SPI"] / 4 + 12.5;
 	elseif(class == "PALADIN") then
-		CharStats_fullvals["MANAREGSPI"] = CharStats_fullvals["SPI"] / 4 + 8;
+		CharStats_fullvals["MANAREGSPI"] = CharStats_fullvals["SPI"] / 5 + 15;
 	elseif(class == "SHAMAN") then
 		CharStats_fullvals["MANAREGSPI"] = CharStats_fullvals["SPI"] / 5 + 17;
 	elseif(class == "WARLOCK") then
@@ -575,7 +510,7 @@ function StatCompare_CharStats_Scan(bonuses, unit)
 		if(StatCompare_SpellStats_CheckTalents) then
 			local tolents = 0;
 			if( sunit == "player" ) then
-				tolents = StatCompare_SpellStats_CheckTalents(SC_TALENT_INTENSITY);
+				tolents = StatCompare_SpellStats_CheckTalents(SC_TALENT_INTENSITY, talentRanks);
 			end
 			if(bonuses["MANAREGCOMBAT"]) then
 				tolents = tolents + bonuses["MANAREGCOMBAT"]/100;
@@ -593,7 +528,7 @@ function StatCompare_CharStats_Scan(bonuses, unit)
 		if(StatCompare_SpellStats_CheckTalents) then
 			local tolents = 0;
 			if( sunit == "player" ) then
-				tolents = StatCompare_SpellStats_CheckTalents(SC_TALENT_MEDITATION);
+				tolents = StatCompare_SpellStats_CheckTalents(SC_TALENT_MEDITATION, talentRanks);
 			end
 
 			if(bonuses["MANAREGCOMBAT"]) then

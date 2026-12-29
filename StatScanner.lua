@@ -359,7 +359,57 @@ local function _CopyTable(t)
 	return r;
 end
 
-function StatScanner_ScanUnit(unit)
+local function RangedTooltipBonus(text)
+	local line = string.lower(text);
+	local _, _, value = string.find(line, "(%d+%.?%d*)%%%s*ranged%s+crit");
+	if not value then _, _, value = string.find(line, "ranged%s+crit[%a%s:]-%+?(%d+%.?%d*)%%"); end
+	if not value then _, _, value = string.find(line, "ranged%s+crit[%a%s]-by%s+(%d+%.?%d*)%%"); end
+	if not value then _, _, value = string.find(line, "critical strike with missile weapons by (%d+)%%"); end
+	if not value and string.find(line, "scope", 1, true) then
+		_, _, value = string.find(line, "(%d+%.?%d*)%%%s*crit");
+		if not value then _, _, value = string.find(line, "crit[%a%s:]-%+?(%d+%.?%d*)%%"); end
+	end
+	return tonumber(value);
+end
+
+local function HiddenRangedCrit(link, visibleCrit)
+	local _, _, id = string.find(link or "", "item:%d+:(%d+)");
+	if tonumber(id) == 450 and visibleCrit == 0 then return 2; end
+	return 0;
+end
+
+function StatScanner_DebugRangedCrit(output)
+	local link = GetInventoryItemLink("player", 18);
+	if not link then output("No ranged weapon equipped."); return; end
+	output(link);
+	SCObjectTooltip:SetOwner(UIParent, "ANCHOR_NONE");
+	SCObjectTooltip:ClearLines();
+	SCObjectTooltip:SetInventoryItem("player", 18);
+	local crit = 0;
+	for row = 2, SCObjectTooltip:NumLines() do
+		local font = getglobal("SCObjectTooltipTextLeft"..row);
+		local text = font and font:GetText();
+		if text then
+			local bonus = RangedTooltipBonus(text) or 0;
+			crit = crit + bonus;
+			output(text.." => "..bonus.."%");
+		end
+	end
+	SCObjectTooltip:Hide();
+	local _, _, id = string.find(link, "item:%d+:(%d+)");
+	output("Enchant ID: "..(id or "?").."; detected ranged weapon crit: "..(crit + HiddenRangedCrit(link, crit)).."%");
+end
+
+local function ScanEquippedLine(text, ifScanSet, slot)
+	local crit = slot == 18 and RangedTooltipBonus(text);
+	if crit then
+		_SaveValueToBonuses("RANGEDCRIT", crit);
+	else
+		_ScanLineForBonuses(text, ifScanSet);
+	end
+end
+
+function StatScanner_ScanUnit(unit, sharedEquipment)
 	--[[
 	0 = ammo
 	1 = head
@@ -394,7 +444,7 @@ function StatScanner_ScanUnit(unit)
 		sig = (UnitName("target") or "?") .. "|" .. sig;
 	end
 	local cached = StatScanner_GearCache[sunit];
-	if (cached and cached.sig == sig) then
+	if (cached and cached.sig == sig and cached.shared == (sharedEquipment ~= nil)) then
 		-- Copy bonuses: buff/char scanners add into this table afterwards.
 		StatScanner_bonuses = _CopyTable(cached.bonuses);
 		StatScanner_sets = _CopyTable(cached.sets);
@@ -418,27 +468,41 @@ function StatScanner_ScanUnit(unit)
 		StatScanner_currentset = "";
 		StatScanner_currentsetcount = "";
 		local link = GetInventoryItemLink(sunit, i);
-		-- To parse an item's text we assign it to a tooltip, then loop through the lines of text.
-		SCObjectTooltip:Hide()
-		SCObjectTooltip:SetOwner(UIParent, "ANCHOR_NONE");
-		if (link~=nil) then
-			local item = gsub(link, ".*(item:%d+:%d+:%d+:%d+).*", "%1", 1);
-			SCObjectTooltip:SetHyperlink(item);
-		else
-			SCObjectTooltip:SetInventoryItem(sunit, i);
-		end
-		itemName = SCObjectTooltipTextLeft1:GetText();
-		lines = SCObjectTooltip:NumLines();
-		if (link == nil and lines > 0 and itemName) then
-			incomplete = true;
-		end
-
-		for j=2, lines, 1 do
-			tmpText = getglobal("SCObjectTooltipTextLeft"..j);
-			if (tmpText:GetText()) then
-				tmpStr = tmpText:GetText();
-				_ScanLineForBonuses(tmpStr,ifScanSet); -- Hydrate globals such as StatScanner_bonuses and StatScanner_currentset
+		local priorCrit = StatScanner_bonuses.RANGEDCRIT or 0;
+		local shared = sharedEquipment and sharedEquipment[i];
+		if shared and shared.empty and not link then
+			-- BCS already verified this player slot is empty.
+		elseif shared and shared.link == link and shared.lineCount and shared.lineCount > 0 then
+			for j=2, shared.lineCount do
+				tmpStr = shared.lines[j];
+				if tmpStr then ScanEquippedLine(tmpStr, ifScanSet, i); end
 			end
+		else
+			SCObjectTooltip:Hide();
+			SCObjectTooltip:SetOwner(UIParent, "ANCHOR_NONE");
+			if sunit == "player" and i == 18 then
+				SCObjectTooltip:ClearLines();
+				SCObjectTooltip:SetInventoryItem(sunit, i);
+			elseif link then
+				local item = gsub(link, ".*(item:%d+:%d+:%d+:%d+).*", "%1", 1);
+				SCObjectTooltip:SetHyperlink(item);
+			else
+				SCObjectTooltip:SetInventoryItem(sunit, i);
+			end
+			itemName = SCObjectTooltipTextLeft1:GetText();
+			lines = SCObjectTooltip:NumLines();
+			if (not link and lines > 0 and itemName) or (link and lines == 0) then
+				incomplete = true;
+			end
+			for j=2, lines do
+				tmpText = getglobal("SCObjectTooltipTextLeft"..j);
+				tmpStr = tmpText and tmpText:GetText();
+				if tmpStr then ScanEquippedLine(tmpStr, ifScanSet, i); end
+			end
+		end
+		if i == 18 then
+			local extra = HiddenRangedCrit(link, (StatScanner_bonuses.RANGEDCRIT or 0) - priorCrit);
+			if extra > 0 then _SaveValueToBonuses("RANGEDCRIT", extra); end
 		end
 		_SaveSetcount(link, StatScanner_currentset)
 	end
@@ -452,6 +516,7 @@ function StatScanner_ScanUnit(unit)
 	if (not incomplete) then
 		StatScanner_GearCache[sunit] = {
 			sig = sig,
+			shared = sharedEquipment ~= nil,
 			bonuses = _CopyTable(StatScanner_bonuses),
 			sets = _CopyTable(StatScanner_sets),
 			setcount = StatScanner_setcount,

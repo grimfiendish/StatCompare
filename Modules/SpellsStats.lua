@@ -768,7 +768,7 @@ SC_SpellRanks = {
     [8] = { base=1339, castratio=1.0, levelratio=1.0 },
     [9] = { base=1685, castratio=1.0, levelratio=1.0 },
     [10] = { base=2086, castratio=1.0, levelratio=1.0 },
-    [11] = { base=2472.5, castratio=1.0, levelratio=1.0 },
+    [11] = { base=2472, castratio=1.0, levelratio=1.0 },
   },
   [SC_SPELL_REGROWTH] = { -- Only 50% of the bonus because one spell, 2 effects
     [1] = { base=100, castratio=0.571*0.50, levelratio=0.70 },
@@ -813,10 +813,10 @@ SC_SpellRanks = {
     [10] = { base=384, castratio=1.0*0.80/2, levelratio=1.0, tick=3 , totle = 4},
   },
   [SC_SPELL_STARFIRE] = {
-    [7] = { base=540.5, castratio=1.0, levelratio=1.0 },
+    [7] = { base=540, castratio=1.0, levelratio=1.0 },
   },
   [SC_SPELL_WRATH] = {
-    [8] = { base=250.5, castratio=0.571, levelratio=1.0 },
+    [8] = { base=274.5, castratio=0.571, levelratio=1.0 },
   },
   [SC_SPELL_INSECTSWARM] = {
     [5] = { base=324, castratio=1.0, levelratio=1.0, tick=2, totle=6 },
@@ -834,31 +834,31 @@ SC_SpellRanks = {
 -- Priest
 -- Base values and ranks from the OctoWoW spell database.
   [SC_SPELL_LESSER_HEAL] = {
-    [1] = { base=51.5, castratio=0.429, levelratio=0.288 },
-    [2] = { base=78.5, castratio=0.571, levelratio=0.4 },
-    [3] = { base=146.5, castratio=0.714, levelratio=0.625 },
+    [1] = { base=52, castratio=0.429, levelratio=0.288 },
+    [2] = { base=83, castratio=0.571, levelratio=0.4 },
+    [3] = { base=154, castratio=0.714, levelratio=0.625 },
   },
   [SC_SPELL_HEAL] = {
-    [1] = { base=318.5, castratio=0.857, levelratio=0.85 },
-    [2] = { base=460.5, castratio=0.857, levelratio=1 },
-    [3] = { base=604.5, castratio=0.857, levelratio=1 },
-    [4] = { base=758.5, castratio=0.857, levelratio=1 },
+    [1] = { base=330, castratio=0.857, levelratio=0.85 },
+    [2] = { base=476, castratio=0.857, levelratio=1 },
+    [3] = { base=624, castratio=0.857, levelratio=1 },
+    [4] = { base=770, castratio=0.857, levelratio=1 },
   },
   [SC_SPELL_FLASH_HEAL] = {
-    [1] = { base=215.5, castratio=0.429, levelratio=1 },
-    [2] = { base=286.5, castratio=0.429, levelratio=1 },
-    [3] = { base=360.5, castratio=0.429, levelratio=1 },
-    [4] = { base=439.5, castratio=0.429, levelratio=1 },
-    [5] = { base=567.5, castratio=0.429, levelratio=1 },
-    [6] = { base=704.5, castratio=0.429, levelratio=1 },
-    [7] = { base=885.5, castratio=0.429, levelratio=1 },
+    [1] = { base=224, castratio=0.429, levelratio=1 },
+    [2] = { base=297, castratio=0.429, levelratio=1 },
+    [3] = { base=339, castratio=0.429, levelratio=1 },
+    [4] = { base=413, castratio=0.429, levelratio=1 },
+    [5] = { base=531.5, castratio=0.429, levelratio=1 },
+    [6] = { base=659, castratio=0.429, levelratio=1 },
+    [7] = { base=820.5, castratio=0.429, levelratio=1 },
   },
   [SC_SPELL_GREATER_HEAL] = {
-    [1] = { base=956.5, castratio=0.857, levelratio=1 },
-    [2] = { base=1219.5, castratio=0.857, levelratio=1 },
-    [3] = { base=1523.5, castratio=0.857, levelratio=1 },
-    [4] = { base=1902.5, castratio=0.857, levelratio=1 },
-    [5] = { base=2080.5, castratio=0.857, levelratio=1 },
+    [1] = { base=918.5, castratio=0.857, levelratio=1 },
+    [2] = { base=1169.5, castratio=0.857, levelratio=1 },
+    [3] = { base=1457.5, castratio=0.857, levelratio=1 },
+    [4] = { base=1793.5, castratio=0.857, levelratio=1 },
+    [5] = { base=1966.5, castratio=0.857, levelratio=1 },
   },
   [SC_SPELL_RENEW] = {
     [1] = { base=45, castratio=1, levelratio=0.55, tick=3, totle=5 },
@@ -873,22 +873,22 @@ SC_SpellRanks = {
     [10] = { base=970, castratio=1, levelratio=1, tick=3, totle=5 },
   },
   [SC_SPELL_PRAYER_OF_HEALING] = {
-    [1] = { base=311.5, castratio=0.33, levelratio=1 },
-    [2] = { base=458.5, castratio=0.33, levelratio=1 },
-    [3] = { base=676.5, castratio=0.33, levelratio=1 },
-    [4] = { base=965.5, castratio=0.33, levelratio=1 },
-    [5] = { base=1070.5, castratio=0.33, levelratio=1 },
+    [1] = { base=322, castratio=0.33, levelratio=1 },
+    [2] = { base=404, castratio=0.33, levelratio=1 },
+    [3] = { base=593, castratio=0.33, levelratio=1 },
+    [4] = { base=820, castratio=0.33, levelratio=1 },
+    [5] = { base=909.5, castratio=0.33, levelratio=1 },
   },
   [SC_SPELL_SMITE] = {
-    [1] = { base=15.5, castratio=0.429, levelratio=0.2875 },
-    [2] = { base=28.5, castratio=0.571, levelratio=0.475 },
-    [3] = { base=58.5, castratio=0.714, levelratio=0.775 },
-    [4] = { base=98.5, castratio=0.714, levelratio=1 },
-    [5] = { base=160.5, castratio=0.714, levelratio=1 },
-    [6] = { base=226.5, castratio=0.714, levelratio=1 },
-    [7] = { base=305.5, castratio=0.714, levelratio=1 },
-    [8] = { base=393.5, castratio=0.714, levelratio=1 },
-    [9] = { base=429.5, castratio=0.714, levelratio=1 },
+    [1] = { base=17, castratio=0.429, levelratio=0.2875 },
+    [2] = { base=31, castratio=0.571, levelratio=0.475 },
+    [3] = { base=62, castratio=0.714, levelratio=0.775 },
+    [4] = { base=104, castratio=0.714, levelratio=1 },
+    [5] = { base=168, castratio=0.714, levelratio=1 },
+    [6] = { base=236, castratio=0.714, levelratio=1 },
+    [7] = { base=316, castratio=0.714, levelratio=1 },
+    [8] = { base=406, castratio=0.714, levelratio=1 },
+    [9] = { base=429, castratio=0.714, levelratio=1 },
   },
   [SC_SPELL_HOLYFIRE] = {
     [1] = { base=88.5, castratio=1, levelratio=1, periodicBase=30 },
@@ -925,15 +925,15 @@ SC_SpellRanks = {
     [5] = { base=379.75, castratio=0.429, levelratio=1 },
   },
   [SC_SPELL_MINDBLAST] = {
-    [1] = { base=41.5, castratio=0.429, levelratio=0.625 },
-    [2] = { base=75.5, castratio=0.429, levelratio=0.85 },
-    [3] = { base=116.5, castratio=0.429, levelratio=1 },
-    [4] = { base=172.5, castratio=0.429, levelratio=1 },
-    [5] = { base=224.5, castratio=0.429, levelratio=1 },
-    [6] = { base=288.5, castratio=0.429, levelratio=1 },
-    [7] = { base=356.5, castratio=0.429, levelratio=1 },
-    [8] = { base=437.5, castratio=0.429, levelratio=1 },
-    [9] = { base=517.5, castratio=0.429, levelratio=1 },
+    [1] = { base=44, castratio=0.429, levelratio=0.625 },
+    [2] = { base=79, castratio=0.429, levelratio=0.85 },
+    [3] = { base=121, castratio=0.429, levelratio=1 },
+    [4] = { base=179, castratio=0.429, levelratio=1 },
+    [5] = { base=232, castratio=0.429, levelratio=1 },
+    [6] = { base=297, castratio=0.429, levelratio=1 },
+    [7] = { base=366, castratio=0.429, levelratio=1 },
+    [8] = { base=449, castratio=0.429, levelratio=1 },
+    [9] = { base=522, castratio=0.429, levelratio=1 },
   },
   [SC_SPELL_PAIN] = {
     [1] = { base=30, castratio=1, levelratio=0.4, tick=3, totle=6 },
@@ -954,16 +954,16 @@ SC_SpellRanks = {
     [6] = { base=426, castratio=0.6, levelratio=1, tick=1, totle=3 },
   },
   [SC_SPELL_PWS] = {
-    [1] = { base=44, castratio=0.1, levelratio=0.475 },
-    [2] = { base=88, castratio=0.1, levelratio=0.7 },
-    [3] = { base=158, castratio=0.1, levelratio=0.925 },
-    [4] = { base=234, castratio=0.35, levelratio=1 },
-    [5] = { base=301, castratio=0.35, levelratio=1 },
-    [6] = { base=381, castratio=0.35, levelratio=1 },
-    [7] = { base=484, castratio=0.35, levelratio=1 },
-    [8] = { base=605, castratio=0.35, levelratio=1 },
-    [9] = { base=763, castratio=0.35, levelratio=1 },
-    [10] = { base=942, castratio=0.35, levelratio=1 },
+    [1] = { base=48, castratio=0.1, levelratio=0.475 },
+    [2] = { base=94, castratio=0.1, levelratio=0.7 },
+    [3] = { base=166, castratio=0.1, levelratio=0.925 },
+    [4] = { base=244, castratio=0.1, levelratio=1 },
+    [5] = { base=312, castratio=0.1, levelratio=1 },
+    [6] = { base=394, castratio=0.1, levelratio=1 },
+    [7] = { base=499, castratio=0.1, levelratio=1 },
+    [8] = { base=622, castratio=0.1, levelratio=1 },
+    [9] = { base=782, castratio=0.1, levelratio=1 },
+    [10] = { base=942, castratio=0.1, levelratio=1 },
   },
 
 -- Shaman
@@ -976,28 +976,28 @@ SC_SpellRanks = {
     [5] = { base=421, castratio=0.857, levelratio=1.0 },
     [6] = { base=595, castratio=0.857, levelratio=1.0 },
     [7] = { base=816, castratio=0.857, levelratio=1.0 },
-    [8] = { base=1092, castratio=0.857, levelratio=1.0 }, -- To update
-    [9] = { base=1464, castratio=0.857, levelratio=1.0 }, -- To update
-    [10] = { base=1735.5, castratio=0.857, levelratio=1.0 },
+    [8] = { base=1115, castratio=0.857, levelratio=1.0 }, -- To update
+    [9] = { base=1486, castratio=0.857, levelratio=1.0 }, -- To update
+    [10] = { base=1735, castratio=0.857, levelratio=1.0 },
   },
   [SC_SPELL_LESSER_HEALING_WAVE] = {
     [1] = { base=182, castratio=0.429, levelratio=1.0 },
     [2] = { base=274, castratio=0.429, levelratio=1.0 },
     [3] = { base=371, castratio=0.429, levelratio=1.0 },
-    [4] = { base=489, castratio=0.429, levelratio=1.0 },
-    [5] = { base=668, castratio=0.429, levelratio=1.0 }, -- To update
-    [6] = { base=880.5, castratio=0.429, levelratio=1.0 }, -- To update
+    [4] = { base=501, castratio=0.429, levelratio=1.0 },
+    [5] = { base=686, castratio=0.429, levelratio=1.0 }, -- To update
+    [6] = { base=880, castratio=0.429, levelratio=1.0 }, -- To update
   },
   [SC_SEPLL_CHAIN_LIGHTNING] = {
     [4] = { base=522.5, castratio=0.714, levelratio=1.0 },
   },
   [SC_SPELL_LIGHTNING_BOLT] = {
-    [10] = { base=443.5, castratio=0.857, levelratio=1.0 },
+    [10] = { base=452, castratio=0.857, levelratio=1.0 },
   },
 
   -- Instant
   [SC_SPELL_EARTH_SHOCK] = {
-    [7] = { base=531.5, castratio=0.429, levelratio=1.0 },
+    [7] = { base=506, castratio=0.429, levelratio=1.0 },
   },
 
   [SC_SPELL_FLAME_SHOCK] = {
@@ -1007,7 +1007,7 @@ SC_SpellRanks = {
     [6] = { base=320, castratio=1.0*0.80/2, levelratio=1.0, tick=3 , totle = 4},
   },
   [SC_SPELL_FROST_SHOCK] = {
-    [4] = { base=500.5, castratio = 0.429, levelratio=1.0},
+    [4] = { base=456, castratio = 0.429, levelratio=1.0},
   },
   -- Instant
   -- Group
@@ -1021,15 +1021,15 @@ SC_SpellRanks = {
 -- Paladin
   -- Casted
   [SC_SPELL_HOLY_LIGHT] = {
-    [1] = { base=43.5, castratio=0.714, levelratio=0.288 },
-    [2] = { base=83.5, castratio=0.714, levelratio=0.475 },
-    [3] = { base=173.5, castratio=0.714, levelratio=0.775 },
-    [4] = { base=333.5, castratio=0.714, levelratio=1.0 },
-    [5] = { base=522.5, castratio=0.714, levelratio=1.0 },
-    [6] = { base=739.5, castratio=0.714, levelratio=1.0 },
-    [7] = { base=999.5, castratio=0.714, levelratio=1.0 },
-    [8] = { base=1317.5, castratio=0.714, levelratio=1.0 },
-    [9] = { base=1680.5, castratio=0.714, levelratio=1.0 },
+    [1] = { base=46, castratio=0.714, levelratio=0.288 },
+    [2] = { base=88, castratio=0.714, levelratio=0.475 },
+    [3] = { base=181, castratio=0.714, levelratio=0.775 },
+    [4] = { base=345, castratio=0.714, levelratio=1.0 },
+    [5] = { base=537, castratio=0.714, levelratio=1.0 },
+    [6] = { base=758, castratio=0.714, levelratio=1.0 },
+    [7] = { base=1022, castratio=0.714, levelratio=1.0 },
+    [8] = { base=1343, castratio=0.714, levelratio=1.0 },
+    [9] = { base=1680, castratio=0.714, levelratio=1.0 },
   },
   [SC_SPELL_FLASH_OF_LIGHT] = {
     [1] = { base=67.5, castratio=0.429, levelratio=1.0 },
@@ -1056,10 +1056,10 @@ SC_SpellRanks = {
     [5] = { base=384, castratio=0.333, levelratio=1.0, tick=1, totle=8 },
   },
   [SC_SPELL_EXORCISM] = {
-    [6] = { base=534.5, castratio=0.429, levelratio=1.0 },
+    [6] = { base=534, castratio=0.429, levelratio=1.0 },
   },
   [SC_SPELL_HAMMER_OF_WRATH] = {
-    [3] = { base=530.5, castratio=0.429, levelratio=1.0 }
+    [3] = { base=530, castratio=0.429, levelratio=1.0 }
   },
   [SC_SPELL_HOLY_WRATH] = {
     [2] = { base=533.5, castratio=0.189, levelratio=1.0},
@@ -1069,7 +1069,7 @@ SC_SpellRanks = {
     [8] = { base=183, castratio=0.429, levelratio=1.0},
   },
   [SC_SPELL_EXPLOSIVE_TRAP] = {
-    [3] = { base=229.5, castratio = 1.0*0.429/2, levelratio=1.0},
+    [3] = { base=236, castratio = 1.0*0.429/2, levelratio=1.0},
   },
   [SC_SPELL_EXPLOSIVE_TRAP_DOT] = {
     [3] = { base=330, castratio=1.0*0.80/2, levelratio=1.0, tick=2 , totle = 10}
@@ -1085,19 +1085,19 @@ SC_SpellRanks = {
 --  },
 -- Mage
   [SC_SPELL_ARCANEEXPLOSION] = {
-    [6] = { base=253.5, castratio=0.143, levelratio=1.0 },
+    [6] = { base=259, castratio=0.143, levelratio=1.0 },
   },
   [SC_SPELL_ARCANEMISSILES] = {
     [8] = { base=1150, castratio=1.0, levelratio=1.0, tick=1, totle=5 },
   },
   [SC_SPELL_BLASTWAVE] = {
-    [5] = { base=503.5, castratio=0.143, levelratio=1.0 },
+    [5] = { base=503, castratio=0.143, levelratio=1.0 },
   },
   [SC_SPELL_BLIZZARD] = {
     [6] = { base=1192, castratio=0.333, levelratio=1.0, tick=1, totle=8 },
   },
   [SC_SPELL_CONECODE] = {
-    [5] = { base=350.5, castratio=0.143, levelratio=1.0 },
+    [5] = { base=353, castratio=0.143, levelratio=1.0 },
   },
   [SC_SPELL_FIREBALL] = {
     [12] = {base=678.5, castratio=1.0, levelratio=1.0, periodicBase=76, periodicTicks=4, periodicInterval=2 },
@@ -1106,17 +1106,17 @@ SC_SpellRanks = {
     [7] = {base=470.5, castratio=0.429, levelratio=1.0 },
   },
   [SC_SPELL_FROSTBOLT] = {
-    [11] = {base=535.5, castratio=0.814, levelratio=1.0 },
+    [11] = {base=535, castratio=0.814, levelratio=1.0 },
   },
   [SC_SPELL_PYROBLAST] = {
     [8] = {base=803.5, castratio=1.70, levelratio=1.0, periodicBase=268, periodicTicks=4, periodicInterval=3 },
   },
   [SC_SPELL_SCORCH] = {
-    [7] = {base=254.5, castratio=0.429, levelratio=1.0 },
+    [7] = {base=258, castratio=0.429, levelratio=1.0 },
   },
 -- Warlock
   [SC_SPELL_CONFLAGRATE] = {
-    [4] = {base=502.5, castratio=0.429, levelratio=1.0 },
+    [4] = {base=502, castratio=0.429, levelratio=1.0 },
   },
   [SC_SPELL_CORRUPTION] = {
     [7] = {base=822, castratio=1.0, levelratio=1.0, tick=3, totle=6 },
@@ -1146,20 +1146,20 @@ SC_SpellRanks = {
     [4] = {base=904, castratio=0.333, levelratio=1.0, tick = 2, totle = 4, tick=2, totle=4 },
   },
   [SC_SPELL_SEARING_PAIN] = {
-    [6] = {base=222.5, castratio=0.429, levelratio=1.0 },
+    [6] = {base=314, castratio=0.429, levelratio=1.0 },
   },
   [SC_SPELL_SIPHON_LIFE] = {
     [4] = {base=450, castratio=0.50, levelratio=1.0, tick = 3, totle = 10 },
   },
   [SC_SPELL_SHADOW_BOLT] = {
-    [9] = {base=481.5, castratio=0.857, levelratio=1.0 },
-    [10] = {base=510.5, castratio=0.857, levelratio=1.0 },
+    [9] = {base=481, castratio=0.857, levelratio=1.0 },
+    [10] = {base=510, castratio=0.857, levelratio=1.0 },
   },
   [SC_SPELL_SHADOWBURN] = {
-    [6] = {base=476, castratio=0.429, levelratio=1.0 },
+    [6] = {base=488, castratio=0.429, levelratio=1.0 },
   },
   [SC_SPELL_SOUL_FIRE] = {
-    [2] = {base=792.5, castratio=1.0, levelratio=1.0 },
+    [2] = {base=633, castratio=1.0, levelratio=1.0 },
   },
 };
 
@@ -1313,6 +1313,12 @@ SC_UNSTABLE_POWER_TEXTURE = "spell_lightning_lightningbolt01";
 
 local SC_UNTAMED_TRAPPER_ICON = "interface\\icons\\spell_nature_slow";
 
+-- These effects are weapon damage-class spells in the Tortoise templates.
+local weaponCriticalEffects = {
+	[SC_SPELL_HOLY_STRIKE_DMG] = true,
+	[SC_SPELL_SRCANE_SHOT] = true,
+};
+
 local function _SC_GetEstimated(bself, SpellName,SpellRank,talentRanks,priestRanks,healingTalentBonus,trapAttackPower)
 	local estimated = 0;
 	local spiritadd = 0;
@@ -1322,7 +1328,8 @@ local function _SC_GetEstimated(bself, SpellName,SpellRank,talentRanks,priestRan
 	local ticktotal = nil;
 	local totaltickval = nil;
 	local nocrit = 0;
-	local crit_talent = 0;
+	local critBonusMultiplier = 1;
+	local finalMultiplier = 1;
 
 	if(SpellName and SpellRank and SC_SpellRanks[SpellName] and SC_SpellRanks[SpellName][SpellRank]) then
 		local infos = SC_SpellRanks[SpellName][SpellRank];
@@ -1339,10 +1346,12 @@ local function _SC_GetEstimated(bself, SpellName,SpellRank,talentRanks,priestRan
 					local rank = StatCompare_GetTalentRank(talentRanks, talent.texture, talent.englishName);
 					if rank > 0 then
 						local ratio = talent.rankratio and talent.rankratio[rank];
-						if ratio and talent.type ~= "c" then
+						if ratio and (tid == SC_TALENT_SPIRITUAL_HEALING or tid == SC_TALENT_FORCE_OF_WILL) then
+							finalMultiplier = finalMultiplier * ratio;
+						elseif ratio and talent.type ~= "c" then
 							estimated = estimated * ratio;
 						elseif ratio and talent.type == "c" then
-							crit_talent = ratio;
+							critBonusMultiplier = critBonusMultiplier + ratio - 1;
 						elseif talent.spiritratio and talent.spiritratio[rank] then
 							spiritadd = StatCompare_GetSpiritualGuidanceBonus(rank);
 						end
@@ -1367,13 +1376,14 @@ local function _SC_GetEstimated(bself, SpellName,SpellRank,talentRanks,priestRan
 			itembonus = itembonus + spiritadd;
 			spiritadd = 0;
 		end
-		-- OctoWoW measurements reported by OctoSim, per impact or tick.
-		if trapAttackPower and SpellName == SC_SPELL_EXPLOSIVE_TRAP then
-			estimated = estimated + trapAttackPower * 0.077;
-		elseif trapAttackPower and SpellName == SC_SPELL_IMMOLATION_TRAP then
-			estimated = estimated + trapAttackPower * 0.10 * infos.totle;
-		elseif itembonus > 0 then
+		-- Untamed Trapper: Tortoise SpellDamageBonusDone, script 5068.
+		if itembonus > 0 then
 			estimated = estimated + itembonus * infos.castratio * infos.levelratio;
+		end
+		if trapAttackPower and SpellName == SC_SPELL_EXPLOSIVE_TRAP then
+			estimated = estimated + math.floor(trapAttackPower / 6.5);
+		elseif trapAttackPower and SpellName == SC_SPELL_IMMOLATION_TRAP then
+			estimated = estimated + math.floor(trapAttackPower / 10) * infos.totle;
 		end
 
 
@@ -1426,10 +1436,9 @@ local function _SC_GetEstimated(bself, SpellName,SpellRank,talentRanks,priestRan
 					titembonus = titembonus + StatCompare_SpellStats_GetTotalValue(spell.effect);
 				end
 				local periodic = SC_SpellRanks[d_hot_spell][SpellRank];
+				totaltickval = hotestimated + titembonus * periodic.castratio * periodic.levelratio;
 				if trapAttackPower and SpellName == SC_SPELL_EXPLOSIVE_TRAP then
-					totaltickval = hotestimated + trapAttackPower * 0.0324 * periodic.totle;
-				else
-					totaltickval = hotestimated + titembonus * periodic.castratio * periodic.levelratio;
+					totaltickval = totaltickval + math.floor(trapAttackPower / 30) * periodic.totle;
 				end
 				tickval = totaltickval / SC_SpellRanks[d_hot_spell][SpellRank].totle;
 				tick = SC_SpellRanks[d_hot_spell][SpellRank].tick;
@@ -1437,11 +1446,12 @@ local function _SC_GetEstimated(bself, SpellName,SpellRank,talentRanks,priestRan
 			end
 		end
 	end
-	if(crit_talent > 0) then
-		critedval = estimated * ( 1 + 0.5 * crit_talent);
-	else
-		critedval = estimated * 1.5;
-	end
+	estimated = estimated * finalMultiplier;
+	if totaltickval then totaltickval = totaltickval * finalMultiplier; end
+	if tickval then tickval = tickval * finalMultiplier; end
+	local hit = math.floor(estimated);
+	local critBonus = weaponCriticalEffects[SpellName] and hit or math.floor(hit / 2);
+	critedval = hit + math.floor(critBonus * critBonusMultiplier);
 	if(totaltickval) then
 		estimated = estimated + totaltickval;
 		critedval = critedval + totaltickval;
@@ -1495,15 +1505,6 @@ end
 
 -- Base estimates mirror the class formulas in CharStats. Talent bonuses below are
 -- percentage points applied to the chance, never to the critical result amount.
-local spellCritBase = {
-	DRUID = { 60, 1.8 },
-	MAGE = { 59.5, 0.2 },
-	PALADIN = { 29.5, 0 },
-	PRIEST = { 59.5, 0.8 },
-	SHAMAN = { 59.2, 2.3 },
-	WARLOCK = { 60.6, 1.7 },
-};
-
 local improvedMoonfire = { texture = "interface\\icons\\spell_nature_starfall", englishName = "Improved Moonfire", bonuses = { 5, 10 } };
 local improvedRegrowth = { texture = "interface\\icons\\spell_nature_resistnature", englishName = "Improved Regrowth", bonuses = { 10, 20, 30, 40, 50 } };
 local holyPower = { texture = "interface\\icons\\spell_holy_power", englishName = "Holy Power", bonuses = { 2, 4, 6 } };
@@ -1515,7 +1516,12 @@ local criticalMass = { texture = "interface\\icons\\spell_nature_wispheal", engl
 local devastation = { texture = "interface\\icons\\spell_fire_flameshock", englishName = "Devastation", bonuses = { 1, 2, 3, 4, 5 } };
 local improvedSearingPain = { texture = "interface\\icons\\spell_fire_soulburn", englishName = "Improved Searing Pain", bonuses = { 2, 4, 6, 8, 10 } };
 
+local elementsGrace = { englishName = "Element's Grace", bonuses = { 2, 4, 6, 8, 10 } };
+
 local spellCritTalents = {
+	[SC_SPELL_EARTH_SHOCK] = { elementsGrace },
+	[SC_SPELL_FLAME_SHOCK] = { elementsGrace },
+	[SC_SPELL_FROST_SHOCK] = { elementsGrace },
 	[SC_SPELL_MOONFIRE] = { improvedMoonfire },
 	[SC_SPELL_REGROWTH] = { improvedRegrowth },
 	[SC_SPELL_HOLY_LIGHT] = { holyPower },
@@ -1564,7 +1570,7 @@ local function StatCompare_GetEstimatedCritChance(class, spellId, base, talentRa
 	return math.min(100, math.max(0, chance));
 end
 
-function StatCompare_SpellStats_Scan(fullstats, unit)
+function StatCompare_SpellStats_Scan(fullstats, unit, sharedTalentRanks, sharedSpellCrit)
 	local sunit;
 	local found = false;
 	local bself = false;
@@ -1597,7 +1603,7 @@ function StatCompare_SpellStats_Scan(fullstats, unit)
 	local spellbookRanks;
 	if bself then
 		spellbookRanks = StatCompare_GetSpellbookRanks();
-		talentRanks = StatCompare_ReadPlayerTalentRanks();
+		talentRanks = sharedTalentRanks or StatCompare_ReadPlayerTalentRanks();
 	end
 	local priestRanks = class == "PRIEST" and talentRanks or nil;
 	local healingTalentBonus = bself and not priestRanks and StatCompare_GetPlayerHealingTalentBonus(talentRanks) or 0;
@@ -1639,10 +1645,8 @@ function StatCompare_SpellStats_Scan(fullstats, unit)
 	};
 
 	local baseCrit;
-	local critFormula = spellCritBase[class];
-	if bself and critFormula then
-		local _, intellect = UnitStat("player", 4);
-		baseCrit = intellect / critFormula[1] + critFormula[2] + StatCompare_SpellStats_GetTotalValue("SPELLCRIT");
+	if bself then
+		baseCrit = sharedSpellCrit or StatCompare_GetPlayerSpellCrit(fullstats);
 	end
 	local forceOfWill = 0;
 	local divinity = 0;
@@ -1656,10 +1660,10 @@ function StatCompare_SpellStats_Scan(fullstats, unit)
 			local guidance = StatCompare_GetTalentRank(priestRanks, SC_Talents[SC_TALENT_SPIRITUAL_GUIDANCE].texture, SC_Talents[SC_TALENT_SPIRITUAL_GUIDANCE].englishName);
 			local shieldPower = StatCompare_SpellStats_GetTotalValue("HEAL") + StatCompare_GetSpiritualGuidanceBonus(guidance);
 			local improvedShield = StatCompare_GetTalentRank(priestRanks, SC_IMPROVED_PWS_ICON, "Improved Power Word: Shield");
-			-- Treat both absorb talents as additive percentage modifiers.
-			local absorption = (shield.base + shieldPower * shield.castratio * shield.levelratio)
-				* (1 + improvedShield * 0.05 + forceOfWill * 0.04);
-			StatCompare_SpellsVals[SC_SPELL_PWS] = { rank = shieldRank, absorption = math.floor(absorption) };
+			-- Tortoise adds the healing contribution after the aura's base spellmods.
+			local baseAbsorb = math.floor(shield.base * (1 + improvedShield * 0.05 + forceOfWill * 0.04));
+			local healingAbsorb = math.floor(shieldPower * shield.castratio * shield.levelratio);
+			StatCompare_SpellsVals[SC_SPELL_PWS] = { rank = shieldRank, absorption = baseAbsorb + healingAbsorb };
 		end
 	end
 
@@ -1678,7 +1682,7 @@ function StatCompare_SpellStats_Scan(fullstats, unit)
 					StatCompare_SpellsVals[i].spellname = SC_SpellCollections[i].label or SC_SpellCollections[i].name;
 					StatCompare_SpellsVals[i].avg = value;
 					StatCompare_SpellsVals[i].avgcrit = crit_val;
-					if baseCrit and (crit_val > 0 or i == SC_SPELL_ARCANEMISSILES) and i ~= SC_SPELL_MANABURN then
+					if baseCrit and not weaponCriticalEffects[i] and (crit_val > 0 or i == SC_SPELL_ARCANEMISSILES) and i ~= SC_SPELL_MANABURN then
 						StatCompare_SpellsVals[i].critChance = StatCompare_GetEstimatedCritChance(class, i, baseCrit, talentRanks, forceOfWill, divinity);
 					end
 					if(tick_val) then
@@ -1692,12 +1696,12 @@ function StatCompare_SpellStats_Scan(fullstats, unit)
 	end
 end
 
-function StatCompare_GetSpellsTooltipText(fullstats, unit)
+function StatCompare_GetSpellsTooltipText(fullstats, unit, sharedTalentRanks, sharedSpellCrit)
 	local retstr="";
 	local healstr="";
 	local attackstr="";
 
-	StatCompare_SpellStats_Scan(fullstats, unit);
+	StatCompare_SpellStats_Scan(fullstats, unit, sharedTalentRanks, sharedSpellCrit);
 	if(StatCompare_SpellsVals) then
 		for i,e in pairs(StatCompare_SpellsVals) do
 			local critChanceText = e.critChance and string.format(" (%s %.2f%%)", STATCOMPARE_SPELL_CRIT_CHANCE, e.critChance) or "";
@@ -1757,7 +1761,7 @@ end;
 function StatCompare_GetPlayerHealingTalentBonus(talentRanks)
 	local _, class = UnitClass("player");
 	if class == "PRIEST" then
-		return StatCompare_GetPlayerSpellDamageTalentBonus();
+		return StatCompare_GetPlayerSpellDamageTalentBonus(talentRanks);
 	elseif class == "PALADIN" then
 		return StatCompare_GetIroncladHealingBonus(talentRanks);
 	elseif class == "DRUID" and GetNumShapeshiftForms and GetShapeshiftFormInfo then
