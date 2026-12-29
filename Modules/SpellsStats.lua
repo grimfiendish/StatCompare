@@ -851,7 +851,8 @@ SC_SpellRanks = {
     [4] = { base=413, castratio=0.429, levelratio=1 },
     [5] = { base=531.5, castratio=0.429, levelratio=1 },
     [6] = { base=659, castratio=0.429, levelratio=1 },
-    [7] = { base=820.5, castratio=0.429, levelratio=1 },
+    -- OctoWoW Flash Heal rank 7 calibration from normal heals at 36 and 904 healing.
+    [7] = { base=820.5, castratio=0.37, levelratio=1 },
   },
   [SC_SPELL_GREATER_HEAL] = {
     [1] = { base=918.5, castratio=0.857, levelratio=1 },
@@ -1319,7 +1320,7 @@ local weaponCriticalEffects = {
 	[SC_SPELL_SRCANE_SHOT] = true,
 };
 
-local function _SC_GetEstimated(bself, SpellName,SpellRank,talentRanks,priestRanks,healingTalentBonus,trapAttackPower)
+local function _SC_GetEstimated(bself, SpellName, SpellRank, talentRanks, priestRanks, healingTalentBonus, trapAttackPower, fullstats, sharedHealing, inputs)
 	local estimated = 0;
 	local spiritadd = 0;
 	local critedval = 0;
@@ -1370,11 +1371,18 @@ local function _SC_GetEstimated(bself, SpellName,SpellRank,talentRanks,priestRan
 		-- Add +heal values
 		local itembonus = extraHealing;
 		if spell and spell.effect then
-			itembonus = itembonus + StatCompare_SpellStats_GetTotalValue(spell.effect);
+			itembonus = itembonus + StatCompare_SpellStats_GetTotalValue(spell.effect, fullstats, sharedHealing);
 		end
 		if priestRanks then
-			itembonus = itembonus + spiritadd;
+			if sharedHealing == nil or spell.type ~= "h" then itembonus = itembonus + spiritadd; end
 			spiritadd = 0;
+		end
+		if inputs then
+			inputs.base = infos.base;
+			inputs.power = itembonus;
+			inputs.coefficient = infos.castratio * infos.levelratio;
+			inputs.multiplier = finalMultiplier;
+			inputs.source = sharedHealing ~= nil and spell.type == "h" and "BCS" or "StatCompare";
 		end
 		-- Untamed Trapper: Tortoise SpellDamageBonusDone, script 5068.
 		if itembonus > 0 then
@@ -1433,7 +1441,12 @@ local function _SC_GetEstimated(bself, SpellName,SpellRank,talentRanks,priestRan
 				local titembonus = extraHealing;
 
 				if spell and spell.effect then
-					titembonus = titembonus + StatCompare_SpellStats_GetTotalValue(spell.effect);
+					titembonus = titembonus + StatCompare_SpellStats_GetTotalValue(spell.effect, fullstats, sharedHealing);
+				end
+				if priestRanks and sharedHealing == nil then
+					local guidance = SC_Talents[SC_TALENT_SPIRITUAL_GUIDANCE];
+					titembonus = titembonus + StatCompare_GetSpiritualGuidanceBonus(
+						StatCompare_GetTalentRank(priestRanks, guidance.texture, guidance.englishName));
 				end
 				local periodic = SC_SpellRanks[d_hot_spell][SpellRank];
 				totaltickval = hotestimated + titembonus * periodic.castratio * periodic.levelratio;
@@ -1549,13 +1562,13 @@ local spellCritTalents = {
 };
 
 -- Arcane Missiles rolls critical chance separately for each missile.
-local function StatCompare_GetEstimatedCritChance(class, spellId, base, talentRanks, forceOfWill, divinity)
+local function StatCompare_GetEstimatedCritChance(class, spellId, base, talentRanks, forceOfWill, divinity, fullstats)
 	local chance = base;
 	local collection = SC_SpellCollections[spellId];
 	local holy = class == "PALADIN" or (class == "PRIEST" and
 		(collection.type == "h" or spellId == SC_SPELL_SMITE or spellId == SC_SPELL_HOLYFIRE or spellId == SC_SPELL_HOLYNOVA));
 	if holy then
-		chance = chance + divinity + StatCompare_SpellStats_GetTotalValue("HOLYCRIT");
+		chance = chance + divinity + StatCompare_SpellStats_GetTotalValue("HOLYCRIT", fullstats);
 	end
 	if class == "PRIEST" and collection.type == "a" then
 		chance = chance + forceOfWill;
@@ -1570,7 +1583,9 @@ local function StatCompare_GetEstimatedCritChance(class, spellId, base, talentRa
 	return math.min(100, math.max(0, chance));
 end
 
-function StatCompare_SpellStats_Scan(fullstats, unit, sharedTalentRanks, sharedSpellCrit)
+local lastPlayerSpellInputs = {};
+
+function StatCompare_SpellStats_Scan(fullstats, unit, sharedTalentRanks, sharedSpellCrit, sharedHealing)
 	local sunit;
 	local found = false;
 	local bself = false;
@@ -1588,6 +1603,9 @@ function StatCompare_SpellStats_Scan(fullstats, unit, sharedTalentRanks, sharedS
 	end
 	if(sunit == "player") then
 		bself = true;
+		lastPlayerSpellInputs = {};
+	else
+		sharedHealing = nil;
 	end
 
 	local level = UnitLevel(sunit);
@@ -1606,7 +1624,7 @@ function StatCompare_SpellStats_Scan(fullstats, unit, sharedTalentRanks, sharedS
 		talentRanks = sharedTalentRanks or StatCompare_ReadPlayerTalentRanks();
 	end
 	local priestRanks = class == "PRIEST" and talentRanks or nil;
-	local healingTalentBonus = bself and not priestRanks and StatCompare_GetPlayerHealingTalentBonus(talentRanks) or 0;
+	local healingTalentBonus = bself and not priestRanks and sharedHealing == nil and StatCompare_GetPlayerHealingTalentBonus(talentRanks) or 0;
 	local trapAttackPower;
 	if bself and class == "HUNTER" and StatCompare_GetTalentRank(talentRanks, SC_UNTAMED_TRAPPER_ICON, "Untamed Trapper") > 0 then
 		local base, bonus, penalty = UnitAttackPower("player");
@@ -1658,7 +1676,7 @@ function StatCompare_SpellStats_Scan(fullstats, unit, sharedTalentRanks, sharedS
 		local shield = SC_SpellRanks[SC_SPELL_PWS][shieldRank];
 		if shield then
 			local guidance = StatCompare_GetTalentRank(priestRanks, SC_Talents[SC_TALENT_SPIRITUAL_GUIDANCE].texture, SC_Talents[SC_TALENT_SPIRITUAL_GUIDANCE].englishName);
-			local shieldPower = StatCompare_SpellStats_GetTotalValue("HEAL") + StatCompare_GetSpiritualGuidanceBonus(guidance);
+			local shieldPower = sharedHealing or (StatCompare_SpellStats_GetTotalValue("HEAL", fullstats) + StatCompare_GetSpiritualGuidanceBonus(guidance));
 			local improvedShield = StatCompare_GetTalentRank(priestRanks, SC_IMPROVED_PWS_ICON, "Improved Power Word: Shield");
 			-- Tortoise adds the healing contribution after the aura's base spellmods.
 			local baseAbsorb = math.floor(shield.base * (1 + improvedShield * 0.05 + forceOfWill * 0.04));
@@ -1676,14 +1694,22 @@ function StatCompare_SpellStats_Scan(fullstats, unit, sharedTalentRanks, sharedS
 					SpellRank = StatCompare_GetSupportedSpellRank(spellbookRanks, name, i);
 				end
 				if SpellRank and SC_SpellRanks[i] and SC_SpellRanks[i][SpellRank] then
-					local value, crit_val,tick_val,tick,ticktotal = _SC_GetEstimated(bself, i,SpellRank,talentRanks,priestRanks,healingTalentBonus,trapAttackPower);
+					local spell = SC_SpellCollections[i];
+					local inputs = bself and spell.type == "h" and {} or nil;
+					local value, crit_val,tick_val,tick,ticktotal = _SC_GetEstimated(bself, i, SpellRank, talentRanks, priestRanks,
+						healingTalentBonus, trapAttackPower, fullstats, spell.type == "h" and sharedHealing or nil, inputs);
+					if inputs then
+						inputs.rank, inputs.estimated = SpellRank, value;
+						local name = StatCompare_NormalizeSpellName(spell.spellbookName or spell.name);
+						lastPlayerSpellInputs[name] = inputs;
+					end
 					StatCompare_SpellsVals[i] = {};
 					StatCompare_SpellsVals[i].rank = SpellRank;
 					StatCompare_SpellsVals[i].spellname = SC_SpellCollections[i].label or SC_SpellCollections[i].name;
 					StatCompare_SpellsVals[i].avg = value;
 					StatCompare_SpellsVals[i].avgcrit = crit_val;
 					if baseCrit and not weaponCriticalEffects[i] and (crit_val > 0 or i == SC_SPELL_ARCANEMISSILES) and i ~= SC_SPELL_MANABURN then
-						StatCompare_SpellsVals[i].critChance = StatCompare_GetEstimatedCritChance(class, i, baseCrit, talentRanks, forceOfWill, divinity);
+						StatCompare_SpellsVals[i].critChance = StatCompare_GetEstimatedCritChance(class, i, baseCrit, talentRanks, forceOfWill, divinity, fullstats);
 					end
 					if(tick_val) then
 						StatCompare_SpellsVals[i].tickval = tick_val;
@@ -1696,12 +1722,12 @@ function StatCompare_SpellStats_Scan(fullstats, unit, sharedTalentRanks, sharedS
 	end
 end
 
-function StatCompare_GetSpellsTooltipText(fullstats, unit, sharedTalentRanks, sharedSpellCrit)
+function StatCompare_GetSpellsTooltipText(fullstats, unit, sharedTalentRanks, sharedSpellCrit, sharedHealing)
 	local retstr="";
 	local healstr="";
 	local attackstr="";
 
-	StatCompare_SpellStats_Scan(fullstats, unit, sharedTalentRanks, sharedSpellCrit);
+	StatCompare_SpellStats_Scan(fullstats, unit, sharedTalentRanks, sharedSpellCrit, sharedHealing);
 	if(StatCompare_SpellsVals) then
 		for i,e in pairs(StatCompare_SpellsVals) do
 			local critChanceText = e.critChance and string.format(" (%s %.2f%%)", STATCOMPARE_SPELL_CRIT_CHANCE, e.critChance) or "";
@@ -1742,21 +1768,29 @@ function StatCompare_GetSpellsTooltipText(fullstats, unit, sharedTalentRanks, sh
 	return retstr;
 end
 
-function StatCompare_SpellStats_GetTotalValue(effect)
-	local i,e;
+function StatCompare_SpellStats_GetTotalValue(effect, fullstats, sharedHealing)
+	fullstats = fullstats or StatScanner_bonuses;
+	if type(effect) == "string" then
+		if effect == "HEAL" and sharedHealing ~= nil then return sharedHealing; end
+		return tonumber(fullstats[effect]) or 0;
+	end
 	local value = 0;
-	if(type(effect) == "string") then
-		if(StatScanner_bonuses[effect]) then
-			value = StatScanner_bonuses[effect];
-		end
-	else 
-	-- list of effects
-		for i,e in pairs(effect) do
-			value = value + StatCompare_SpellStats_GetTotalValue(e);
-		end
+	for _, key in pairs(effect) do
+		value = value + StatCompare_SpellStats_GetTotalValue(key, fullstats, sharedHealing);
 	end
 	return value;
-end;
+end
+
+function StatCompare_PrintSpellEstimateInputs(name)
+	local inputs = lastPlayerSpellInputs[StatCompare_NormalizeSpellName(name)];
+	if not inputs then
+		DEFAULT_CHAT_FRAME:AddMessage("StatCompare: open your spell estimates and use /statc spellcalc <heal name>.");
+		return;
+	end
+	DEFAULT_CHAT_FRAME:AddMessage(string.format(
+		"StatCompare [%s] %s R%d: base %.1f, healing %.1f, coefficient %.3f, multiplier %.2f, avg %d",
+		inputs.source, name, inputs.rank, inputs.base, inputs.power, inputs.coefficient, inputs.multiplier, inputs.estimated));
+end
 
 function StatCompare_GetPlayerHealingTalentBonus(talentRanks)
 	local _, class = UnitClass("player");

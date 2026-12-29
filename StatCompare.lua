@@ -360,6 +360,7 @@ function STATCOMPARE_SlashCmdHandler(msg)
 	local CLOSE = FONT_COLOR_CODE_CLOSE;
 	local NORMAL = NORMAL_FONT_COLOR_CODE;
 	local command = string.lower(msg or "");
+	local _, _, spellCalcName = string.find(command, "^spellcalc%s+(.+)$");
 
 	if (command == "" or command == "help") then
 		DEFAULT_CHAT_FRAME:AddMessage(NORMAL.."StatCompare "..STATCOMPARE_CFG_USAGE..": "..CLOSE);
@@ -373,6 +374,7 @@ function STATCOMPARE_SlashCmdHandler(msg)
 		DEFAULT_CHAT_FRAME:AddMessage(GREEN.." /statc bcs auto | off"..CLOSE.." - BetterCharacterStats integration");
 		DEFAULT_CHAT_FRAME:AddMessage(GREEN.." /statc sources on | off"..CLOSE.." - Attribute breakdown");
 		DEFAULT_CHAT_FRAME:AddMessage(GREEN.." /statc rangedcrit"..CLOSE.." - Ranged weapon tooltip diagnostics");
+		DEFAULT_CHAT_FRAME:AddMessage(GREEN.." /statc spellcalc <heal name>"..CLOSE.." - Last player healing estimate");
 	elseif (command == "bcs auto" or command == "bcs off" or command == "sources on" or command == "sources off") then
 		if command == "bcs auto" or command == "bcs off" then
 			StatCompare_SaveVar.UseBCS = command == "bcs auto" and 1 or 0;
@@ -384,6 +386,8 @@ function STATCOMPARE_SlashCmdHandler(msg)
 		if StatCompare_enable == 1 and StatCompareSelfFrame:IsVisible() then
 			StatCompare_QueueInventoryRefresh("player", true);
 		end
+	elseif (spellCalcName and StatCompare_PrintSpellEstimateInputs) then
+		StatCompare_PrintSpellEstimateInputs(spellCalcName);
 	elseif (command == "rangedcrit") then
 		local function output(text) DEFAULT_CHAT_FRAME:AddMessage(text); end
 		if BCSLib:GetPlayerSnapshot("player") and BCS.PrintRangedCritScan then
@@ -996,8 +1000,9 @@ function StatCompare_GetTooltipText(bonuses,bSelfStat, context)
 
 	if StatCompare_GetDisplayGroupSetting(bSelfStat, "SpellPowerStats") and StatCompare_GetSpellsTooltipText then
 		local crit = context and context.shared and BCSLib:GetPlayerBreakdown("SPELLCRIT");
+		local healing = context and context.shared and BCSLib:GetPlayerBreakdown("HEAL");
 		retstr= retstr..StatCompare_GetSpellsTooltipText(StatScanner_bonuses, bSelfStat == 1 and "player" or "target",
-			context and context.talentRanks, crit and crit.total);
+			context and context.talentRanks, crit and crit.total, healing and healing.total);
 	end
 
 	if StatCompare_GetDisplayGroupSetting(bSelfStat, "EquippedItems") or StatCompare_GetDisplayGroupSetting(bSelfStat, "EquippedEnchants") == true and StatCompare_GetEquippedItemNamesAndEnchantsDisplayText then

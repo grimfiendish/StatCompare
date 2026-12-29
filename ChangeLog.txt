@@ -8,6 +8,7 @@ Activation and inspection
 - Keep minimap settings and slash commands available while disabled, and defer building the item cache until StatCompare is enabled.
 
 Spell and stat calculations
+- Calibrate the Flash Heal rank 7 healing coefficient from 0.429 to 0.370.
 - Use the Tortoise spell crit formula for the standalone panel and spell estimates. Use BCS generic spell crit for estimates when the integration supplies it.
 - Align verified spell bases and Power Word: Shield absorption with Tortoise. Apply Spiritual Healing and Force of Will after spell power scaling and distinguish weapon spell critical damage from magic spell critical damage.
 - Use the Tortoise rank-dependent Blade Rush energy tick formula and Untamed Trapper attack power bonuses.
