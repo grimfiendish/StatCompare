@@ -14,6 +14,7 @@
     <Include file="Integrations\BCSLib.lua"/>
 
     <Include file="Modules\TalentSpec.lua"/>
+    <Include file="Modules\TalentBonuses.lua"/>
     <Include file="Modules\ActiveBuffs.lua"/>
     <Include file="Modules\EquipmentEnchants.lua"/>
 
