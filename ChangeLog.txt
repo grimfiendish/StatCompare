@@ -1,6 +1,11 @@
 Changelogs
 
 2.0.3
+Activation and inspection
+- Close the player, target and item comparison panels and the dressing-room tooltip immediately when using /statc off.
+- Keep normal inspection available and prevent hooks retained by pfUI from reopening comparison panels while StatCompare is disabled.
+- Keep minimap settings and slash commands available while disabled, and defer building the item cache until StatCompare is enabled.
+
 Spell and stat calculations
 - Use the highest learned spell rank with available data for the player's own spells. Use the highest listed rank when inspecting another player, without assuming that player's talents.
 - Use learned talent ranks for supported classes and update verified spell base values from the OctoWoW spell database.

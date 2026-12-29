@@ -332,9 +332,8 @@ end
 
 local StatCompare_isLoaded = 0;
 local function StatCompare_Initialize()
-	if(StatCompare_isLoaded ~= 1) then
-		StatCompare_InitConfig();
-	end
+	if StatCompare_isLoaded == 1 then return; end
+	StatCompare_BuildItemCache();
 	if (not StatCompare_CharStats_Scan) then
 		-- in 2006 i think dude made a separate addon but changed the base addon to make it work.
 		-- So there's this spell book that does nothing but is always visible.
@@ -342,13 +341,6 @@ local function StatCompare_Initialize()
 		-- so I haven't removed the code but.. now it'll only show when it's abble to be useful.
 		StatCompareSelfFrameSpellsButton:Hide()
 		StatCompareTargetFrameSpellsButton:Hide()
-	end
-	local showIcon = StatCompare_GetSetting("ShowMinimapIcon");
-	if(showIcon == 0 and StatCompareMinimapFrame and StatCompareMinimapFrame:IsVisible()) then
-		StatCompareMinimapFrame:Hide();
-	elseif(showIcon == 1 and StatCompareMinimapFrame and not StatCompareMinimapFrame:IsVisible()) then
-		StatCompareMinimapFrame:Show();
-		StatCompareMinimapButton_UpdatePosition()
 	end
 	StatCompare_isLoaded=1;
 end
@@ -401,6 +393,10 @@ function STATCOMPARE_SlashCmdHandler(msg)
 		StatCompare_Register(0);
 		StatCompare_SetupHook(0);
 		StatCompare_CancelInventoryRefresh();
+		SCHideFrame(StatCompareTargetFrame);
+		SCHideFrame(StatCompareSelfFrame);
+		SCHideFrame(StatCompareItemStatFrame);
+		SCItemTooltip:Hide();
 		DEFAULT_CHAT_FRAME:AddMessage("StatCompare "..GREEN..STATCOMPARE_MSG_ADDON_DISABLED..CLOSE);
 	elseif (command == "dresson") then
 		StatCompare_IsDressUpStat=1;
@@ -434,14 +430,21 @@ function StatCompare_OnEvent()
 			StatCompare_SaveVar["ItemCollection"]={};
 		end
 		StatCompare_ItemCollection = StatCompare_SaveVar["ItemCollection"];
-		StatCompare_BuildItemCache();
+		StatCompare_InitConfig();
+		local showIcon = StatCompare_GetSetting("ShowMinimapIcon");
+		if(showIcon == 0 and StatCompareMinimapFrame and StatCompareMinimapFrame:IsVisible()) then
+			StatCompareMinimapFrame:Hide();
+		elseif(showIcon == 1 and StatCompareMinimapFrame and not StatCompareMinimapFrame:IsVisible()) then
+			StatCompareMinimapFrame:Show();
+			StatCompareMinimapButton_UpdatePosition()
+		end
 		StatCompare_OnLoad();
 		if(StatCompareOptFrame and StatCompareOptFrame:IsVisible()) then
 			StatCompareOptFrame:Hide();
 		end
 	end
 
-	if event == "PLAYER_ENTERING_WORLD" or (event == "UNIT_NAME_UPDATE" and StatCompare_enable == 1) then
+	if StatCompare_enable == 1 and (event == "PLAYER_ENTERING_WORLD" or event == "UNIT_NAME_UPDATE") then
 		StatCompare_Initialize();
 	end
 	if ( (event == "UNIT_INVENTORY_CHANGED") and StatCompare_enable == 1 and StatCompare_isLoaded==1) then
@@ -515,6 +518,7 @@ function StatCompare_DoInventoryRefresh(unit)
 end
 
 function SCDressUpItemLink(link)
+	if StatCompare_enable ~= 1 then return oldDressUpItemLink(link); end
 	local item = gsub(link, ".*(item:%d+:%d+:%d+:%d+).*", "%1", 1);
 	StatScanner_ScanItem(item);
 	StatCompare_bonuses_single = StatScanner_bonuses;
@@ -527,6 +531,7 @@ function SCDressUpItemLink(link)
 end
 
 function SCPaperDollFrame_OnShow()
+	if StatCompare_enable ~= 1 then return oldPaperDollFrame_OnShow(); end
 	local tiptext = StatCompare_UpdateAndGetTooltipText(StatScanner_bonuses,1);
 	SCShowFrame(StatCompareSelfFrame,PaperDollFrame,UnitName("player"),tiptext,-30,-12);
 
@@ -534,6 +539,7 @@ function SCPaperDollFrame_OnShow()
 end
 
 function SCInspectorFrameShow()
+	if StatCompare_enable ~= 1 then return oldInspectorFrameShow(); end
 	local tiptext = StatCompare_UpdateAndGetTooltipText(StatScanner_bonuses,0);
 	SCShowFrame(StatCompareTargetFrame,InspectorFrame,UnitName("target"),tiptext,-5,-12);
 
@@ -552,6 +558,7 @@ function SCInspectorFrameShow()
 end
 function SCGoodInspect_InspectFrame_Show(unit)
 	oldGoodInspect_InspectFrame_Show(unit);
+	if StatCompare_enable ~= 1 then return; end
 	if ( not UnitIsPlayer(unit)) then return; end
 
 	local tiptext = StatCompare_UpdateAndGetTooltipText(StatScanner_bonuses,0);
@@ -567,6 +574,7 @@ function SCInspectorFrameHide()
 	oldInspectorFrameHide();
 end
 function SCSuperInspect_InspectFrame_Show(unit)
+	if StatCompare_enable ~= 1 then return scoldSuperInspect_InspectFrame_Show(unit); end
 	SCHideFrame(StatCompareTargetFrame);
 	SCHideFrame(StatCompareSelfFrame);
 	if (UnitExists(unit) and UnitIsPlayer(unit) and UnitIsFriend(unit, "player")) then
@@ -599,6 +607,7 @@ function StatCompare_GetTitlebarText(prefix)
 end
 
 function SCShowFrame(frame,target,tiptitle,tiptext,anchorx,anchory)
+	if StatCompare_enable ~= 1 then return; end
 	local unit = target:GetName() == "InspectFrame" and "target" or "player"
 
 	StatCompare_UpdateFrameContent(frame:GetName(), tiptext, unit, tiptitle)
@@ -639,6 +648,7 @@ function SCPaperDollFrame_OnHide()
 end
 
 function SCInspectFrame_Show(unit)
+	if StatCompare_enable ~= 1 then return oldInspectFrame_Show(unit); end
 	HideUIPanel(InspectFrame);
 	oldInspectFrame_Show(unit);
 	if (not UnitIsVisible(unit)) then return; end
