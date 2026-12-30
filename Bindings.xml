@@ -1,8 +1,8 @@
 <Bindings>
-	<Binding name="装备属性比较" header="STATCOMPARE">
+	<Binding name="STATCOMPARE_COMPARE_EQUIPMENT" header="STATCOMPARE">
         	StatcompareBinding();
 	</Binding>
-	<Binding name="物品收藏" header="STATCOMPARE">
+	<Binding name="STATCOMPARE_ITEM_COLLECTION">
 		if (StatCompare_ItemCollectionFrame:IsVisible()) then
 			StatCompare_ItemCollectionFrame:Hide()
 		else

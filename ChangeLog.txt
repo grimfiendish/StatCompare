@@ -1,174 +1,348 @@
--- By LastHime/»ÃÎïèóÌì @ °¬Â¶¶÷
+Changelogs
 
-ĞŞ¸Ä¼ÇÂ¼£º
+2.0.3
+Activation and inspection
+- Guard inspection and dressing-room callbacks when the original handlers are unavailable, and skip updates when comparison frame elements are missing.
+- Close the player, target and item comparison panels and the dressing-room tooltip immediately when using /statc off.
+- Keep normal inspection available and prevent hooks retained by pfUI from reopening comparison panels while StatCompare is disabled.
+- Keep minimap settings and slash commands available while disabled, and defer building the item cache until StatCompare is enabled.
+
+Spell and stat calculations
+- Calibrate the Flash Heal rank 7 healing coefficient from 0.429 to 0.370.
+- Use the Tortoise spell crit formula for the standalone panel and spell estimates. Use BCS generic spell crit for estimates when the integration supplies it.
+- Align verified spell bases and Power Word: Shield absorption with Tortoise. Apply Spiritual Healing and Force of Will after spell power scaling and distinguish weapon spell critical damage from magic spell critical damage.
+- Use the Tortoise rank-dependent Blade Rush energy tick formula and Untamed Trapper attack power bonuses.
+- Align inspection estimates for physical crit, dodge, attack power, health, mana, armor mitigation and Paladin spirit regeneration.
+- Reuse player equipment, buff and talent scans from compatible BCS builds. Keep local scanning for inspections and when BCS is unavailable.
+- Add /statc bcs auto|off, /statc sources on|off and /statc rangedcrit.
+- Recognize ranged scope critical strike bonuses and unprefixed Haste tooltip lines.
+- Read supported talents by icon first, with an exact English name fallback when the icon is missing.
+- Use the highest learned spell rank with available data for the player's own spells. Use the highest listed rank when inspecting another player, without assuming that player's talents.
+- Use learned talent ranks for supported classes and update verified spell base values from the OctoWoW spell database.
+- Estimate critical chance separately from critical damage or healing. Apply spell-specific talents to the spells they affect.
+
+Priest
+- Use learned ranks for Spiritual Healing (up to 30% base healing), Improved Renew, Spiritual Guidance, Force of Will and Darkness. Remove the obsolete Searing Light damage multiplier from Smite.
+- Include Spiritual Guidance in personal healing and spell power totals and in spell estimates. Use effective Spirit.
+- Include Force of Will and Divinity where applicable in estimated spell critical chance.
+- Add one Renew tick with Empowered Recovery and show Holy Nova healing per party member.
+- Estimate Power Word: Shield absorption by learned spell rank, with Improved Power Word: Shield and Force of Will.
+- Update spell base values, including Smite rank 9 and Holy Fire's periodic damage.
+
+Druid
+- Apply Gift of Nature to the modeled heals and Moonfury to the relevant damage spells. Remove Improved Rejuvenation.
+- Apply Improved Moonfire to damage and the initial hit's critical chance, Vengeance to direct critical damage, and Improved Regrowth to the initial heal's critical chance.
+- Include the active Tree of Life form's Spirit-based bonus in personal healing totals and estimates.
+
+Paladin
+- Apply Healing Light by rank to Holy Light, Flash of Light and Holy Shock. Update these spells' base values and remove the unconditional Blessing of Light bonus.
+- Apply Holy Power to the critical chance of Holy Light and Flash of Light, and Divine Favor to Holy Shock.
+- Include Ironclad's item-armor contribution in personal healing totals and spell estimates, accounting for Toughness in the armor estimate.
+
+Shaman
+- Apply Concussion, Call of Flame and the damage and critical damage components of Elemental Fury to eligible spells. Remove the obsolete Purification bonus and the incorrect Convection damage bonus.
+- Apply Call of Thunder to Lightning Bolt and Chain Lightning, and Tidal Mastery to the modeled healing and lightning spells.
+
+Mage
+- Apply Fire Power and Piercing Ice to eligible Fire and Frost damage, and Ice Shards and Arcane Potency to applicable critical damage.
+- Apply Arcane Impact and Critical Mass to eligible spell critical chances. Update verified base values and include base periodic damage where modeled.
+
+Warlock
+- Update Improved Drains, Improved Curse of Agony and Improved Immolate, and apply Shadow Mastery and Emberstorm by learned rank.
+- Restrict Ruin to eligible Destruction spells. Add Devastation and Improved Searing Pain to the applicable critical chance estimates.
+- Refresh verified base values, including Immolate and Shadow Bolt ranks 9 and 10.
+
+Hunter
+- Use learned ranks for the modeled shots, stings and traps.
+- With Untamed Trapper learned, estimate Explosive Trap impact and periodic damage and Immolation Trap periodic damage from melee attack power. Explosive Trap is no longer shown as a critical hit.
+
+Rogue
+- Show the player's Blade Rush melee attack speed and Agility-based Energy tick reduction.
+
+Addon maintenance
+- Removed stale and duplicate script references from the frame XML.
+- Consolidated loading in Load.xml and organized module, UI, locale and integration files.
+- Consolidated translations by language, with English fallback and preserved tooltip patterns.
+- Prepared a game-only ZIP with the required textures.
+
+2.0.2 Beta
+- Recognized the Truesilver Belt Buckle enchant.
+- Fixed activation, item-link and dressing-room hooks, and pending inventory refreshes.
+- Fixed legacy settings migration while preserving current character preferences.
+- Made slash subcommands case-insensitive and completed slash help.
+- Enabled the minimap icon by default and added Enable, Disable and Config actions.
+
+2.0.1 Beta
+- Cached gear scans and grouped bursts of inventory events into one refresh.
+- Improved the buff scanner used during inspection refreshes.
+
+2.0.0 Beta
+- Added haste and vampirism display and refined the stat and resistance layout.
+- Expanded BetterCharacterStats integration and updated Turtle WoW paladin spell estimates.
+- Removed obsolete references to the old best-gear modules.
+
+1.8.0 betas (January to March 2025)
+- Added equipped items, enchants and active buffs to the comparison panels.
+- Added display-group toggles, the character talent summary and tutorial guidance.
+- Fixed Turtle WoW inspection and target talent display.
+- Introduced the BetterCharacterStats adapter and enchant debug output.
+
 1.8.000
 1. Added the item names of your gear and your target's gear. 
    Having your own gear shown is SUPER nice for doing raid gear checks (especially on Turtle WoW which allows transmogrified gear).
 2. Added the item enchants to the pane. 
 3. Added active buffs to the pane. Thought being that when we crop our gear checks it's not obvious what might be affecting our stats.
 
+-- By LastHime/ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ @ ï¿½ï¿½Â¶ï¿½ï¿½
+
+ï¿½Ş¸Ä¼ï¿½Â¼ï¿½ï¿½
+   -- EN: Change history.
+
 1.7.010
-1. ¹·Ñª±à¾çÄĞ made whateve changes he made on 20201120, which apparently included deleting this changelog.
+1. ï¿½ï¿½Ñªï¿½ï¿½ï¿½ï¿½ï¿½ made whateve changes he made on 20201120, which apparently included deleting this changelog.
    My guess is that he also turned all the various StatCompare companion addons into the embedded libraries they are here.
    Now I don't have to wonder what those companion addons are, I couldn't find them until I found it on some chinese clone of github called "gitee".
 1.7.006
-1. ³¢ÊÔĞŞÕıoSkinÔì³ÉµÄÆ«ÒÆÎ»ÖÃÎÊÌâ
-2. ÔÚStatCompareSetsÖĞÔö¼ÓÁË°´×¡ShiftÊó±ê×ó¼üµã»÷ÎïÆ·£¬Èç¹ûÍ¬Ê±´ò¿ªÓĞÁÄÌì´°¿Ú£¬Ôò»á
-   °ÑÎïÆ·Á¬½Ó²åÈëµ½µ±Ç°µÄÁÄÌìÄÚÈİÖĞ
-3. ÔÚStatCompareSepllsÖĞÔö¼ÓÁË¶ÔµÂÂ³ÒÁ¡°³æÈº¡±·¨ÊõµÄ¼Ó³ÉÉËº¦Í³¼Æ
+1. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½oSkinï¿½ï¿½Éµï¿½Æ«ï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+   -- EN: Attempted to fix the positioning offset caused by oSkin.
+2. ï¿½ï¿½StatCompareSetsï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë°ï¿½×¡Shiftï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ·ï¿½ï¿½ï¿½ï¿½ï¿½Í¬Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ì´°ï¿½Ú£ï¿½ï¿½ï¿½ï¿½
+   ï¿½ï¿½ï¿½ï¿½Æ·ï¿½ï¿½ï¿½Ó²ï¿½ï¿½ëµ½ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+   -- EN: Shift-left-clicking an item in StatCompareSets inserts its link into the active chat edit box.
+3. ï¿½ï¿½StatCompareSepllsï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶Ôµï¿½Â³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Èºï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼Ó³ï¿½ï¿½Ëºï¿½Í³ï¿½ï¿½
+   -- EN: Added bonus damage calculations for the druid spell Insect Swarm to StatCompareSpells.
 
 1.7.005
-1. ÔÚStatCompareSetsÖĞÔö¼ÓÁË¶Ô×°±¸¸½Ä§µÄÖ§³Ö
-2. ĞŞ¸´ÁËStatCompareSetsÖĞÑ¡°å¼×ÀàĞÍÊ±»¹ÏÔÊ¾ÆäËû»¤¼×ÀàĞÍµÄ×°±¸
+1. ï¿½ï¿½StatCompareSetsï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶ï¿½×°ï¿½ï¿½ï¿½ï¿½Ä§ï¿½ï¿½Ö§ï¿½ï¿½
+   -- EN: Added enchant support to StatCompareSets.
+2. ï¿½Ş¸ï¿½ï¿½ï¿½StatCompareSetsï¿½ï¿½Ñ¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Íµï¿½×°ï¿½ï¿½
+   -- EN: Fixed the Plate filter in StatCompareSets showing other armor types.
 
 1.7.004
-1. ÔÚStatCompareSetsÖĞÔö¼ÓÁËÖ»¼ÆËãÌØ¶¨»¤¼×ÀàĞÍ×°±¸Ñ¡Ïî
-2. Ôö¼ÓÁËÎïÆ·Öµ¹ÀËãËã·¨£¬ÏŞÖÆ»á×Ô¶¯Ñ¡Ôñ¸üºÏÊÊµÄ×°±¸¡£±ÈÈçÁ½¼şÍ¬ÊÇÔö¼Ó1%µÄ·¨ÊõÃüÖĞµÄ×°±¸£¬
-   ½«»áÓÅÏÈÑ¡ÔñÆäÖĞÔö¼Ó±ğµÄÊôĞÔ½Ï¶àµÄ×°±¸
+1. ï¿½ï¿½StatCompareSetsï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö»ï¿½ï¿½ï¿½ï¿½ï¿½Ø¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×°ï¿½ï¿½Ñ¡ï¿½ï¿½
+   -- EN: Added an option to restrict StatCompareSets to a single armor type.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ·Öµï¿½ï¿½ï¿½ï¿½ï¿½ã·¨ï¿½ï¿½ï¿½ï¿½ï¿½Æ»ï¿½ï¿½Ô¶ï¿½Ñ¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Êµï¿½×°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½1%ï¿½Ä·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ğµï¿½×°ï¿½ï¿½ï¿½ï¿½
+   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó±ï¿½ï¿½ï¿½ï¿½ï¿½Ô½Ï¶ï¿½ï¿½×°ï¿½ï¿½
+   -- EN: Added item value estimates for gear selection. At equal spell hit, the addon prefers the item with more other stats.
 
 1.7.003
-1. ĞŞ¸´ÁËStatCompareSetsÖĞ¶ÔĞØ¼×²¿Î»Í³¼Æ²»ÕıÈ·ÎÊÌâ, thanks memory9821@mop
+1. ï¿½Ş¸ï¿½ï¿½ï¿½StatCompareSetsï¿½Ğ¶ï¿½ï¿½Ø¼×²ï¿½Î»Í³ï¿½Æ²ï¿½ï¿½ï¿½È·ï¿½ï¿½ï¿½ï¿½, thanks memory9821@mop
+   -- EN: Fixed chest-slot calculations in StatCompareSets. Thanks to memory9821@mop.
 
 1.7.002
-1. ĞŞ¸´Ò»´¦nil³ö´í£¬ thanks logoutsp@mop
-2. Èç¹ûÏÔÊ¾Ğ¡µØÍ¼°´Å¥µÄ»°£¬ÄÇÃ´ÓÒ¼üµã»÷Ğ¡µØÍ¼°´Å¥Ò²»áµ÷³öStatCompareSets´°¿Ú
+1. ï¿½Ş¸ï¿½Ò»ï¿½ï¿½nilï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ thanks logoutsp@mop
+   -- EN: Fixed a nil error. Thanks to logoutsp@mop.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾Ğ¡ï¿½ï¿½Í¼ï¿½ï¿½Å¥ï¿½Ä»ï¿½ï¿½ï¿½ï¿½ï¿½Ã´ï¿½Ò¼ï¿½ï¿½ï¿½ï¿½Ğ¡ï¿½ï¿½Í¼ï¿½ï¿½Å¥Ò²ï¿½ï¿½ï¿½ï¿½ï¿½StatCompareSetsï¿½ï¿½ï¿½ï¿½
+   -- EN: Right-clicking the visible minimap button now opens StatCompareSets.
 
 1.7.001
-1. Ôö¼ÓStatCompareSets²å¼ş£¬¿ÉÒÔÓÃÀ´ÊÔ´©ÔÚÄ³ÏîÊôĞÔ·½Ãæ¼Ó³É×î¸ßµÄ×°±¸¼¯£¬ÀıÈçµ±Ç°¿ÉÓÃµÄ×î¸ß»ğ¿¹×°¡£
-   ¸Ã²å¼ş¿ÉÑ¡ÒÀÀµ StatCompareChar²å¼ş£¬Èç¹û¿ªÆôStatCompareChar²å¼ş£¬Ôò¿ÉÒÔÔ¤¹ÀÈËÎïÊÔ´©¸Ã×°±¸¼¯ÏÂÈ«ÊôĞÔ¡£
+1. ï¿½ï¿½ï¿½ï¿½StatCompareSetsï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´ï¿½ï¿½ï¿½Ä³ï¿½ï¿½ï¿½ï¿½ï¿½Ô·ï¿½ï¿½ï¿½Ó³ï¿½ï¿½ï¿½ßµï¿½×°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½çµ±Ç°ï¿½ï¿½ï¿½Ãµï¿½ï¿½ï¿½ß»ï¿½×°ï¿½ï¿½
+   ï¿½Ã²ï¿½ï¿½ï¿½ï¿½Ñ¡ï¿½ï¿½ï¿½ï¿½ StatCompareCharï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½StatCompareCharï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô¤ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´ï¿½ï¿½ï¿½×°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È«ï¿½ï¿½ï¿½Ô¡ï¿½
+   -- EN: Added StatCompareSets to preview sets that maximize a chosen stat, such as Fire Resistance. With the optional StatCompareChar module, it also estimates total stats for the previewed set.
 
 1.6.007
-1. ĞŞ¸ÄÁËtocµÄ°æ±¾ºÅÒÔÊÊÓ¦×îĞÂµÄ1.12
-2. ²ì¿´×Ô¼ºµÄÄ³Ğ©×´Ì¬ËùÏÔÊ¾µÄĞ¡ÊıÎ»¹ı¶àÎÊÌâ
-3. ²ì¿´×Ô¼ºµÄ¹¥»÷Ç¿¶È²»×¼È·ÎÊÌâ
-4. Ôö¼ÓÁË¶ÔÈøÂú¼ÀìëÍ¼ÌÚ×°±¸µÄÊ¶±ğ£¬ÒÔ¼°ÔÚ·¨ÊõÍ³¼ÆÄ£¿éÖĞÔö¼ÓÁË¶ÔÈøÂú¼ÀìëÉËº¦·¨ÊõµÄ¼Ó³ÉÍ³¼Æ
-5. 1.12ÖĞµÄ·¨ÊõÄÜÁ¿¸½Ä§Ôö¼ÓÁËÖÎÁÆĞ§¹ûÊôĞÔ
+1. ï¿½Ş¸ï¿½ï¿½ï¿½tocï¿½Ä°æ±¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó¦ï¿½ï¿½ï¿½Âµï¿½1.12
+   -- EN: Updated the TOC for WoW 1.12.
+2. ï¿½ì¿´ï¿½Ô¼ï¿½ï¿½ï¿½Ä³Ğ©×´Ì¬ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½Ğ¡ï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+   -- EN: Reduced excessive decimal places for some of the player's own stats.
+3. ï¿½ì¿´ï¿½Ô¼ï¿½ï¿½Ä¹ï¿½ï¿½ï¿½Ç¿ï¿½È²ï¿½×¼È·ï¿½ï¿½ï¿½ï¿½
+   -- EN: Fixed inaccurate attack power for the player's own character.
+4. ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í¼ï¿½ï¿½×°ï¿½ï¿½ï¿½ï¿½Ê¶ï¿½ï¿½ï¿½Ô¼ï¿½ï¿½Ú·ï¿½ï¿½ï¿½Í³ï¿½ï¿½Ä£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ëºï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼Ó³ï¿½Í³ï¿½ï¿½
+   -- EN: Added support for shaman totem equipment and its spell damage bonuses.
+5. 1.12ï¿½ĞµÄ·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä§ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+   -- EN: Added the healing bonus granted by the Spell Power enchant in 1.12.
 
 1.6.006
-1. ĞŞÕıÁËµ±Î´¼ÓÔØ StatCompareChar ²å¼şµÄÊ±ºò£¬±¨ StatCompare.lua 610´í
+1. ï¿½ï¿½ï¿½ï¿½ï¿½Ëµï¿½Î´ï¿½ï¿½ï¿½ï¿½ StatCompareChar ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ò£¬±ï¿½ StatCompare.lua 610ï¿½ï¿½
+   -- EN: Fixed an error at StatCompare.lua line 610 when StatCompareChar was unloaded.
 
 1.6.005
-1. ĞŞÕıÁËÁÔÈËÈ«×´Ì¬Ô¤¹ÀËã·¨ÖĞÎ´°üº¬¡°Ô¶³Ì¹¥»÷Ç¿¶È¡±µÄ¼Ó³ÉÍ³¼Æ
-2. ĞŞÕıÁËÁÔÈË·¨ÊõÖĞÏ×¼ÀÏİÚå/±¬Õ¨ÏİÚåµÄÉËº¦Ëã·¨
-3. ÏÖÔÚ²ì¿´×Ô¼ºµÄ¸ñµ²ÂÊ/ÖÂÃüÒ»»÷/¶ãÉÁ/·ÀÓù¼¼ÄÜ/ÉúÃü¾ùÊ¹ÓÃwow×Ô´øµÄ½Ó¿Ú»ñÈ¡£¬±£Ö¤Êı¾İµÄ×¼È·ĞÔ¡£
-   ÕâÑù¿ÉÒÔ²»ÓÃÔÚ´ò¿ª¼¼ÄÜÊé¾Í¿ÉÒÔ»ñµÃÕâĞ©Êı¾İÁË¡£µ«ÊÇ²ì¿´±ğÈËµÄÕâĞ©Êı¾İÊ±£¬»¹ÊÇÊ¹ÓÃµÄÔ¤¹ÀÖµ¡£
+1. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È«×´Ì¬Ô¤ï¿½ï¿½ï¿½ã·¨ï¿½ï¿½Î´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô¶ï¿½Ì¹ï¿½ï¿½ï¿½Ç¿ï¿½È¡ï¿½ï¿½Ä¼Ó³ï¿½Í³ï¿½ï¿½
+   -- EN: Included ranged attack power bonuses in hunter stat estimates.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×¼ï¿½ï¿½ï¿½ï¿½ï¿½/ï¿½ï¿½Õ¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ëºï¿½ï¿½ã·¨
+   -- EN: Corrected damage calculations for Immolation Trap and Explosive Trap.
+3. ï¿½ï¿½ï¿½Ú²ì¿´ï¿½Ô¼ï¿½ï¿½Ä¸ï¿½ï¿½ï¿½/ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½/ï¿½ï¿½ï¿½ï¿½/ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½/ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½ï¿½wowï¿½Ô´ï¿½ï¿½Ä½Ó¿Ú»ï¿½È¡ï¿½ï¿½ï¿½ï¿½Ö¤ï¿½ï¿½ï¿½İµï¿½×¼È·ï¿½Ô¡ï¿½
+   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô²ï¿½ï¿½ï¿½ï¿½Ú´ò¿ª¼ï¿½ï¿½ï¿½ï¿½ï¿½Í¿ï¿½ï¿½Ô»ï¿½ï¿½ï¿½ï¿½Ğ©ï¿½ï¿½ï¿½ï¿½ï¿½Ë¡ï¿½ï¿½ï¿½ï¿½Ç²ì¿´ï¿½ï¿½ï¿½Ëµï¿½ï¿½ï¿½Ğ©ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½Ãµï¿½Ô¤ï¿½ï¿½Öµï¿½ï¿½
+   -- EN: Read the player's own block chance, critical strike chance, dodge, defense and health from the WoW API without opening the spellbook. Inspected players' values are still estimated.
 
 1.6.004
-1. ¼ÓÈëÁË¶ÔÈøÂú¡°³Ö¾ÃÍ¼ÌÚ¡±×°±¸µÄÊ¶±ğ -- thanks 54809979@mop
-2. ¼ÓÈëÁË¡°ĞéÍıÔ¤ÑÔÕß½ÚÕÈ¡±×°±¸µÄÊ¶±ğ -- thanks marshall_c@mop
+1. ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¾ï¿½Í¼ï¿½Ú¡ï¿½×°ï¿½ï¿½ï¿½ï¿½Ê¶ï¿½ï¿½ -- thanks 54809979@mop
+   -- EN: Added support for Totem of Sustaining. Thanks to 54809979@mop.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½Ë¡ï¿½ï¿½ï¿½ï¿½ï¿½Ô¤ï¿½ï¿½ï¿½ß½ï¿½ï¿½È¡ï¿½×°ï¿½ï¿½ï¿½ï¿½Ê¶ï¿½ï¿½ -- thanks marshall_c@mop
+   -- EN: Added support for Scepter of the Unholy. Thanks to marshall_c@mop.
 
 1.6.003
-1. ¼ÓÈëÁËStatCompareBuffÄ£¿é£¬ÓÃÀ´Í³¼ÆÍæ¼ÒBUFÊôĞÔ¼Ó³É¡£ĞèÒªÊ¹ÓÃ¸Ã¹¦ÄÜµÄ»°£¬ÔÚ²å¼şÖĞ¼ÓÔØStatCompareBuff¡£
-   Ä¬ÈÏÇé¿öÏÂ£¬¸Ã¹¦ÄÜÊÇ¹Ø±ÕµÄ£¬ĞèÒªÊ¹ÓÃ/statc config´ò¿ªÅäÖÃ½çÃæ²¢ÆôÓÃËü¡£
-2. ¼ÓÈëÁËimole@mopµÄÒ»Ğ©·±Ìå°æ·­Òë
+1. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½StatCompareBuffÄ£ï¿½é£¬ï¿½ï¿½ï¿½ï¿½Í³ï¿½ï¿½ï¿½ï¿½ï¿½BUFï¿½ï¿½ï¿½Ô¼Ó³É¡ï¿½ï¿½ï¿½ÒªÊ¹ï¿½Ã¸Ã¹ï¿½ï¿½ÜµÄ»ï¿½ï¿½ï¿½ï¿½Ú²ï¿½ï¿½ï¿½Ğ¼ï¿½ï¿½ï¿½StatCompareBuffï¿½ï¿½
+   Ä¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Â£ï¿½ï¿½Ã¹ï¿½ï¿½ï¿½ï¿½Ç¹Ø±ÕµÄ£ï¿½ï¿½ï¿½ÒªÊ¹ï¿½ï¿½/statc configï¿½ï¿½ï¿½ï¿½ï¿½Ã½ï¿½ï¿½æ²¢ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+   -- EN: Added StatCompareBuff to count active buff bonuses. Load the module and enable it in /statc config. It is disabled by default.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½imole@mopï¿½ï¿½Ò»Ğ©ï¿½ï¿½ï¿½ï¿½æ·­ï¿½ï¿½
+   -- EN: Added Traditional Chinese translations contributed by imole@mop.
 
 1.6.002
-1. Ä¿Ç°StatCompareÓÉËÄ²¿·Ö×é³É£º×°±¸ÊôĞÔ¼Ó³ÉÄ£¿é£¬·¨Êõ/¼¼ÄÜÏÔÊ¾Ä£¿é£¬È«ÊôĞÔÔ¤¹ÀÄ£¿é£¬Í¼ĞÎÅäÖÃÄ£¿é£¬
-´ó¼Ò¸ù¾İ×Ô¼ºµÄÊµ¼ÊÄÚ´æÖ»ÆôÓÃÆäÖĞµÄÏà¹ØÄ£¿é¡£×¢£ººËĞÄµÄ×°±¸ÊôĞÔ¼Ó³ÉÄ£¿éÕ¼ÓÃÄÚ´æ610K¡£
-2. ĞŞ¸´1.6.001ÊÕ²Ø×°±¸²»ÏÔÊ¾µÄÎÊÌâ
-3. ¸ù¾İalienqaz@mopÌá¹©µÄÊı¾İ¸üĞÂÁË·±Ìå°æ²¿·ÖĞÅÏ¢
+1. Ä¿Ç°StatCompareï¿½ï¿½ï¿½Ä²ï¿½ï¿½ï¿½ï¿½ï¿½É£ï¿½×°ï¿½ï¿½ï¿½ï¿½ï¿½Ô¼Ó³ï¿½Ä£ï¿½é£¬ï¿½ï¿½ï¿½ï¿½/ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾Ä£ï¿½é£¬È«ï¿½ï¿½ï¿½ï¿½Ô¤ï¿½ï¿½Ä£ï¿½é£¬Í¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä£ï¿½é£¬
+ï¿½ï¿½Ò¸ï¿½ï¿½ï¿½ï¿½Ô¼ï¿½ï¿½ï¿½Êµï¿½ï¿½ï¿½Ú´ï¿½Ö»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ğµï¿½ï¿½ï¿½ï¿½Ä£ï¿½é¡£×¢ï¿½ï¿½ï¿½ï¿½ï¿½Äµï¿½×°ï¿½ï¿½ï¿½ï¿½ï¿½Ô¼Ó³ï¿½Ä£ï¿½ï¿½Õ¼ï¿½ï¿½ï¿½Ú´ï¿½610Kï¿½ï¿½
+   -- EN: Split StatCompare into gear bonuses, spell and ability display, total stat estimates, and graphical configuration. Enable the modules you need. The core gear bonus module uses 610 KB.
+2. ï¿½Ş¸ï¿½1.6.001ï¿½Õ²ï¿½×°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+   -- EN: Fixed saved gear failing to display in 1.6.001.
+3. ï¿½ï¿½ï¿½ï¿½alienqaz@mopï¿½á¹©ï¿½ï¿½ï¿½ï¿½ï¿½İ¸ï¿½ï¿½ï¿½ï¿½Ë·ï¿½ï¿½ï¿½æ²¿ï¿½ï¿½ï¿½ï¿½Ï¢
+   -- EN: Updated parts of the Traditional Chinese translation using data from alienqaz@mop.
 
 1.6.001
-1. ½«Í¼ĞÎ»¯ÅäÖÃ½çÃæ´ÓStatCompareÖ÷Ä£¿éÖĞ°şÀë³ÉÁíÍâÒ»¸öStatCompareUI£¬Èç¹ûÒªÊ¹ÓÃÍ¼ĞÎ»¯ÅäÖÃ½çÃæ£¬
-   ĞèÒªµ¥¶À¼ÓÔØStatCompareUIÄ£¿é£¬Èç¹û½ûÓÃStatCompareUIÄ£¿é£¬¿ÉÒÔ¼õÉÙÁË´ó¸Å90KµÄStatCompare²å¼şÄÚ´æÕ¼ÓÃ¡£
-2. ½«´óÁ¿µÄ·±Ìå·­Òë´Ójiahsuan@mopÌá¹©µÄÓïÑÔÎÄ¼şÖĞÒÆÖ²µ½ÏÖÓĞµÄ·±Ìå°æ±¾ÖĞ
-3. ¸ù¾İWarBabyWOW @mopµÄ½¨ÒéÔöÇ¿ÁËºÍgoodinspectÄ£¿éµÄ¼æÈİĞÔ£¬ÏÖÔÚµ±²ì¿´¶Ô·½×°±¸Ê±£¬Èç¹û¶Ô·½¸ü¸Ä
-   ÁË×°±¸£¬Ò²ÄÜ¼°Ê±¸üĞÂÊôĞÔ¼Ó³ÉÊı¾İÁË¡£
+1. ï¿½ï¿½Í¼ï¿½Î»ï¿½ï¿½ï¿½ï¿½Ã½ï¿½ï¿½ï¿½ï¿½StatCompareï¿½ï¿½Ä£ï¿½ï¿½ï¿½Ğ°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½StatCompareUIï¿½ï¿½ï¿½ï¿½ï¿½ÒªÊ¹ï¿½ï¿½Í¼ï¿½Î»ï¿½ï¿½ï¿½ï¿½Ã½ï¿½ï¿½æ£¬
+   ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½StatCompareUIÄ£ï¿½é£¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½StatCompareUIÄ£ï¿½é£¬ï¿½ï¿½ï¿½Ô¼ï¿½ï¿½ï¿½ï¿½Ë´ï¿½ï¿½90Kï¿½ï¿½StatCompareï¿½ï¿½ï¿½ï¿½Ú´ï¿½Õ¼ï¿½Ã¡ï¿½
+   -- EN: Moved graphical configuration into the separate StatCompareUI module. Disabling it saves about 90 KB of memory.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä·ï¿½ï¿½å·­ï¿½ï¿½ï¿½jiahsuan@mopï¿½á¹©ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½Ö²ï¿½ï¿½ï¿½ï¿½ï¿½ĞµÄ·ï¿½ï¿½ï¿½æ±¾ï¿½ï¿½
+   -- EN: Imported Traditional Chinese translations contributed by jiahsuan@mop.
+3. ï¿½ï¿½ï¿½ï¿½WarBabyWOW @mopï¿½Ä½ï¿½ï¿½ï¿½ï¿½ï¿½Ç¿ï¿½Ëºï¿½goodinspectÄ£ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½Ô£ï¿½ï¿½ï¿½ï¿½Úµï¿½ï¿½ì¿´ï¿½Ô·ï¿½×°ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô·ï¿½ï¿½ï¿½ï¿½ï¿½
+   ï¿½ï¿½×°ï¿½ï¿½ï¿½ï¿½Ò²ï¿½Ü¼ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô¼Ó³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë¡ï¿½
+   -- EN: Improved goodinspect compatibility so bonuses refresh when the inspected player changes gear. Thanks to WarBabyWOW@mop.
 
 1.5.010
-1. ĞŞ¸´ÁË1.11.2²¹¶¡ÎŞ·¨²ì¿´Ô¶¾àÀë×°±¸ÊôĞÔ¼Ó³ÉµÄÎÊÌâ£¬¶àĞ»WarBabyWOW @mopÌá¹©µÄ·½·¨
-2. ¼ÓÈëÁË·±Ìå°æjoy98302@mopÌá¹©µÄÄÁÊ¦ZUG¸½Ä§·¨Á¦»Ö¸´µÄÍ³¼Æ 
-3. ³¢ÊÔĞŞ¸´·±Ìå°æÖĞÄ¿±êÌ××°ÊôĞÔ¼Ó³É²»Í³¼ÆµÄÎÊÌâ
+1. ï¿½Ş¸ï¿½ï¿½ï¿½1.11.2ï¿½ï¿½ï¿½ï¿½ï¿½Ş·ï¿½ï¿½ì¿´Ô¶ï¿½ï¿½ï¿½ï¿½×°ï¿½ï¿½ï¿½ï¿½ï¿½Ô¼Ó³Éµï¿½ï¿½ï¿½ï¿½â£¬ï¿½ï¿½Ğ»WarBabyWOW @mopï¿½á¹©ï¿½Ä·ï¿½ï¿½ï¿½
+   -- EN: Fixed remote inspection of gear bonuses after patch 1.11.2. Thanks to WarBabyWOW@mop.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½Ë·ï¿½ï¿½ï¿½ï¿½joy98302@mopï¿½á¹©ï¿½ï¿½ï¿½ï¿½Ê¦ZUGï¿½ï¿½Ä§ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½ï¿½Í³ï¿½ï¿½ 
+   -- EN: Added Traditional Chinese support for the Zul'Gurub priest mana regeneration enchant. Thanks to joy98302@mop.
+3. ï¿½ï¿½ï¿½ï¿½ï¿½Ş¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¿ï¿½ï¿½ï¿½ï¿½×°ï¿½ï¿½ï¿½Ô¼Ó³É²ï¿½Í³ï¿½Æµï¿½ï¿½ï¿½ï¿½ï¿½
+   -- EN: Attempted to fix missing set bonuses for inspected targets on Traditional Chinese clients.
 
 1.5.009
-1. Ôö¼ÓÁË¶ÔÍöÁé¹¥»÷Ç¿¶È/·¨ÊõÉËº¦ÊôĞÔµÄÍ³¼Æ£¬¸ĞĞ» ¢Ú¡Ñ¡Ñ¡Ñ @mopÌá¹©µÄ×°±¸ÊôĞÔ½ØÍ¼
-2. ¼ÓÈëÁËimole@mopÌá¹©µÄÒ»Ğ©·±Ìå·­Òë
-3. ÔÙ´ÎĞŞÕı¡°¶ñÄ§Ö®Ñª¡±µÄÏà¹ØÃèÊö£¬¼ÓÈëÁË5sÉúÃüÊôĞÔ¼Ó³ÉÍ³¼Æ
-4. ĞŞÕı·±Ìå·­ÒëÖĞµÄ¡°Öµ¡±ºÍ¡°‚¡±µÄ·­ÒëÎÊÌâ£¬µ¼ÖÂÄ³Ğ©×°±¸¼Ó³ÉÔÚ·±Ìå°æ±¾ÖĞÎŞ·¨Í³¼ÆµÄÎÊÌâ
-5. ¸ù¾İimole@mopÌá¹©µÄ½ØÍ¼ĞŞÕı¡°¸ñµ²¡±ºÍ¡°¸ñµ²¼¸ÂÊ¡±ÊôĞÔÍ³¼ÆËã·¨
+1. ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶ï¿½ï¿½ï¿½ï¿½é¹¥ï¿½ï¿½Ç¿ï¿½ï¿½/ï¿½ï¿½ï¿½ï¿½ï¿½Ëºï¿½ï¿½ï¿½ï¿½Ôµï¿½Í³ï¿½Æ£ï¿½ï¿½ï¿½Ğ» ï¿½Ú¡Ñ¡Ñ¡ï¿½ @mopï¿½á¹©ï¿½ï¿½×°ï¿½ï¿½ï¿½ï¿½ï¿½Ô½ï¿½Í¼
+   -- EN: Added attack power and spell damage against Undead. Thanks for the equipment tooltip screenshots.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½imole@mopï¿½á¹©ï¿½ï¿½Ò»Ğ©ï¿½ï¿½ï¿½å·­ï¿½ï¿½
+   -- EN: Added Traditional Chinese translations contributed by imole@mop.
+3. ï¿½Ù´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä§Ö®Ñªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½5sï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô¼Ó³ï¿½Í³ï¿½ï¿½
+   -- EN: Revised Demon's Blood tooltip handling and added health regeneration per 5 seconds.
+4. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½å·­ï¿½ï¿½ï¿½ĞµÄ¡ï¿½Öµï¿½ï¿½ï¿½Í¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½â£¬ï¿½ï¿½ï¿½ï¿½Ä³Ğ©×°ï¿½ï¿½ï¿½Ó³ï¿½ï¿½Ú·ï¿½ï¿½ï¿½æ±¾ï¿½ï¿½ï¿½Ş·ï¿½Í³ï¿½Æµï¿½ï¿½ï¿½ï¿½ï¿½
+   -- EN: Handled both Chinese character variants for 'value' so affected gear bonuses are detected on Traditional Chinese clients.
+5. ï¿½ï¿½ï¿½ï¿½imole@mopï¿½á¹©ï¿½Ä½ï¿½Í¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ñµ²¡ï¿½ï¿½Í¡ï¿½ï¿½ñµ²¼ï¿½ï¿½Ê¡ï¿½ï¿½ï¿½ï¿½ï¿½Í³ï¿½ï¿½ï¿½ã·¨
+   -- EN: Corrected block value and block chance calculations using screenshots from imole@mop.
 
 1.5.008
-1. ĞŞ¸´StatCompare 879ĞĞ³ö´í£¬¼ÓÔØ±£´æ×°±¸Êı¾İÊÇµÄNULL´íÎó¡£
-2. ¼ÓÈëÁË¶Ô·±Ìå¿Í»§¶ËµÄÖ§³Ö
+1. ï¿½Ş¸ï¿½StatCompare 879ï¿½Ğ³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø±ï¿½ï¿½ï¿½×°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Çµï¿½NULLï¿½ï¿½ï¿½ï¿½
+   -- EN: Fixed a null error at line 879 when loading saved equipment.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶Ô·ï¿½ï¿½ï¿½Í»ï¿½ï¿½Ëµï¿½Ö§ï¿½ï¿½
+   -- EN: Added support for the Traditional Chinese client.
 
 1.5.007
-1. ¼ÓÈëÁË¶Ô1.11ÖĞÔö¼ÓµÄÕë¶ÔÍöÁé¹¥»÷Ç¿¶È/·¨ÊõÉËº¦×°±¸µÄÍ³¼Æ
-2. ¼ÓÈëÁËÊ¥ÆïÊ¿ÉñĞÔÊ¥Æõ×°±¸Ê¥¹âÉÁ·¨Êõ¼Ó³ÉµÄÖ§³Ö
+1. ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶ï¿½1.11ï¿½ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½é¹¥ï¿½ï¿½Ç¿ï¿½ï¿½/ï¿½ï¿½ï¿½ï¿½ï¿½Ëºï¿½×°ï¿½ï¿½ï¿½ï¿½Í³ï¿½ï¿½
+   -- EN: Added support for attack power and spell damage against Undead on gear added in 1.11.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¥ï¿½ï¿½Ê¿ï¿½ï¿½ï¿½ï¿½Ê¥ï¿½ï¿½×°ï¿½ï¿½Ê¥ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó³Éµï¿½Ö§ï¿½ï¿½
+   -- EN: Added support for the paladin Libram of Divinity bonus to Flash of Light.
 
 1.5.006
-1. ¼ÓÈëÁË¶ÔÓ¢ÎÄ¿Í»§¶ËµÄÖ§³Ö
+1. ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶ï¿½Ó¢ï¿½Ä¿Í»ï¿½ï¿½Ëµï¿½Ö§ï¿½ï¿½
+   -- EN: Added support for the English client.
 
 1.5.005
-1. ¸üĞÂ°æ±¾ºÅµ½1.11
-2. Ôö¼ÓÁË¶Ô¸÷ÖÖÓã¸Í¼ÓµöÓã¼¼ÄÜµÄÍ³¼Æ
+1. ï¿½ï¿½ï¿½Â°æ±¾ï¿½Åµï¿½1.11
+   -- EN: Updated the version for 1.11.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶Ô¸ï¿½ï¿½ï¿½ï¿½ï¿½Í¼Óµï¿½ï¿½ã¼¼ï¿½Üµï¿½Í³ï¿½ï¿½
+   -- EN: Added fishing skill bonuses from fishing poles.
 
 1.5.004
-1. Ôö¼ÓÁËÆïÊ¿µÄ·îÏ×DOTÏÔÊ¾£¨Ã²ËÆÆïÊ¿¾ÍÕâÒ»¸ödot·¨Êõ°Ñ¡£¡££©
-2. Ôö¼ÓÁËÄÁÊ¦µÄ³Í½ä·¨ÊõÏÔÊ¾
-3. ĞŞÕıÁË¼Ó³ÉĞ§¹û¶ÔÃ¿´ÎdotµÄÓ°Ïì
-4. ÔöÇ¿ÁËCastPartyµÄ¼æÈİĞÔÖ§³Ö£¨ĞèÒª´ó¼Ò²âÊÔ£¬Èç¹ûÈ·ĞÅÃ»ÓĞÎÊÌâ£¬ÎÒ½«°ÑĞŞ¸ÄÒÆÖ²µ½1.3/1.4µÄ°æ±¾ÖĞ£©
+1. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¿ï¿½Ä·ï¿½ï¿½ï¿½DOTï¿½ï¿½Ê¾ï¿½ï¿½Ã²ï¿½ï¿½ï¿½ï¿½Ê¿ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½dotï¿½ï¿½ï¿½ï¿½ï¿½Ñ¡ï¿½ï¿½ï¿½ï¿½ï¿½
+   -- EN: Added a periodic damage display for the paladin spell Consecration.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¦ï¿½Ä³Í½ä·¨ï¿½ï¿½ï¿½ï¿½Ê¾
+   -- EN: Added the priest spell Smite to the display.
+3. ï¿½ï¿½ï¿½ï¿½ï¿½Ë¼Ó³ï¿½Ğ§ï¿½ï¿½ï¿½ï¿½Ã¿ï¿½ï¿½dotï¿½ï¿½Ó°ï¿½ï¿½
+   -- EN: Corrected how bonuses affect each tick of periodic damage.
+4. ï¿½ï¿½Ç¿ï¿½ï¿½CastPartyï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½Ö§ï¿½Ö£ï¿½ï¿½ï¿½Òªï¿½ï¿½Ò²ï¿½ï¿½Ô£ï¿½ï¿½ï¿½ï¿½È·ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ï¿½â£¬ï¿½Ò½ï¿½ï¿½ï¿½ï¿½Ş¸ï¿½ï¿½ï¿½Ö²ï¿½ï¿½1.3/1.4ï¿½Ä°æ±¾ï¿½Ğ£ï¿½
+   -- EN: Improved CastParty compatibility and requested testing before porting the change to 1.3 and 1.4.
 
 1.5.003
-1. ÏÖÔÚ¿ÉÒÔÍ³¼ÆµÂÂ³ÒÁÁÔ±ªĞÎÌ¬ºÍ¾ŞĞÜĞÎÌ¬µÄ¹¥»÷Ç¿¶ÈÊı¾İÁË
-2. Ôö¼ÓÁË¶ÔÊõÊ¿µÄDOT·¨ÊõµÄÃ¿ÌøÏÔÊ¾ÊıÖµÁË
-3. ĞŞ¸´ÁË1.5.002ÖĞÒ»¸ö¿ÉÄÜµ¼ÖÂ²ì¿´µÂÂ³ÒÁÊ±±¨¸æNIL´íÎóµÄbug
+1. ï¿½ï¿½ï¿½Ú¿ï¿½ï¿½ï¿½Í³ï¿½Æµï¿½Â³ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½Ì¬ï¿½Í¾ï¿½ï¿½ï¿½ï¿½ï¿½Ì¬ï¿½Ä¹ï¿½ï¿½ï¿½Ç¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+   -- EN: Added attack power calculations for druids in Cat Form and Dire Bear Form.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶ï¿½ï¿½ï¿½Ê¿ï¿½ï¿½DOTï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã¿ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½Öµï¿½ï¿½
+   -- EN: Added per-tick values for warlock damage-over-time spells.
+3. ï¿½Ş¸ï¿½ï¿½ï¿½1.5.002ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½Üµï¿½ï¿½Â²ì¿´ï¿½ï¿½Â³ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½NILï¿½ï¿½ï¿½ï¿½ï¿½bug
+   -- EN: Fixed a possible nil error when inspecting druids in 1.5.002.
 
 1.5.002
-1. Ôö¼ÓÁËÒ»¸öĞÂÑ¡Ïî£¬¿ÉÒÔÓÃ»§×Ô¶¨Òåµ±²ì¿´ÆäËûÍæ¼Ò×°±¸Ê±ºòÊÇ·ñÏÔÊ¾×Ô¼ºµÄ×°±¸ÊôĞÔ´°¿Ú£¨1.5°æ±¾ÖĞÓÃ/statc config´°¿ÚÖĞÅäÖÃ£©
-2. µ÷ÕûÁËDOTºÍHOTÀà·¨ÊõÏÔÊ¾Ğ§¹û£¬¿ÉÒÔÏêÏ¸ÏÔÊ¾Ã¿ÌøµÄDOT/HOTÖµ¡££¨Ä¿Ç°°æ±¾ÖĞÖ§³ÖµÂÂ³ÒÁ/ÄÁÊ¦Ö°Òµ£©
+1. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½Ñ¡ï¿½î£¬ï¿½ï¿½ï¿½ï¿½ï¿½Ã»ï¿½ï¿½Ô¶ï¿½ï¿½åµ±ï¿½ì¿´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×°ï¿½ï¿½Ê±ï¿½ï¿½ï¿½Ç·ï¿½ï¿½ï¿½Ê¾ï¿½Ô¼ï¿½ï¿½ï¿½×°ï¿½ï¿½ï¿½ï¿½ï¿½Ô´ï¿½ï¿½Ú£ï¿½1.5ï¿½æ±¾ï¿½ï¿½ï¿½ï¿½/statc configï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã£ï¿½
+   -- EN: Added a setting in /statc config to control whether your own gear stats appear when inspecting another player.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½DOTï¿½ï¿½HOTï¿½à·¨ï¿½ï¿½ï¿½ï¿½Ê¾Ğ§ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¸ï¿½ï¿½Ê¾Ã¿ï¿½ï¿½ï¿½ï¿½DOT/HOTÖµï¿½ï¿½ï¿½ï¿½Ä¿Ç°ï¿½æ±¾ï¿½ï¿½Ö§ï¿½Öµï¿½Â³ï¿½ï¿½/ï¿½ï¿½Ê¦Ö°Òµï¿½ï¿½
+   -- EN: Added per-tick displays for periodic damage and healing for druids and priests.
 
 1.5.001
-1. ĞÂ¹¦ÄÜ£ºÔö¼ÓÁË·¨ÊõÉËº¦ÖÎÁÆÈ«Ğ§¹ûÔ¤¹À¹¦ÄÜ£¬ÓÃÀ´¼ÆËã·¨ÊõÔÚËùÓĞµÄ×°±¸¼Ó³ÉºóËùÄÜ´ïµ½µÄĞ§¹û¡£
-2. ĞŞ¸´ÁËÎ×Ê¦Ö®ÓÍÖĞÓĞÖÎÁÆĞ§¹ûµÄbug
+1. ï¿½Â¹ï¿½ï¿½Ü£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë·ï¿½ï¿½ï¿½ï¿½Ëºï¿½ï¿½ï¿½ï¿½ï¿½È«Ğ§ï¿½ï¿½Ô¤ï¿½ï¿½ï¿½ï¿½ï¿½Ü£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ã·¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ğµï¿½×°ï¿½ï¿½ï¿½Ó³Éºï¿½ï¿½ï¿½ï¿½Ü´ïµ½ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½ï¿½
+   -- EN: Added spell damage and healing estimates that account for all gear bonuses.
+2. ï¿½Ş¸ï¿½ï¿½ï¿½ï¿½ï¿½Ê¦Ö®ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½ï¿½bug
+   -- EN: Fixed handling of the healing effect on Wizard Oil.
 
 1.4.003
-1. ÖØÒª¸üĞÂ£ºĞŞ¸´ÁËÊ¹ÓÃ¿ì½İ¼ü²ì¿´¶Ô·½×°±¸ÊôĞÔÊ±³ö´íµÄbug
-2. ¼ÓÈëÁËÒş²ØĞ¡µØÍ¼Í¼±êµÄÑ¡Ïî
+1. ï¿½ï¿½Òªï¿½ï¿½ï¿½Â£ï¿½ï¿½Ş¸ï¿½ï¿½ï¿½Ê¹ï¿½Ã¿ï¿½İ¼ï¿½ï¿½ì¿´ï¿½Ô·ï¿½×°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½bug
+   -- EN: Fixed an error when inspecting another player's gear bonuses via a key binding.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ğ¡ï¿½ï¿½Í¼Í¼ï¿½ï¿½ï¿½Ñ¡ï¿½ï¿½
+   -- EN: Added an option to hide the minimap icon.
 
 1.4.002
-1. ĞŞÕı¼ÆËãÌ××°ÊôĞÔÖĞµÄÒ»¸öÎÊÌâ£¬ÏÖÔÚÄÜ¹»Õı³£Í³¼ÆZG½äÖ¸µÄÌ××°+1%ÃüÖĞµÄ½±ÀøÁË
-2. ¼ÓÈëÁËÒş²ØĞ¡µØÍ¼Í¼±êµÄÑ¡Ïî
+1. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×°ï¿½ï¿½ï¿½ï¿½ï¿½Ğµï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½â£¬ï¿½ï¿½ï¿½ï¿½ï¿½Ü¹ï¿½ï¿½ï¿½ï¿½ï¿½Í³ï¿½ï¿½ZGï¿½ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½×°+1%ï¿½ï¿½ï¿½ĞµÄ½ï¿½ï¿½ï¿½ï¿½ï¿½
+   -- EN: Fixed set bonus calculations to recognize the 1% hit bonus from the Zul'Gurub ring set.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ğ¡ï¿½ï¿½Í¼Í¼ï¿½ï¿½ï¿½Ñ¡ï¿½ï¿½
+   -- EN: Added an option to hide the minimap icon.
 
 1.4.001
-1. °æ±¾¸üĞÂ£¬¼ÓÈëÁËÍ¼ĞÎÅäÖÃ½çÃæ£¬Ôö¼Ó¸öĞÔ»¯Ñ¡Ïî£¬×Ô¶¨ÒåÄÄĞ©ÊôĞÔÊÇ¿ÉÒÔ±»ÏÔÊ¾»òÒş²ØµÄ¡£
-2. ĞŞÕıËã·¨ÖĞµÄÒ»¸öbug£¬µ¼ÖÂÄ³Ğ©Ê±ºò»á³ö´í»òÊôĞÔ²»ÄÜÆ¥ÅäµÄbug
-3. ¼ÓÈëÁË¶ÔÄÁÊ¦Ê·Ê«ÕÈÆí¸£ÊôĞÔµÄÍ³¼ÆÖ§³Ö£¨ÒòÎªÃ»ÓĞ°µÓ°ĞÎÌ¬Ê·Ê«ÕÈµÄÊôĞÔ½ØÍ¼£¬Õâ¸ö¿ÉÄÜ»¹ÊÇÃ»·¨Í³¼Æ£©
+1. ï¿½æ±¾ï¿½ï¿½ï¿½Â£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í¼ï¿½ï¿½ï¿½ï¿½ï¿½Ã½ï¿½ï¿½æ£¬ï¿½ï¿½ï¿½Ó¸ï¿½ï¿½Ô»ï¿½Ñ¡ï¿½î£¬ï¿½Ô¶ï¿½ï¿½ï¿½ï¿½ï¿½Ğ©ï¿½ï¿½ï¿½ï¿½ï¿½Ç¿ï¿½ï¿½Ô±ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½ØµÄ¡ï¿½
+   -- EN: Added graphical configuration and options to show or hide individual stats.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½ã·¨ï¿½Ğµï¿½Ò»ï¿½ï¿½bugï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä³Ğ©Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô²ï¿½ï¿½ï¿½Æ¥ï¿½ï¿½ï¿½bug
+   -- EN: Fixed a calculation error that could cause failures or prevent stat matching.
+3. ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶ï¿½ï¿½ï¿½Ê¦Ê·Ê«ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ôµï¿½Í³ï¿½ï¿½Ö§ï¿½Ö£ï¿½ï¿½ï¿½ÎªÃ»ï¿½Ğ°ï¿½Ó°ï¿½ï¿½Ì¬Ê·Ê«ï¿½Èµï¿½ï¿½ï¿½ï¿½Ô½ï¿½Í¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü»ï¿½ï¿½ï¿½Ã»ï¿½ï¿½Í³ï¿½Æ£ï¿½
+   -- EN: Added support for stats on the priest epic staff Benediction. Support for its shadow form was uncertain because no tooltip screenshot was available.
 
 1.3.005
-1. ¼ÓÈë´óÁ¿ÌØÕ÷Âë£¬ÄÜÊ¶±ğ¸ü¶àµÄ×°±¸/Ì××°ÊôĞÔ¡£¾ßÌåÄÚÈİÌ«¶à£¬Ö»ÌØ±ğËµÃ÷Ò»ÏÂ¼ÓÈëÁË¶Ô¡°¸ñµ²¡±ÊôĞÔºÍËã·¨
-2. ÓÅ»¯ÁËËã·¨£¬ÒÔºóÄÜÖ§³Ö±ÈÈç¡°¶ñÄ§Ö®Ñª¡±ÕâÀàÌØÊâ×°±¸µÄÊôĞÔ¡£
-3. °´ĞèÏÔÊ¾È«ÊôĞÔ£¬Ö»ÔÚÓĞ×°±¸¼Ó³ÉÊ±²ÅÏÔÊ¾´ó²¿·ÖµÄÈ«ÊôĞÔ£¨µ«×ÜÑªÁ¿£¬ÉÁ±Ü£¬ÖÂÃü³ıÍâ£©£¬ÕâÑùÄÜ¹»½ÚÔ¼½çÃæÃæ»ı
+1. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ë£¬ï¿½ï¿½Ê¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×°ï¿½ï¿½/ï¿½ï¿½×°ï¿½ï¿½ï¿½Ô¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ì«ï¿½à£¬Ö»ï¿½Ø±ï¿½Ëµï¿½ï¿½Ò»ï¿½Â¼ï¿½ï¿½ï¿½ï¿½Ë¶Ô¡ï¿½ï¿½ñµ²¡ï¿½ï¿½ï¿½ï¿½Ôºï¿½ï¿½ã·¨
+   -- EN: Added patterns for more gear and set bonuses, including block, along with its calculation.
+2. ï¿½Å»ï¿½ï¿½ï¿½ï¿½ã·¨ï¿½ï¿½ï¿½Ôºï¿½ï¿½ï¿½Ö§ï¿½Ö±ï¿½ï¿½ç¡°ï¿½ï¿½Ä§Ö®Ñªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô¡ï¿½
+   -- EN: Improved calculations for unusual items such as Demon's Blood.
+3. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾È«ï¿½ï¿½ï¿½Ô£ï¿½Ö»ï¿½ï¿½ï¿½ï¿½×°ï¿½ï¿½ï¿½Ó³ï¿½Ê±ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ó²¿·Öµï¿½È«ï¿½ï¿½ï¿½Ô£ï¿½ï¿½ï¿½ï¿½ï¿½Ñªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½â£©ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü¹ï¿½ï¿½ï¿½Ô¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+   -- EN: Most total stats appear only when gear contributes a bonus. Total health, dodge and critical strike chance remain visible.
 
 1.3.004
-1. ÖØÒª¸üĞÂ£ºÖÕÓÚĞŞ¸´ÁË²ì¿´±ğÈË×°±¸ÖĞµÄÌ××°¸½¼ÓĞ§¹ûµÄÍ³¼ÆÊı¾İ
-2. Ôö¼ÓÁË¶ÔÔ¶³Ì¹¥»÷Ç¿¶È¡¢¾«Éñ»ØÄ§µÄËã·¨
+1. ï¿½ï¿½Òªï¿½ï¿½ï¿½Â£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ş¸ï¿½ï¿½Ë²ì¿´ï¿½ï¿½ï¿½ï¿½×°ï¿½ï¿½ï¿½Ğµï¿½ï¿½ï¿½×°ï¿½ï¿½ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½ï¿½Í³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+   -- EN: Fixed set bonus calculations when inspecting other players.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶ï¿½Ô¶ï¿½Ì¹ï¿½ï¿½ï¿½Ç¿ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä§ï¿½ï¿½ï¿½ã·¨
+   -- EN: Added ranged attack power and spirit-based mana regeneration calculations.
 
 1.3.003
-1. ¸üĞÂÁË¶Ô¡°Ë®¾§Í·»·¡±µÄÖÎÁÆĞ§¹ûµÄÍ³¼Æ				-- thanks kkk36@mop
-2. ĞŞÕıÁËµ±²ì¿´ÙªÈåÊõÊ¿½ÇÉ«ÊôĞÔÊ±£¬²å¼ş±¨´íµÄbug			-- thanks cao2777@mop
-3. Èç¹ûÄ³ÀàÊôĞÔÖµÎª0£¬Ôò²»ÏÔÊ¾¸ÃÀàÊôĞÔµÄÍ³¼Æ£¬´Ó¶ø½ÚÔ¼½çÃæÃæ»ı
-4. µ÷ÕûÁË¶ãÉÁÂÊ/±¬»÷ÂÊµÄËã·¨£¬Ôö¼ÓÁË¶Ô¸ñµµ¡¢ÎïÀíÃâÉË¡¢·¨Êõ±¬»÷Êı¾İµÄËã·¨
-5. ĞŞÕıÁËµÁÔô¡¢Õ½Ê¿Ö°ÒµÏÔÊ¾Ä§·¨ÖµµÄbug
+1. ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶Ô¡ï¿½Ë®ï¿½ï¿½Í·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½ï¿½Í³ï¿½ï¿½				-- thanks kkk36@mop
+   -- EN: Updated healing bonus detection for Crystal Adorned Crown. Thanks to kkk36@mop.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½ì¿´Ùªï¿½ï¿½ï¿½ï¿½Ê¿ï¿½ï¿½É«ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½bug			-- thanks cao2777@mop
+   -- EN: Fixed an error when viewing a gnome warlock's stats. Thanks to cao2777@mop.
+3. ï¿½ï¿½ï¿½Ä³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÖµÎª0ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ôµï¿½Í³ï¿½Æ£ï¿½ï¿½Ó¶ï¿½ï¿½ï¿½Ô¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+   -- EN: Omitted stat rows with a value of zero to save space.
+4. ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶ï¿½ï¿½ï¿½ï¿½ï¿½/ï¿½ï¿½ï¿½ï¿½ï¿½Êµï¿½ï¿½ã·¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶Ô¸ñµµ¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½İµï¿½ï¿½ã·¨
+   -- EN: Updated dodge and critical strike calculations and added block, physical damage reduction and spell critical strike calculations.
+5. ï¿½ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½ï¿½ï¿½ï¿½Õ½Ê¿Ö°Òµï¿½ï¿½Ê¾Ä§ï¿½ï¿½Öµï¿½ï¿½bug
+   -- EN: Fixed mana showing for rogues and warriors.
 
 1.3.002
-1. ¼ÓÈë¶Ô¸ßµØÌ××°"+5 ÄÍÁ¦¡£"ÊôĞÔµÄÖ§³Ö
-2. ¸üĞÂÁËÈËÀàÊ¥ÆïÊ¿ÎŞbuf×ÜÄ§·¨µÄÊıÖµ
+1. ï¿½ï¿½ï¿½ï¿½Ô¸ßµï¿½ï¿½ï¿½×°"+5 ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½"ï¿½ï¿½ï¿½Ôµï¿½Ö§ï¿½ï¿½
+   -- EN: Added support for the +5 Stamina bonus from the Highlander's set.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¥ï¿½ï¿½Ê¿ï¿½ï¿½bufï¿½ï¿½Ä§ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Öµ
+   -- EN: Updated unbuffed total mana for human paladins.
 
 1.3.001
-Ê×ÏÈÉêÃ÷£¬1.3.001ÊÇÒ»¸öalpha°æ£¨¾ÍÊÇ¸Õ¼ÓÈëĞÂµÄ¹¦ÄÜ£¬¿ÉÄÜ´æÔÚºÜ¶àbug£¬Ö÷ÒªÄ¿µÄÊÇÎªÁËÈÃ´ó¼Ò°ïÎÒÊÕ¼¯Êı¾İºÍÑéÖ¤Ëã·¨ÓÃµÄ£¬
-Èç¹û¶ÔĞÂ¹¦ÄÜ²»¸ĞĞËÈ¤µÄÈË¿ÉÒÔ²»Ê¹ÓÃÕâ¸ö°æ±¾£©
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½1.3.001ï¿½ï¿½Ò»ï¿½ï¿½alphaï¿½æ£¨ï¿½ï¿½ï¿½Ç¸Õ¼ï¿½ï¿½ï¿½ï¿½ÂµÄ¹ï¿½ï¿½Ü£ï¿½ï¿½ï¿½ï¿½Ü´ï¿½ï¿½ÚºÜ¶ï¿½bugï¿½ï¿½ï¿½ï¿½ÒªÄ¿ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½Ã´ï¿½Ò°ï¿½ï¿½ï¿½ï¿½Õ¼ï¿½ï¿½ï¿½ï¿½İºï¿½ï¿½ï¿½Ö¤ï¿½ã·¨ï¿½ÃµÄ£ï¿½
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Â¹ï¿½ï¿½Ü²ï¿½ï¿½ï¿½ï¿½ï¿½È¤ï¿½ï¿½ï¿½Ë¿ï¿½ï¿½Ô²ï¿½Ê¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½æ±¾ï¿½ï¿½
+   -- EN: Version 1.3.001 is an alpha for collecting data and checking the new calculations. It may contain bugs.
 
-×î´óµÄ¹¦ÄÜÊÇÔö¼ÓÁË½ÇÉ«È«ÊôĞÔÔ¤¹ÀÏµÍ³£¬Ò²¾ÍÊÇËµ£¬ÔÚĞÂ°æ±¾ÖĞ£¬Äã¿ÉÒÔ´ó¸Å¹À¼Æ³öÍæ¼ÒÔÚËùÓĞ×°±¸¼Ó³Éºó
-´ïµ½µÄ×ÜÌåĞ§¹ûÊÇ¶àÉÙ¡£±ÈÈç£¬¶Ô·½×ÜÑªÁ¿£¬×ÜÃô½İ£¬×ÜÄÍÁ¦£¬×Ü¿¹ĞÔ£¬×ÜÉÁ±Ü£¬×Ü±¬»÷ÂÊÔÚÎŞbuffÇé¿ö£¨ÓĞbuffµÄÇé¿öÔÚºóĞø°æ±¾ÖĞ¿¼ÂÇ£©ÏÂÊÇ¶àÉÙ¡£
-1.3.001Ä¿Ç°Ö»Ö§³Ö¶Ô60¼¶µÄÍæ¼Ò¿ª·ÅÕâ¸öÔ¤¹À¹¦ÄÜ¡£
-ÒòÎªÊÇµÚÒ»¸ö°æ±¾£¬¿ÉÄÜÆäÖĞºÜ¶àÊôĞÔÍ³¼Æ»¹²»ÊÇºÜÍêÕû¡£ :P
+ï¿½ï¿½ï¿½Ä¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë½ï¿½É«È«ï¿½ï¿½ï¿½ï¿½Ô¤ï¿½ï¿½ÏµÍ³ï¿½ï¿½Ò²ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½ï¿½ï¿½ï¿½Â°æ±¾ï¿½Ğ£ï¿½ï¿½ï¿½ï¿½ï¿½Ô´ï¿½Å¹ï¿½ï¿½Æ³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×°ï¿½ï¿½ï¿½Ó³Éºï¿½
+ï¿½ïµ½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½Ç¶ï¿½ï¿½Ù¡ï¿½ï¿½ï¿½ï¿½ç£¬ï¿½Ô·ï¿½ï¿½ï¿½Ñªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½İ£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü¿ï¿½ï¿½Ô£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü£ï¿½ï¿½Ü±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½buffï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½buffï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Úºï¿½ï¿½ï¿½ï¿½æ±¾ï¿½Ğ¿ï¿½ï¿½Ç£ï¿½ï¿½ï¿½ï¿½Ç¶ï¿½ï¿½Ù¡ï¿½
+1.3.001Ä¿Ç°Ö»Ö§ï¿½Ö¶ï¿½60ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô¤ï¿½ï¿½ï¿½ï¿½ï¿½Ü¡ï¿½
+ï¿½ï¿½Îªï¿½Çµï¿½Ò»ï¿½ï¿½ï¿½æ±¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ĞºÜ¶ï¿½ï¿½ï¿½ï¿½ï¿½Í³ï¿½Æ»ï¿½ï¿½ï¿½ï¿½Çºï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ :P
+   -- EN: Added unbuffed level-60 character stat estimates after gear bonuses, including health, Agility, Stamina, resistances, dodge and critical strike chance. Some calculations are incomplete in this first version.
 
 1.2.002
-Ôö¼ÓÁË¶ÔÄÁÊ¦µÄÔŞ´ïÀ­ÉùÍû¸½Ä§Ö§³Ö
+ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶ï¿½ï¿½ï¿½Ê¦ï¿½ï¿½ï¿½Ş´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä§Ö§ï¿½ï¿½
+   -- EN: Added support for the Zandalar reputation priest enchant.
 
-1.2.001³õÊÔ°æ
-1. Ôö¼ÓÁË²¿·ÖÔŞ´ïÀ­ÌØÊâ¸½Ä§µÄÖ§³Ö
-2. Ôö¼ÓÁË¶ÔÒ»Ğ©ÌØÊâ¸½Ä§/Ò©¼ÁµÄÖ§³Ö
-    ±ÈÈçÎ×Ê¦/Ä§·¨Ö®ÓÍµÄ30·ÖÌØĞ§Ö§³Ö£¬ÔŞ´ïÀ­³ç°İ¸½Ä§Ö§³Ö
-3. ÔÚ±È½Ï´°¿ÚÖĞÔö¼ÓÁË ¡°»¤¼×¡± ĞÅÏ¢£¬Õâ¸öÖµ¾ÍÊÇÉíÉÏËùÓĞ×°±¸Ëù¼ÓµÄ»¤¼×Öµ¡£
-4. Ôö¼ÓÁËÌØÊâµÄ¡°Ã¿5Ãë»Ö¸´4µã·¨Á¦Öµ¡±¸½Ä§µÄÖ§³Ö
+1.2.001ï¿½ï¿½ï¿½Ô°ï¿½
+   -- EN: Initial test release of 1.2.001.
+1. ï¿½ï¿½ï¿½ï¿½ï¿½Ë²ï¿½ï¿½ï¿½ï¿½Ş´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½â¸½Ä§ï¿½ï¿½Ö§ï¿½ï¿½
+   -- EN: Added support for some special Zandalar enchants.
+2. ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶ï¿½Ò»Ğ©ï¿½ï¿½ï¿½â¸½Ä§/Ò©ï¿½ï¿½ï¿½ï¿½Ö§ï¿½ï¿½
+    ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¦/Ä§ï¿½ï¿½Ö®ï¿½Íµï¿½30ï¿½ï¿½ï¿½ï¿½Ğ§Ö§ï¿½Ö£ï¿½ï¿½Ş´ï¿½ï¿½ï¿½ï¿½ï¿½İ¸ï¿½Ä§Ö§ï¿½ï¿½
+   -- EN: Added support for special enchants and consumables, including 30-minute oil effects and Zandalar Signet of Mojo.
+3. ï¿½Ú±È½Ï´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½×¡ï¿½ ï¿½ï¿½Ï¢ï¿½ï¿½ï¿½ï¿½ï¿½Öµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×°ï¿½ï¿½ï¿½ï¿½ï¿½ÓµÄ»ï¿½ï¿½ï¿½Öµï¿½ï¿½
+   -- EN: Added an Armor row to the comparison window showing armor contributed by all equipment.
+4. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¡ï¿½Ã¿5ï¿½ï¿½Ö¸ï¿½4ï¿½ã·¨ï¿½ï¿½Öµï¿½ï¿½ï¿½ï¿½Ä§ï¿½ï¿½Ö§ï¿½ï¿½
+   -- EN: Added support for a special enchant that restores 4 mana every 5 seconds.

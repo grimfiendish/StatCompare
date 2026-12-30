@@ -6,7 +6,7 @@
 SC_BuffScanner_bonuses = {};
 SC_Buffer_King = 0;
 
-function SC_BuffScanner_ScanAllInspect( bonus, unit )
+function SC_BuffScanner_ScanAllInspect( bonus, unit, sharedLines )
 	local i = 1;
 	local j, lines;
 	local tmpText, tmpStr, val;
@@ -22,7 +22,12 @@ function SC_BuffScanner_ScanAllInspect( bonus, unit )
 	end
 
 	SC_Buffer_King = 0;
-	while UnitBuff( unit, i ) do
+	if sharedLines then
+		for text, count in pairs(sharedLines) do
+			for copy = 1, count do SC_BuffScanner_ScanLine(text); end
+		end
+	end
+	while not sharedLines and UnitBuff( unit, i ) do
 		SCObjectTooltip:Hide()
 		SCObjectTooltip:SetOwner(UIParent, "ANCHOR_NONE");
 		SCObjectTooltip:SetUnitBuff( unit, i );

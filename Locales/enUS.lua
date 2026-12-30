@@ -1,14 +1,21 @@
---[[
+StatCompareLocaleLoaders = {}
 
-	File containing localized strings
-	for Simplified Chinese and English versions, defaults to English
+StatCompareLocaleLoaders.enUS = function()
+	STATCOMPARE_HOLY_NOVA_HEAL_PER_ALLY = "Holy Nova (per ally)";
+	STATCOMPARE_SPELL_CRIT_CHANCE = "Crit chance";
+	STATCOMPARE_PWS_NAME = "Power Word: Shield";
+	STATCOMPARE_PWS_ESTIMATE = "Power Word: Shield (Rank %d): ~%d absorb";
 
-]]
+	-- Key bindings
+	BINDING_HEADER_STATCOMPARE = "StatCompare"
+	BINDING_NAME_STATCOMPARE_COMPARE_EQUIPMENT = "Compare equipment"
+	BINDING_NAME_STATCOMPARE_ITEM_COLLECTION = "Toggle item collection"
 
-function SC_Localization_enUS()
+	-- Core strings and item tooltip patterns
 	-- English localized variables (default)
 	-- general
 	STATCOMPARE_ADDON_NAME = "StatCompare";
+	STATCOMPARE_WHILE_CASTING = "While Casting";
 	STATCOMPARE_ADDON_VERSION = GetAddOnMetadata(STATCOMPARE_ADDON_NAME, "Version");
 
 	STATCOMPARE_ERROR_CANNOT_HIDE_ALL_FIELDS="Cannot hide all fields"
@@ -75,6 +82,9 @@ function SC_Localization_enUS()
 	STATCOMPARE_SPEED	= "Attack and Casting Speed";
 	STATCOMPARE_VAMPIRISM	= "Vampirism";
 	STATCOMPARE_ARMORPEN	= "Armor Penetration";
+	STATCOMPARE_RANGEDHIT = "Ranged Hit";
+	STATCOMPARE_OFFHANDHIT = "Off-hand Hit";
+	STATCOMPARE_SPELLHASTE = "Spell Casting Speed";
 	STATCOMPARE_MELEEHASTE	= "Melee Attack Speed";
 	STATCOMPARE_ENERGYTICK	= "Energy Tick Reduction";
 	STATCOMPARE_ARCANERES	= "Arcane";	
@@ -245,6 +255,8 @@ function SC_Localization_enUS()
 		["Block"]			= "BLOCK",
 		["Blocking"]			= "BLOCK",
 		["Hit"] 			= "TOHIT",
+		["Ranged Hit"] = "RANGEDHIT",
+		["Ranged Crit"] = "RANGEDCRIT",
 		["Spell Hit"]			= "SPELLTOHIT",
 		["Ranged Attack Power"]		= "RANGEDATTACKPOWER",
 		["health every 5 sec"]		= "HEALTHREG",
@@ -270,6 +282,7 @@ function SC_Localization_enUS()
 	};
 
 	STATCOMPARE_OTHER_PATTERNS = {
+		{ pattern = "(%d+)%% Haste%s*$", effect = "HASTE" },
 		{ pattern = "(%d+) Block", effect = "BLOCK"},
 		{ pattern = "(%d+) Armor", effect = "ARMOR"},
 		{ pattern = "Health Regen (%d+) per 5 sec%.", effect = "HEALTHREG" },
@@ -307,7 +320,7 @@ function SC_Localization_enUS()
 	STATCOMPARE_SPELL_HOLYNOVA	= "Holy Nova";
 	STATCOMPARE_SPELL_MANABURN	= "Mana Burn";
 	STATCOMPARE_SPELL_SMITE		= "Smite";
-	STATCOMPARE_SPELL_PAIN		= "Pain";
+	STATCOMPARE_SPELL_PAIN		= "Shadow Word: Pain";
 	STATCOMPARE_SPELL_MINDBLAST	= "Mind Blast";
 	STATCOMPARE_SPELL_MINDFLAY	= "Mind Flay";
 	STATCOMPARE_FLASH_HEAL		= "Flash Heal";
@@ -334,13 +347,13 @@ function SC_Localization_enUS()
 	STATCOMPARE_ARCANEMISSILES	= "Arcane Missiles";
 	STATCOMPARE_BLASTWAVE		= "Blast Wave";
 	STATCOMPARE_BLIZZARD		= "Blizzard";
-	STATCOMPARE_CONECOLD		= "Conecold";
+	STATCOMPARE_CONECOLD		= "Cone of Cold";
 	STATCOMPARE_FIREBALL		= "Fireball";
 	STATCOMPARE_FIREBLAST		= "Fireblast";
-	STATCOMPARE_FROSTBOLT		= "Frost Bolt";
+	STATCOMPARE_FROSTBOLT		= "Frostbolt";
 	STATCOMPARE_PYROBLAST		= "Pyroblast";
 	STATCOMPARE_SCORCH		= "Scorch";
-	STATCOMPARE_SRCANE_SHOT		= "Srcane Shot";
+	STATCOMPARE_SRCANE_SHOT		= "Arcane Shot";
 	STATCOMPARE_EXPLOSIVE_TRAP	= "Explosive Trap";
 	STATCOMPARE_IMMOLATION_TRAP	= "Immolation Trap";
 	STATCOMPARE_SERPENT_STING	= "Serpent Sting";
@@ -358,7 +371,128 @@ function SC_Localization_enUS()
 	STATCOMPARE_SEARING_PAIN	= "Searing Pain";
 	STATCOMPARE_SIPHON_LIFE		= "Siphon Life";
 	STATCOMPARE_SHADOW_BOLT		= "Shadow Bolt";
-	STATCOMPARE_SHADOWBURN		= "Shadow Burn";
+	STATCOMPARE_SHADOWBURN		= "Shadowburn";
 	STATCOMPARE_SOUL_FIRE		= "Soul Fire";
-end
 
+	-- Tutorial
+	STATCOMPARE_TUTORIAL_INTRO = [[
+See your character info in one place.
+
+Compare yourself to your target.
+
+The icons above toggle what's shown:]]
+
+	STATCOMPARE_TUTORIAL_SPELLBOOK_ICON=[["Spellbook" icon shows avg attack and crit values]]
+
+	-- Equipment and talents
+	STATCOMPARE_TUTORIAL_ARMOR_ICON=[["Armor" icon shows equipped items/enchants]]
+
+	STATCOMPARE_UNITSLOT = {}
+	STATCOMPARE_UNITSLOT[ 1] = "Helm"
+	STATCOMPARE_UNITSLOT[ 2] = "Neck"
+	STATCOMPARE_UNITSLOT[ 3] = "Mantle"
+	STATCOMPARE_UNITSLOT[ 4] = "Shirt" --?
+	STATCOMPARE_UNITSLOT[ 5] = "Chest"
+	STATCOMPARE_UNITSLOT[ 6] = "Belt"
+	STATCOMPARE_UNITSLOT[ 7] = "Leg"
+	STATCOMPARE_UNITSLOT[ 8] = "Feet"
+	STATCOMPARE_UNITSLOT[ 9] = "Wrist"
+	STATCOMPARE_UNITSLOT[10] = "Gloves"
+	STATCOMPARE_UNITSLOT[11] = "Finger" -- Top ring
+	STATCOMPARE_UNITSLOT[12] = "Finger" -- Bottom ring
+	STATCOMPARE_UNITSLOT[13] = "Trinket" -- Top trinket
+	STATCOMPARE_UNITSLOT[14] = "Trinket" -- Bottom trinket
+	STATCOMPARE_UNITSLOT[15] = "Cloak"
+	STATCOMPARE_UNITSLOT[16] = "Mainhand"
+	STATCOMPARE_UNITSLOT[17] = "Offhand"
+	STATCOMPARE_UNITSLOT[18] = "Ranged"
+	STATCOMPARE_UNITSLOT[19] = "Tabard"
+
+	-- Buff tooltip patterns
+	-- English localized variables (default)
+	-- general
+
+	STATCOMPARE_BUFF_PATTERNS = {
+		-- Mark of the Wild buff
+		{ pattern = "Increases armor by (%d+)%.", effect = "ARMOR"},
+		{ pattern = "Increases armor by 65 and all attributes by 2%.",
+			effect = {"ARMOR", "STR", "AGI", "STA", "INT", "SPI"},
+			value = {65, 2, 2, 2, 2, 2}},
+		{ pattern = "Increases armor by 105 and all attributes by 4%.",
+			effect = {"ARMOR", "STR", "AGI", "STA", "INT", "SPI"},
+			value = {105, 4, 4, 4, 4, 4}},
+		{ pattern = "Increases armor by 150, all attributes by 6 and all resistances by 5%.",
+			effect = {"ARMOR", "STR", "AGI", "STA", "INT", "SPI", "ARCANERES", "FIRERES", "FROSTRES", "NATURERES", "SHADOWRES"},
+			value = {150, 6, 6, 6, 6, 6, 5, 5, 5, 5, 5}},
+		{ pattern = "Increases armor by 195, all attributes by 8 and all resistances by 10%.",
+			effect = {"ARMOR", "STR", "AGI", "STA", "INT", "SPI", "ARCANERES", "FIRERES", "FROSTRES", "NATURERES", "SHADOWRES"},
+			value = {195, 8, 8, 8, 8, 8, 10, 10, 10, 10, 10}},
+		{ pattern = "Increases armor by 240, all attributes by 10 and all resistances by 15%.",
+			effect = {"ARMOR", "STR", "AGI", "STA", "INT", "SPI", "ARCANERES", "FIRERES", "FROSTRES", "NATURERES", "SHADOWRES"},
+			value = {240, 10, 10, 10, 10, 10, 15, 15, 15, 15, 15}},
+		{ pattern = "Increases armor by 285, all attributes by 12 and all resistances by 20%.",
+			effect = {"ARMOR", "STR", "AGI", "STA", "INT", "SPI", "ARCANERES", "FIRERES", "FROSTRES", "NATURERES", "SHADOWRES"},
+			value = {285, 12, 12, 12, 12, 12, 20, 20, 20, 20, 20}},
+	};
+
+	-- Spell estimates
+	STATCOMPARE_TUTORIAL_SPELLBOOK_ICON=[["Spellbook" icon shows avg attack and crit values]]
+	STATCOMPARE_TWOW_MOD=" (TWoW)" -- Used to call out that a spell stat has been modified by TurtleWoW.
+
+	-- Interface
+	-- English localized variables (default)
+	-- general
+
+	-- UI related
+	STATCOMPARE_OPTIONS		= "StatCompare Options Window";
+	STATCOMPARE_BASIC_CONFIG	= "General";
+	STATCOMPARE_ADVANCE_CONFIG	= "Advance";
+	STATCOMPARE_OK			= "OK";
+	STATCOMPARE_DISPLAY_IN_LIST	= "Choose the stats be showed";
+	STATCOMPARE_DISPLAY_STR		= "Strength";
+	STATCOMPARE_DISPLAY_AGI		= "Agility";
+	STATCOMPARE_DISPLAY_STA		= "Stamina";
+	STATCOMPARE_DISPLAY_INT		= "Intellect";
+	STATCOMPARE_DISPLAY_SPI		= "Spirit";
+	STATCOMPARE_DISPLAY_ARMOR	= "Armor";
+	STATCOMPARE_DISPLAY_ENARMOR	= "Reinforced Armor";
+	STATCOMPARE_DISPLAY_DR		= "Damage Reduce";
+	STATCOMPARE_DISPLAY_ARCANERES	= "Arcane Resist";
+	STATCOMPARE_DISPLAY_FIRERES	= "Fire Resist";
+	STATCOMPARE_DISPLAY_NATURERES	= "Nature Resist";
+	STATCOMPARE_DISPLAY_FROSTRES	= "Frost Resist";
+	STATCOMPARE_DISPLAY_SHADOWRES	= "Shadow Resist";
+	STATCOMPARE_DISPLAY_DETARRES	= "Reduced Resist";
+
+	STATCOMPARE_DISPLAY_FISHING	= "Fishing";
+	STATCOMPARE_DISPLAY_MINING	= "Mining";
+	STATCOMPARE_DISPLAY_HERBALISM	= "Herbalism";
+	STATCOMPARE_DISPLAY_SKINNING	= "Skinning";
+	STATCOMPARE_DISPLAY_DEFENSE	= "Defense";
+
+	STATCOMPARE_DISPLAY_BLOCK = "Block";
+	STATCOMPARE_DISPLAY_TOBLOCK = "Chance to Block";
+	STATCOMPARE_DISPLAY_DODGE = "Dodge";
+	STATCOMPARE_DISPLAY_PARRY = "Parry";
+	STATCOMPARE_DISPLAY_AP = "Attack Power";
+	STATCOMPARE_DISPLAY_CRIT = "Critical Hit";
+	STATCOMPARE_DISPLAY_RAP = "Ranged Attack Power";
+	STATCOMPARE_DISPLAY_RCRIT = "Critical Shot";
+	STATCOMPARE_DISPLAY_TOHIT = "Chance to Hit";
+	STATCOMPARE_DISPLAY_HEALTHREGEN = "Health Regen";
+	STATCOMPARE_DISPLAY_MANAREGEN = "Mana Regen";
+	STATCOMPARE_DISPLAY_MANAREGENSPI = "Mana Regen with Spirit";
+	STATCOMPARE_DISPLAY_HEALTH = "Life";
+	STATCOMPARE_DISPLAY_MANA = "Mana";
+
+	STATCOMPARE_TOOLTIP_MINIMAP = "StatCompare\nLeft click to open menu\n";
+	STATCOMPARE_MINIMAP_ENABLE = "Enable";
+	STATCOMPARE_MINIMAP_DISABLE = "Disable";
+	STATCOMPARE_MINIMAP_CONFIG = "Config";
+	STATCOMPARE_TOOLTIP_MINIMAP1 = "StatCompare\nLeft click to open menu\nRight click to open StatCompareSets Window\n";
+	STATCOMPARE_MINIMAPBUTTONPOS = "Button position on the Minimap";
+	STATCOMPARE_MINIMAPBUTTON_POS_TOOLTIP = "Allow you adjust the position of StatCompare button on the minimap";
+	STATCOMPARE_SHOW_MINIMAP_BUTTON = "Show/Hide button on the minimap";
+	STATCOMPARE_SHOW_SELFFRAME = "Show self stats info when view the others";
+	STATCOMPARE_SHOW_BUFFBONUS = "Show buf bonus info in StatCompare window";
+end

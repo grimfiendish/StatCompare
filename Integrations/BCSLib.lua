@@ -242,7 +242,7 @@ local STATCOMPARE_EFFECTS = {
 };
 
 function BCSLib:StatHasCallback(stat)
-	return BCS and BCS.BCS_SUPPORTS_TARGET and BCSLib:GetCallback(stat) ~= nil
+	return (not StatCompare_SaveVar or StatCompare_SaveVar.UseBCS ~= 0) and BCS and BCS.BCS_SUPPORTS_TARGET and BCSLib:GetCallback(stat) ~= nil
 end
 
 function BCSLib:GetCallback(stat)
@@ -260,4 +260,19 @@ function BCSLib:GetStat(stat, unit)
 	local callback = BCSLib:GetCallback(stat)
 	if callback then return callback(unit); end
 	return nil
+end
+
+-- A compatible BCS exposes fresh player tooltip data and numeric stat totals.
+-- Keep the older target-capable bridge available for existing installations.
+function BCSLib:GetPlayerSnapshot(unit)
+	if unit ~= "player" or not BCS or not BCS.GetPlayerScanSnapshot
+		or (StatCompare_SaveVar and StatCompare_SaveVar.UseBCS == 0) then return nil end
+	local snapshot = BCS:GetPlayerScanSnapshot()
+	if snapshot and snapshot.version == 1 then return snapshot end
+end
+
+function BCSLib:GetPlayerBreakdown(effect)
+	if not BCS or not BCS.GetStatBreakdown or not BCS.GetPlayerScanSnapshot
+		or (StatCompare_SaveVar and StatCompare_SaveVar.UseBCS == 0) then return nil end
+	return BCS:GetStatBreakdown(effect)
 end

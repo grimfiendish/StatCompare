@@ -1564,6 +1564,7 @@ end
 
 StatBuffs_Private_Server_Custom_EnchantsById = {
 	["TURTLE_WOW"] = {
+		[ 450] = { ["enchantId"] =  "450", ["effect"] = "Facetted Crystal Scope (+2% Ranged Crit)" },
 		[  28] = { ["enchantId"] =   "28", ["effect"] = "+4 Magical Resistance" },
 		[  71] = { ["enchantId"] =   "71", ["effect"] = "+1 Stamina" },
 		[  72] = { ["enchantId"] =   "72", ["effect"] = "+2 Stamina" },

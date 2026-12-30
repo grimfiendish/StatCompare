@@ -55,7 +55,7 @@ For comparison, here's the previous version (1.7)'s UI:
 
 ## What's different from the 1.x addon?
 
-The original addon (1.7-) showed stats and not much else. 
+The original addon (1.7-) showed stats and not much else.
 
 The grimfiendish/2.0+ version adds:
 
@@ -67,13 +67,13 @@ The grimfiendish/2.0+ version adds:
 * **Works on both screens** - The character screen and the inspect screen
 * **Turtle-clone support** (Nothing requires TWoW, but if you're on a TWoW clone, this addon should support its custom spells/enchants/gear/talents)
   * Fixes the inspection pane, which the old addon broke by hiding your target's talent tree
-  * Adds custom enchants 
-  * Adds Haste and Vampirism 
+  * Adds custom enchants
+  * Adds Haste and Vampirism
   * Adds talent tree customizations, specifically Paladins (Holy Shock, Holy Strike, Crusader Strike, and the Libram of Light and Libram of Divinity) and Rogues (Blade Rush).
 * **BetterCharacterStats integration** - Shows BetterCharacterStats numbers when that addon is loaded
 * **Debug flag** - `/statc debug on` shows enchant IDs, which helps when a private server reuses a known ID for something new
 * **Bug fixes** - Target frame hiding behind the HUD, buff icons not clearing, buff offsets, inspection padding, and a Chinese character that was being read as `)`
-* **Cleanup** - Hardcoded Chinese was moved to i18n, dead code and orphaned references to "best gear" code (missing for ~20 years) were removed, and the stat scanner's functions are now local. 
+* **Cleanup** - Hardcoded Chinese was moved to i18n, dead code and orphaned references to "best gear" code (missing for ~20 years) were removed, and the stat scanner's functions are now local.
 
 ## Installation
 1. Close any instance of WoW
