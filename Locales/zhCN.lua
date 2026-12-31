@@ -381,6 +381,8 @@ StatCompareLocaleLoaders.zhCN = function()
 	-- Buff tooltip patterns
 
 	STATCOMPARE_BUFF_PATTERNS = {
+		{ pattern = "潜行侦测能力提高。%s*物理和法术致命一击几率提高(%d+)%%", effect = {"SPELLCRIT", "RANGEDCRIT"} },
+		{ pattern = "物理和法术致命一击几率提高(%d+)%%", effect = {"SPELLCRIT", "RANGEDCRIT"} },
 		-- 德鲁伊的野性印记
 		{ pattern = "护甲提高285点，所有属性提高12点，所有抗性提高20点。",
 			effect = {"ARMOR", "STR", "AGI", "STA", "INT", "SPI", "ARCANERES", "FIRERES", "FROSTRES", "NATURERES", "SHADOWRES"},

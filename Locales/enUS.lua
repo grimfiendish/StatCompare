@@ -413,6 +413,8 @@ The icons above toggle what's shown:]]
 	-- general
 
 	STATCOMPARE_BUFF_PATTERNS = {
+		{ pattern = "Stealth detection is dramatically increased,%s*and spell and physical critical strike chance is increased by (%d+)%%",
+			effect = {"SPELLCRIT", "RANGEDCRIT"} },
 		-- Mark of the Wild buff
 		{ pattern = "Increases armor by (%d+)%.", effect = "ARMOR"},
 		{ pattern = "Increases armor by 65 and all attributes by 2%.",
